@@ -1,6 +1,6 @@
 # 🎯 Qratex - AI Destekli Müşteri Geri Bildirim Platformu
 
-Modern işletmeler için QR tabanlı müşteri yorum analizi ve AI destekli sentiment analizi platformu.
+Qratex, modern işletmeler için QR kod tabanlı müşteri geri bildirimi toplayan, AI ile sentiment analizi yapan, gamification özellikleriyle kullanıcı katılımını artıran ve hem bayiler hem müşteriler için kapsamlı dashboard'lar sunan React + TypeScript tabanlı bir platformdur.
 
 ## ✨ Özellikler
 
