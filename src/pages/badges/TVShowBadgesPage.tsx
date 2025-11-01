@@ -327,7 +327,7 @@ function TVShowBadgesPage() {
                     </h2>
                   </div>
 
-                  <div className={viewMode === 'grid' ? 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4' : 'space-y-3'}>
+                  <div className={viewMode === 'grid' ? 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 auto-rows-fr' : 'space-y-3'}>
                     {badges.map((badge, index) => {
                       const isUnlocked = unlockedBadgeIds.includes(badge.id)
                       const isHovered = hoveredBadge === badge.id
@@ -399,17 +399,19 @@ function TVShowBadgesPage() {
                           onHoverStart={() => setHoveredBadge(badge.id)}
                           onHoverEnd={() => setHoveredBadge(null)}
                           style={{ perspective: '1000px' }}
+                          className="flex"
                         >
                           <motion.div
                             animate={{ rotateY: isFlipped ? 180 : 0 }}
                             transition={{ duration: 0.6 }}
                             style={{ transformStyle: 'preserve-3d' }}
+                            className="w-full"
                           >
                             <Card
                               isPressable
                               onClick={(e) => handleBadgeClick(badge, e as any)}
                               className={`
-                                relative overflow-hidden cursor-pointer
+                                relative overflow-hidden cursor-pointer h-full min-h-[380px]
                                 ${isHovered ? 'shadow-2xl border-4' : 'shadow-lg border-2'}
                                 ${badge.rarity === 'legendary' ? 'border-yellow-500' :
                                   badge.rarity === 'epic' ? 'border-purple-500' :
@@ -424,7 +426,7 @@ function TVShowBadgesPage() {
                                 transition-opacity duration-300
                               `} />
                               
-                              <CardBody className="p-5 relative z-10">
+                              <CardBody className="p-5 relative z-10 flex flex-col h-full">
 
                                 {/* Badge Icon */}
                                 <div className={`
@@ -445,33 +447,35 @@ function TVShowBadgesPage() {
                                 </div>
 
                                 {/* Badge Info */}
-                                <div className="text-center space-y-2">
-                                  <Chip
-                                    size="sm"
-                                    className={getRarityBg(badge.rarity)}
-                                  >
-                                    <span className={`${getRarityColor(badge.rarity)} font-bold`}>
-                                      {badge.rarity === 'legendary' ? '⭐ Legendary' :
-                                       badge.rarity === 'epic' ? '💎 Epic' :
-                                       badge.rarity === 'rare' ? '🔷 Rare' : '⚪ Common'}
-                                    </span>
-                                  </Chip>
+                                <div className="text-center flex-1 flex flex-col">
+                                  <div className="space-y-2 flex-1">
+                                    <Chip
+                                      size="sm"
+                                      className={getRarityBg(badge.rarity)}
+                                    >
+                                      <span className={`${getRarityColor(badge.rarity)} font-bold`}>
+                                        {badge.rarity === 'legendary' ? '⭐ Legendary' :
+                                         badge.rarity === 'epic' ? '💎 Epic' :
+                                         badge.rarity === 'rare' ? '🔷 Rare' : '⚪ Common'}
+                                      </span>
+                                    </Chip>
 
-                                  <h3 className="font-bold text-base text-gray-900 dark:text-white line-clamp-2">
-                                    {badge.name}
-                                  </h3>
+                                    <h3 className="font-bold text-base text-gray-900 dark:text-white line-clamp-2 min-h-[2.5rem]">
+                                      {badge.name}
+                                    </h3>
 
-                                  {badge.showName && (
-                                    <p className="text-xs text-gray-600 dark:text-gray-400 font-medium">
-                                      📺 {badge.showName}
+                                    {badge.showName && (
+                                      <p className="text-xs text-gray-600 dark:text-gray-400 font-medium">
+                                        📺 {badge.showName}
+                                      </p>
+                                    )}
+
+                                    <p className="text-xs text-gray-700 dark:text-gray-300 line-clamp-3 min-h-[3rem]">
+                                      {badge.description}
                                     </p>
-                                  )}
+                                  </div>
 
-                                  <p className="text-xs text-gray-700 dark:text-gray-300 line-clamp-2">
-                                    {badge.description}
-                                  </p>
-
-                                  <div className="flex items-center justify-center gap-2 pt-1">
+                                  <div className="flex items-center justify-center gap-2 pt-3 mt-auto">
                                     <Chip
                                       size="sm"
                                       className="bg-gradient-to-r from-purple-500 to-pink-500 text-white font-bold"
@@ -480,20 +484,20 @@ function TVShowBadgesPage() {
                                       {badge.points}
                                     </Chip>
                                   </div>
-
-                                  {/* Unlocked Badge */}
-                                  <motion.div
-                                    initial={{ scale: 0, rotate: -180 }}
-                                    animate={{ scale: 1, rotate: 0 }}
-                                    transition={{ type: "spring", duration: 0.6 }}
-                                    className="absolute top-2 right-2"
-                                  >
-                                    <div className="bg-gradient-to-br from-green-400 to-emerald-500 rounded-full p-2 shadow-lg">
-                                      <Trophy className="w-4 h-4 text-white" />
-                                    </div>
-                                  </motion.div>
-
                                 </div>
+
+                                {/* Unlocked Badge */}
+                                <motion.div
+                                  initial={{ scale: 0, rotate: -180 }}
+                                  animate={{ scale: 1, rotate: 0 }}
+                                  transition={{ type: "spring", duration: 0.6 }}
+                                  className="absolute top-2 right-2"
+                                >
+                                  <div className="bg-gradient-to-br from-green-400 to-emerald-500 rounded-full p-2 shadow-lg">
+                                    <Trophy className="w-4 h-4 text-white" />
+                                  </div>
+                                </motion.div>
+
                               </CardBody>
                             </Card>
                           </motion.div>

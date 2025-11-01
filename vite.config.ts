@@ -9,4 +9,18 @@ export default defineConfig({
       '@': '/src',
     },
   },
+  build: {
+    chunkSizeWarningLimit: 1000,
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          'vendor-react': ['react', 'react-dom', 'react-router-dom'],
+          'vendor-framer': ['framer-motion'],
+          'vendor-ui': ['@nextui-org/react'],
+          'vendor-icons': ['lucide-react'],
+          'vendor-utils': ['xlsx', 'jspdf', 'jspdf-autotable', 'dompurify'],
+        },
+      },
+    },
+  },
 })

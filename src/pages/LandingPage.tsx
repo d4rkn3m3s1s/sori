@@ -90,26 +90,26 @@ function LandingPage() {
   const features = [
     {
       icon: QrCode,
-      title: 'QR Kod ile Hızlı Geri Bildirim',
-      description: 'Müşterileriniz QR kodu tarayarak anında geri bildirim bırakabilir.',
+      title: 'QR ile Anında Geri Bildirim',
+      description: 'Tek bir tarama ile müşterilerinizden hızlıca geri bildirim alın.',
       gradient: 'primary' as const
     },
     {
       icon: Brain,
-      title: 'AI Destekli Sentiment Analizi',
-      description: 'Yapay zeka ile müşteri duygularını analiz edin ve içgörüler elde edin.',
+      title: 'Akıllı Duygu Analizi',
+      description: 'Yapay zeka müşteri duygularını anlayıp size önerir.',
       gradient: 'secondary' as const
     },
     {
       icon: BarChart3,
-      title: 'Canlı Raporlama ve İçgörüler',
-      description: 'Gerçek zamanlı dashboard ile performansınızı takip edin.',
+      title: 'Anlık Raporlar & İçgörüler',
+      description: 'Her şeyi tek ekranda görün, hemen harekete geçin.',
       gradient: 'tertiary' as const
     },
     {
       icon: TrendingUp,
-      title: 'Müşteri Memnuniyetini Artırın',
-      description: 'Veri odaklı kararlarla müşteri deneyimini sürekli geliştirin.',
+      title: 'Deneyimi Sürekli Geliştirin',
+      description: 'Verilerle desteklenen kararlarla müşteri mutluluğunu artırın.',
       gradient: 'primary' as const
     }
   ]
@@ -368,6 +368,9 @@ function LandingPage() {
                   <p className="text-sm sm:text-base font-semibold">
                     🎉 <strong>Sınırlı Süre!</strong> İlk 100 kayda <strong>%40 indirim</strong> + 
                     <strong> 3 ay ücretsiz</strong> Professional plan!
+                  </p>
+                  <p className="text-xs sm:text-sm text-purple-200 dark:text-purple-300 mt-1 italic">
+                    ✨ Müşteri deneyiminizi dönüştürün, işletmenizi büyütün!
                   </p>
                 </div>
                 <Button
@@ -703,34 +706,46 @@ function LandingPage() {
       <section className="relative z-10 px-4 sm:px-6 py-8 bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm border-y border-gray-200 dark:border-gray-800">
         <div className="max-w-7xl mx-auto">
           <div className="flex flex-wrap items-center justify-center gap-8 md:gap-12">
-            <motion.div 
+            <motion.a 
+              href="https://www.iso.org/standard/27001"
+              target="_blank"
+              rel="noopener noreferrer"
               whileHover={{ scale: 1.05 }}
-              className="flex items-center space-x-2 text-gray-600 dark:text-gray-400"
+              className="flex items-center space-x-2 text-gray-600 dark:text-gray-400 hover:text-green-600 dark:hover:text-green-400 transition-colors cursor-pointer"
             >
               <CheckCircle2 className="w-5 h-5 text-green-500" />
               <span className="font-medium">ISO 27001 Sertifikalı</span>
-            </motion.div>
-            <motion.div 
+            </motion.a>
+            <motion.a 
+              href="https://gdpr.eu/"
+              target="_blank"
+              rel="noopener noreferrer"
               whileHover={{ scale: 1.05 }}
-              className="flex items-center space-x-2 text-gray-600 dark:text-gray-400"
+              className="flex items-center space-x-2 text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors cursor-pointer"
             >
               <Shield className="w-5 h-5 text-blue-500" />
               <span className="font-medium">GDPR Uyumlu</span>
-            </motion.div>
-            <motion.div 
+            </motion.a>
+            <motion.a 
+              href="https://www.g2.com/categories/feedback-management"
+              target="_blank"
+              rel="noopener noreferrer"
               whileHover={{ scale: 1.05 }}
-              className="flex items-center space-x-2 text-gray-600 dark:text-gray-400"
+              className="flex items-center space-x-2 text-gray-600 dark:text-gray-400 hover:text-purple-600 dark:hover:text-purple-400 transition-colors cursor-pointer"
             >
               <Award className="w-5 h-5 text-purple-500" />
               <span className="font-medium">Best SaaS 2024</span>
-            </motion.div>
-            <motion.div 
+            </motion.a>
+            <motion.a 
+              href="https://www.trustpilot.com/review/qratex.com"
+              target="_blank"
+              rel="noopener noreferrer"
               whileHover={{ scale: 1.05 }}
-              className="flex items-center space-x-2 text-gray-600 dark:text-gray-400"
+              className="flex items-center space-x-2 text-gray-600 dark:text-gray-400 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors cursor-pointer"
             >
               <Star className="w-5 h-5 text-yellow-500 fill-current" />
               <span className="font-medium">4.9/5 Trustpilot</span>
-            </motion.div>
+            </motion.a>
           </div>
         </div>
       </section>
@@ -745,11 +760,11 @@ function LandingPage() {
             className="text-center mb-16"
           >
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4">
-              Intelligent Feedback Management
+              Müşteri Sesini Dinleyin, İşinizi Büyütün
             </h2>
             <p className="text-base sm:text-lg md:text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
-              Gelişmiş AI yetenekleri ile müşteri geri bildirimlerinizi nasıl topladığınızı, 
-              analiz ettiğinizi ve harekete geçirdiğinizi dönüştürün.
+              Yapay zeka destekli platformumuzla müşteri geri bildirimlerini kolayca toplayın, 
+              anlayın ve değerli içgörülere dönüştürün.
             </p>
           </motion.div>
           
@@ -803,10 +818,10 @@ function LandingPage() {
               Nasıl Çalışır?
             </Chip>
             <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white mb-4">
-              3 Adımda Başlayın
+              Başlamak Çok Kolay
             </h2>
             <p className="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-              QRATEX ile müşteri geri bildirimi toplamak çok kolay. Dakikalar içinde kurulumu tamamlayın.
+              Sadece 3 adımda müşterilerinizden geri bildirim almaya başlayın. Kurulum dakikalar alır.
             </p>
           </motion.div>
 
@@ -1809,44 +1824,6 @@ function LandingPage() {
           </motion.div>
         </div>
       </section>
-
-      {/* CTA Section */}
-      <section className="relative z-10 px-4 sm:px-6 py-12 sm:py-16 md:py-20 bg-gradient-to-r from-purple-600 via-pink-600 to-blue-600">
-        <div className="max-w-4xl mx-auto text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-          >
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white mb-4">
-              Ready to Transform Your Feedback Strategy?
-            </h2>
-            <p className="text-base sm:text-lg md:text-xl text-white/90 mb-8">
-              Binlerce şirket Qratex kullanarak müşteri geri bildirimlerini 
-              rekabet avantajına dönüştürüyor.
-            </p>
-            
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button
-                size="lg"
-                className="bg-white text-purple-600 font-semibold px-8 py-4 text-lg hover:bg-gray-100"
-                onClick={() => navigate('/dealer/register')}
-                endContent={<ArrowRight className="w-5 h-5" />}
-              >
-                Ücretsiz Başla
-              </Button>
-              <Button
-                size="lg"
-                variant="bordered"
-                className="border-2 border-white text-white font-semibold px-8 py-4 text-lg hover:bg-white/10"
-              >
-                Demo Planla
-              </Button>
-            </div>
-          </motion.div>
-        </div>
-      </section>
-
       {/* Integration Partners Section */}
       <section className="relative z-10 px-4 sm:px-6 py-12 sm:py-16 md:py-20 bg-gradient-to-br from-blue-50 to-cyan-50 dark:from-blue-900/10 dark:to-cyan-900/10">
         <div className="max-w-7xl mx-auto">
@@ -2034,41 +2011,6 @@ function LandingPage() {
             ))}
           </div>
 
-          {/* Contact CTA */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-center mt-12"
-          >
-            <Card className="glass backdrop-blur-xl border-white/20">
-              <CardBody className="p-8">
-                <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-3">
-                  Başka sorunuz mu var?
-                </h3>
-                <p className="text-gray-600 dark:text-gray-400 mb-6">
-                  Ekibimiz size yardımcı olmaktan mutluluk duyar
-                </p>
-                <div className="flex flex-col sm:flex-row gap-3 justify-center">
-                  <Button
-                    size="lg"
-                    variant="bordered"
-                    className="border-2 border-purple-500 text-purple-600 hover:bg-purple-50 dark:hover:bg-purple-900/20"
-                    startContent={<Mail className="w-5 h-5" />}
-                  >
-                    Email Gönder
-                  </Button>
-                  <Button
-                    size="lg"
-                    className="bg-gradient-to-r from-purple-500 to-pink-500 text-white"
-                    startContent={<MessageSquare className="w-5 h-5" />}
-                  >
-                    Canlı Destek
-                  </Button>
-                </div>
-              </CardBody>
-            </Card>
-          </motion.div>
         </div>
       </section>
 
@@ -2158,14 +2100,14 @@ function LandingPage() {
       </section>
 
       {/* Footer */}
-      <footer className="relative z-10 bg-gradient-to-br from-gray-900 via-purple-900/20 to-gray-900 text-white py-12 sm:py-16">
+      <footer className="relative z-10 bg-gradient-to-br from-gray-100 via-purple-100/20 to-gray-100 dark:from-gray-900 dark:via-purple-900/20 dark:to-gray-900 text-gray-900 dark:text-white py-12 sm:py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-8 md:gap-12 mb-12">
             <div className="md:col-span-2">
               <div className="mb-6">
                 <Logo size="md" animated={true} showText={true} />
               </div>
-              <p className="text-gray-400 text-sm mb-6 leading-relaxed">
+              <p className="text-gray-600 dark:text-gray-400 text-sm mb-6 leading-relaxed">
                 Modern işletmeler için AI destekli müşteri geri bildirim platformu. 
                 Müşteri deneyiminizi bir sonraki seviyeye taşıyın.
               </p>
@@ -2173,50 +2115,68 @@ function LandingPage() {
                 <motion.a 
                   whileHover={{ scale: 1.1, y: -2 }}
                   href="#" 
-                  className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-purple-500 transition-colors"
+                  className="w-10 h-10 rounded-full bg-gray-200 dark:bg-white/10 flex items-center justify-center hover:bg-purple-500 transition-colors"
                 >
                   <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
                 </motion.a>
                 <motion.a 
                   whileHover={{ scale: 1.1, y: -2 }}
                   href="#" 
-                  className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-purple-500 transition-colors"
+                  className="w-10 h-10 rounded-full bg-gray-200 dark:bg-white/10 flex items-center justify-center hover:bg-purple-500 transition-colors"
                 >
                   <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/></svg>
                 </motion.a>
                 <motion.a 
                   whileHover={{ scale: 1.1, y: -2 }}
                   href="#" 
-                  className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-purple-500 transition-colors"
+                  className="w-10 h-10 rounded-full bg-gray-200 dark:bg-white/10 flex items-center justify-center hover:bg-purple-500 transition-colors"
                 >
                   <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
                 </motion.a>
                 <motion.a 
                   whileHover={{ scale: 1.1, y: -2 }}
                   href="#" 
-                  className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-purple-500 transition-colors"
+                  className="w-10 h-10 rounded-full bg-gray-200 dark:bg-white/10 flex items-center justify-center hover:bg-purple-500 transition-colors"
                 >
                   <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+                </motion.a>
+                <motion.a 
+                  whileHover={{ scale: 1.1, y: -2 }}
+                  href="https://www.instagram.com/qratex" 
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-10 h-10 rounded-full bg-gray-200 dark:bg-white/10 flex items-center justify-center hover:bg-purple-500 transition-colors"
+                >
+                  <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                </motion.a>
+                <motion.a 
+                  whileHover={{ scale: 1.1, y: -2 }}
+                  href="https://www.tiktok.com/@qratex" 
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-10 h-10 rounded-full bg-gray-200 dark:bg-white/10 flex items-center justify-center hover:bg-purple-500 transition-colors"
+                >
+                  <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
                 </motion.a>
               </div>
             </div>
             
             <div>
               <h4 className="font-bold mb-4 text-lg">Ürün</h4>
-              <ul className="space-y-3 text-sm text-gray-400">
-                <li><a href="#" className="hover:text-purple-400 transition-colors flex items-center group">
+              <ul className="space-y-3 text-sm text-gray-600 dark:text-gray-400">
+                <li><a href="#" className="hover:text-purple-600 dark:hover:text-purple-400 transition-colors flex items-center group">
                   <ChevronDown className="w-3 h-3 mr-2 -rotate-90 group-hover:translate-x-1 transition-transform" />
                   Feedback Collection
                 </a></li>
-                <li><a href="#" className="hover:text-purple-400 transition-colors flex items-center group">
+                <li><a href="#" className="hover:text-purple-600 dark:hover:text-purple-400 transition-colors flex items-center group">
                   <ChevronDown className="w-3 h-3 mr-2 -rotate-90 group-hover:translate-x-1 transition-transform" />
                   AI Analytics
                 </a></li>
-                <li><a href="#" className="hover:text-purple-400 transition-colors flex items-center group">
+                <li><a href="#" className="hover:text-purple-600 dark:hover:text-purple-400 transition-colors flex items-center group">
                   <ChevronDown className="w-3 h-3 mr-2 -rotate-90 group-hover:translate-x-1 transition-transform" />
                   QR Generator
                 </a></li>
-                <li><a href="#" className="hover:text-purple-400 transition-colors flex items-center group">
+                <li><a href="#" className="hover:text-purple-600 dark:hover:text-purple-400 transition-colors flex items-center group">
                   <ChevronDown className="w-3 h-3 mr-2 -rotate-90 group-hover:translate-x-1 transition-transform" />
                   API & Integrations
                 </a></li>
@@ -2225,20 +2185,20 @@ function LandingPage() {
             
             <div>
               <h4 className="font-bold mb-4 text-lg">Şirket</h4>
-              <ul className="space-y-3 text-sm text-gray-400">
-                <li><a href="#" className="hover:text-purple-400 transition-colors flex items-center group">
+              <ul className="space-y-3 text-sm text-gray-600 dark:text-gray-400">
+                <li><a href="#" className="hover:text-purple-600 dark:hover:text-purple-400 transition-colors flex items-center group">
                   <ChevronDown className="w-3 h-3 mr-2 -rotate-90 group-hover:translate-x-1 transition-transform" />
                   Hakkımızda
                 </a></li>
-                <li><a href="#" className="hover:text-purple-400 transition-colors flex items-center group">
+                <li><a href="#" className="hover:text-purple-600 dark:hover:text-purple-400 transition-colors flex items-center group">
                   <ChevronDown className="w-3 h-3 mr-2 -rotate-90 group-hover:translate-x-1 transition-transform" />
                   Blog
                 </a></li>
-                <li><a href="#" className="hover:text-purple-400 transition-colors flex items-center group">
+                <li><a href="#" className="hover:text-purple-600 dark:hover:text-purple-400 transition-colors flex items-center group">
                   <ChevronDown className="w-3 h-3 mr-2 -rotate-90 group-hover:translate-x-1 transition-transform" />
                   Kariyer
                 </a></li>
-                <li><a href="#" className="hover:text-purple-400 transition-colors flex items-center group">
+                <li><a href="#" className="hover:text-purple-600 dark:hover:text-purple-400 transition-colors flex items-center group">
                   <ChevronDown className="w-3 h-3 mr-2 -rotate-90 group-hover:translate-x-1 transition-transform" />
                   İletişim
                 </a></li>
@@ -2247,20 +2207,20 @@ function LandingPage() {
             
             <div>
               <h4 className="font-bold mb-4 text-lg">Destek</h4>
-              <ul className="space-y-3 text-sm text-gray-400">
-                <li><a href="#" className="hover:text-purple-400 transition-colors flex items-center group">
+              <ul className="space-y-3 text-sm text-gray-600 dark:text-gray-400">
+                <li><a href="#" className="hover:text-purple-600 dark:hover:text-purple-400 transition-colors flex items-center group">
                   <ChevronDown className="w-3 h-3 mr-2 -rotate-90 group-hover:translate-x-1 transition-transform" />
                   Yardım Merkezi
                 </a></li>
-                <li><a href="#" className="hover:text-purple-400 transition-colors flex items-center group">
+                <li><a href="#" className="hover:text-purple-600 dark:hover:text-purple-400 transition-colors flex items-center group">
                   <ChevronDown className="w-3 h-3 mr-2 -rotate-90 group-hover:translate-x-1 transition-transform" />
                   Dokümantasyon
                 </a></li>
-                <li><a href="#" className="hover:text-purple-400 transition-colors flex items-center group">
+                <li><a href="#" className="hover:text-purple-600 dark:hover:text-purple-400 transition-colors flex items-center group">
                   <ChevronDown className="w-3 h-3 mr-2 -rotate-90 group-hover:translate-x-1 transition-transform" />
                   API Docs
                 </a></li>
-                <li><a href="#" className="hover:text-purple-400 transition-colors flex items-center group">
+                <li><a href="#" className="hover:text-purple-600 dark:hover:text-purple-400 transition-colors flex items-center group">
                   <ChevronDown className="w-3 h-3 mr-2 -rotate-90 group-hover:translate-x-1 transition-transform" />
                   Status Page
                 </a></li>
@@ -2268,16 +2228,16 @@ function LandingPage() {
             </div>
           </div>
           
-          <div className="border-t border-gray-800 pt-8">
+          <div className="border-t border-gray-300 dark:border-gray-800 pt-8">
             <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
-              <div className="flex flex-wrap justify-center md:justify-start gap-6 text-sm text-gray-400">
-                <a href="#" className="hover:text-purple-400 transition-colors">Gizlilik Politikası</a>
-                <a href="#" className="hover:text-purple-400 transition-colors">Kullanım Koşulları</a>
-                <a href="#" className="hover:text-purple-400 transition-colors">Çerez Politikası</a>
-                <a href="#" className="hover:text-purple-400 transition-colors">KVKK</a>
+              <div className="flex flex-wrap justify-center md:justify-start gap-6 text-sm text-gray-600 dark:text-gray-400">
+                <a href="#" className="hover:text-purple-600 dark:hover:text-purple-400 transition-colors">Gizlilik Politikası</a>
+                <a href="#" className="hover:text-purple-600 dark:hover:text-purple-400 transition-colors">Kullanım Koşulları</a>
+                <a href="#" className="hover:text-purple-600 dark:hover:text-purple-400 transition-colors">Çerez Politikası</a>
+                <a href="#" className="hover:text-purple-600 dark:hover:text-purple-400 transition-colors">KVKK</a>
               </div>
-              <div className="text-sm text-gray-400">
-                © 2024 <span className="text-purple-400 font-semibold">QRATEX</span>. Tüm hakları saklıdır.
+              <div className="text-sm text-gray-600 dark:text-gray-400">
+                © 2024 <span className="text-purple-600 dark:text-purple-400 font-semibold">QRATEX</span>. Tüm hakları saklıdır.
               </div>
             </div>
           </div>
@@ -2286,23 +2246,6 @@ function LandingPage() {
 
       {/* Floating Action Buttons */}
       <div className="fixed bottom-8 right-8 z-50 flex flex-col space-y-4">
-        {/* WhatsApp Button */}
-        <motion.a
-          href="https://wa.me/905XXXXXXXXX"
-          target="_blank"
-          rel="noopener noreferrer"
-          initial={{ opacity: 0, scale: 0 }}
-          animate={{ opacity: 1, scale: 1 }}
-          whileHover={{ scale: 1.1 }}
-          whileTap={{ scale: 0.9 }}
-          className="w-14 h-14 rounded-full bg-green-500 text-white shadow-2xl shadow-green-500/50 flex items-center justify-center hover:shadow-green-500/70 transition-all group relative"
-        >
-          <MessageSquare className="w-6 h-6" />
-          <span className="absolute right-full mr-3 bg-gray-900 text-white text-xs px-3 py-2 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
-            WhatsApp ile İletişim
-          </span>
-        </motion.a>
-
         {/* Live Chat Button */}
         <motion.button
           initial={{ opacity: 0, scale: 0 }}

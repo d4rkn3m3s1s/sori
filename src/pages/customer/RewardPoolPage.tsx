@@ -549,7 +549,9 @@ function RewardPoolPage() {
               animate={{ opacity: 1, y: 0 }}
             >
               <Card className="bg-gradient-to-r from-purple-500 via-pink-500 to-orange-500 overflow-hidden relative">
-                <div className="absolute inset-0 bg-[url('/pattern.svg')] opacity-10"></div>
+                <div className="absolute inset-0 opacity-10" style={{
+                  backgroundImage: `repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(255,255,255,0.1) 10px, rgba(255,255,255,0.1) 20px)`
+                }}></div>
                 <CardBody className="p-8 relative z-10">
                   <div className="flex items-center justify-between flex-wrap gap-6">
                     <div className="flex-1">

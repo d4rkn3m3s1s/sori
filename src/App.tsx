@@ -1,6 +1,8 @@
 import { Routes, Route } from 'react-router-dom'
 import { MotionConfig, useReducedMotion } from 'framer-motion'
 import { AnimationProvider, useAnimationLevel } from './contexts/AnimationContext'
+import { UserProfileProvider } from './contexts/UserProfileContext'
+import { DealerProfileProvider } from './contexts/DealerProfileContext'
 import AnimationSwitch from './components/ui/AnimationSwitch'
 import { useState, useEffect } from 'react'
 import Preloader from './components/ui/Preloader'
@@ -54,6 +56,21 @@ import ReportsPage from './pages/dealer/ReportsPage'
 import NotificationsPage from './pages/dealer/NotificationsPage'
 import SecurityPage from './pages/dealer/SecurityPage'
 import SettingsPage from './pages/dealer/SettingsPage'
+import StatisticsPage from './pages/dealer/StatisticsPage'
+import TeamPage from './pages/dealer/TeamPage'
+import CampaignsPage from './pages/dealer/CampaignsPage'
+import ProductsPage from './pages/dealer/ProductsPage'
+import OrdersPage from './pages/dealer/OrdersPage'
+import PaymentsPage from './pages/dealer/PaymentsPage'
+import DealerTrendsPage from './pages/dealer/TrendsPage'
+import GoalsKPIPage from './pages/dealer/GoalsPage'
+import LiveActivityPage from './pages/dealer/LiveActivityPage'
+import DataManagementPage from './pages/dealer/DataManagementPage'
+import VideoAnalyticsPage from './pages/dealer/VideoAnalyticsPage'
+import EmailCampaignsPage from './pages/dealer/EmailCampaignsPage'
+import SMSPage from './pages/dealer/SMSPage'
+import IntegrationsPage from './pages/dealer/IntegrationsPage'
+import SubscriptionPage from './pages/dealer/SubscriptionPage'
 import TestDashboard from './pages/dashboard/TestDashboard'
 
 function AppInner() {
@@ -103,6 +120,21 @@ function AppInner() {
         <Route path="/dealer/notifications" element={<NotificationsPage />} />
         <Route path="/dealer/security" element={<SecurityPage />} />
         <Route path="/dealer/settings" element={<SettingsPage />} />
+        <Route path="/dealer/statistics" element={<StatisticsPage />} />
+        <Route path="/dealer/team" element={<TeamPage />} />
+        <Route path="/dealer/campaigns" element={<CampaignsPage />} />
+        <Route path="/dealer/products" element={<ProductsPage />} />
+        <Route path="/dealer/orders" element={<OrdersPage />} />
+        <Route path="/dealer/payments" element={<PaymentsPage />} />
+        <Route path="/dealer/trends" element={<DealerTrendsPage />} />
+        <Route path="/dealer/goals" element={<GoalsKPIPage />} />
+        <Route path="/dealer/live-activity" element={<LiveActivityPage />} />
+        <Route path="/dealer/data-management" element={<DataManagementPage />} />
+        <Route path="/dealer/video-analytics" element={<VideoAnalyticsPage />} />
+        <Route path="/dealer/email-campaigns" element={<EmailCampaignsPage />} />
+        <Route path="/dealer/sms" element={<SMSPage />} />
+        <Route path="/dealer/integrations" element={<IntegrationsPage />} />
+        <Route path="/dealer/subscription" element={<SubscriptionPage />} />
         <Route path="/customer/login" element={<CustomerLogin />} />
         <Route path="/customer/register" element={<CustomerRegister />} />
         <Route path="/customer/dashboard" element={<CustomerDashboard />} />
@@ -150,7 +182,11 @@ function AppInner() {
 function App() {
   return (
     <AnimationProvider>
-      <AppInner />
+      <UserProfileProvider>
+        <DealerProfileProvider>
+          <AppInner />
+        </DealerProfileProvider>
+      </UserProfileProvider>
     </AnimationProvider>
   )
 }

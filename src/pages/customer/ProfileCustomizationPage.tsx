@@ -6,6 +6,7 @@ import Sidebar from '../../components/dashboard/Sidebar'
 import Header from '../../components/dashboard/Header'
 import { BADGE_LEVELS } from '../../data/badges'
 import { TV_SHOW_BADGES } from '../../data/tvShowBadges'
+import { useUserProfile } from '../../contexts/UserProfileContext'
 
 interface ProfileSettings {
   displayName: string
@@ -31,26 +32,18 @@ interface ProfileSettings {
 function ProfileCustomizationPage() {
   const [activeTab, setActiveTab] = useState('profile')
   const [userLeague] = useState('harmony') // Kullanıcının lig seviyesi (simüle edilmiş)
-  const [profile, setProfile] = useState<ProfileSettings>({
-    displayName: 'Didar Mıhçı',
-    bio: 'QR-tex topluluğunun aktif üyesi 🌟 Her yorumla fark yaratıyorum!',
-    avatar: '/images/avatar-girl-braids.png',
-    showcaseBadges: ['barney-stinson', 'sherlock-holmes', 'joker'],
-    theme: 'purple',
-    accentColor: '#8B5CF6',
-    privacy: {
-      showProfile: true,
-      showBadges: true,
-      showStats: true,
-      showActivity: false
-    },
-    notifications: {
-      email: true,
-      push: true,
-      badges: true,
-      comments: false
+  const { profile, updateProfile } = useUserProfile()
+  
+  // Local state for unsaved changes
+  const [localProfile, setLocalProfile] = useState(profile)
+  
+  const setProfile = (updates: any) => {
+    if (typeof updates === 'function') {
+      setLocalProfile(prev => updates(prev))
+    } else {
+      setLocalProfile(updates)
     }
-  })
+  }
 
   // Avatar kategorileri
   const avatarCategories = {
@@ -59,6 +52,16 @@ function ProfileCustomizationPage() {
       icon: '🎨',
       items: [
         { type: 'image', src: '/images/avatar-girl-braids.png', alt: 'Saç Örgülü Kız' },
+        { type: 'image', src: '/images/avatar/AVATAR 1 KADIN.svg', alt: 'Avatar 1 Kadın' },
+        { type: 'image', src: '/images/avatar/AVATAR 1 ERKEK.svg', alt: 'Avatar 1 Erkek' },
+        { type: 'image', src: '/images/avatar/AVATAR 2KADIN.svg', alt: 'Avatar 2 Kadın' },
+        { type: 'image', src: '/images/avatar/AVATAR 2 ERKEK.svg', alt: 'Avatar 2 Erkek' },
+        { type: 'image', src: '/images/avatar/AVATAR 3 KADIN.svg', alt: 'Avatar 3 Kadın' },
+        { type: 'image', src: '/images/avatar/AVATAR 3 ERKEK.svg', alt: 'Avatar 3 Erkek' },
+        { type: 'image', src: '/images/avatar/AVATAR 4 KADIN.svg', alt: 'Avatar 4 Kadın' },
+        { type: 'image', src: '/images/avatar/AVATAR 4 ERKEK.svg', alt: 'Avatar 4 Erkek' },
+        { type: 'image', src: '/images/avatar/AVATAR 5 KADIN.svg', alt: 'Avatar 5 Kadın' },
+        { type: 'image', src: '/images/avatar/AVATAR 5 ERKEK.svg', alt: 'Avatar 5 Erkek' },
       ]
     },
     '3d': {
@@ -72,24 +75,87 @@ function ProfileCustomizationPage() {
       items: ['😀', '😁', '😎', '🤓', '🥳', '😇', '🤠', '🥸', '😈', '👻', '💀', '🤡', '👹', '👺', '🤖', '👽'].map(emoji => ({ type: 'emoji', value: emoji }))
     },
     animals: {
-      name: 'Hayvanlar',
+      name: 'Hayvanlar 🐱',
       icon: '🐱',
-      items: ['🐱', '🐶', '🐭', '🐹', '🐰', '🦊', '🐻', '🐼', '🐨', '🐯', '🦁', '🐮', '🐷', '🐸', '🐵', '🐔'].map(emoji => ({ type: 'emoji', value: emoji }))
+      items: [
+        { type: 'image', src: '/images/avatar/ANİMAL 1.svg', alt: 'Hayvan 1' },
+        { type: 'image', src: '/images/avatar/ANİMAL 2.svg', alt: 'Hayvan 2' },
+        { type: 'image', src: '/images/avatar/ANİMAL 3.svg', alt: 'Hayvan 3' },
+        { type: 'image', src: '/images/avatar/ANİMAL 4.svg', alt: 'Hayvan 4' },
+        { type: 'image', src: '/images/avatar/ANİMAL 5.svg', alt: 'Hayvan 5' },
+        { type: 'image', src: '/images/avatar/ANİMAL 6.svg', alt: 'Hayvan 6' },
+        { type: 'image', src: '/images/avatar/ANİMAL 7.svg', alt: 'Hayvan 7' },
+        { type: 'image', src: '/images/avatar/ANİMAL 8.svg', alt: 'Hayvan 8' },
+        ...['🐱', '🐶', '🐭', '🐹', '🐰', '🦊', '🐻', '🐼', '🐨', '🐯', '🦁', '🐮', '🐷', '🐸', '🐵', '🐔'].map(emoji => ({ type: 'emoji', value: emoji }))
+      ]
     },
     fantasy: {
-      name: 'Fantastik',
+      name: 'Fantastik 🦄',
       icon: '🦄',
-      items: ['🦄', '🐉', '🐲', '🦖', '🦕', '🐙', '🦑', '🦋', '🐝', '🐞', '🦗', '🕷️', '🦂', '🦀', '🦞', '🐢'].map(emoji => ({ type: 'emoji', value: emoji }))
+      items: [
+        { type: 'image', src: '/images/avatar/fantastik 1.svg', alt: 'Fantastik 1' },
+        { type: 'image', src: '/images/avatar/fantastik 2.svg', alt: 'Fantastik 2' },
+        { type: 'image', src: '/images/avatar/fantastik 3.svg', alt: 'Fantastik 3' },
+        { type: 'image', src: '/images/avatar/fantastik 4.svg', alt: 'Fantastik 4' },
+        { type: 'image', src: '/images/avatar/fantastik 5.svg', alt: 'Fantastik 5' },
+        { type: 'image', src: '/images/avatar/fantastik 6.svg', alt: 'Fantastik 6' },
+        { type: 'image', src: '/images/avatar/fantastik 7.svg', alt: 'Fantastik 7' },
+        { type: 'image', src: '/images/avatar/fantastik 8.svg', alt: 'Fantastik 8' },
+        ...['🦄', '🐉', '🐲', '🦖', '🦕', '🐙', '🦑', '🦋', '🐝', '🐞', '🦗', '🕷️', '🦂', '🦀', '🦞', '🐢'].map(emoji => ({ type: 'emoji', value: emoji }))
+      ]
     },
     objects: {
       name: 'Objeler',
       icon: '⭐',
-      items: ['⭐', '🌟', '✨', '💫', '🔥', '💧', '⚡', '☄️', '💎', '👑', '🎭', '🎨', '🎮', '🎯', '🎪', '🎬'].map(emoji => ({ type: 'emoji', value: emoji }))
+      items: [
+        { type: 'image', src: '/images/avatar/DÜF 1.svg', alt: 'Dif 1' },
+        { type: 'image', src: '/images/avatar/DÜF 2.svg', alt: 'Dif 2' },
+        { type: 'image', src: '/images/avatar/DÜF 3.svg', alt: 'Dif 3' },
+        { type: 'image', src: '/images/avatar/DÜF 4.svg', alt: 'Dif 4' },
+        { type: 'image', src: '/images/avatar/DÜF 5.svg', alt: 'Dif 5' },
+        { type: 'image', src: '/images/avatar/DÜF 6.svg', alt: 'Dif 6' },
+        { type: 'image', src: '/images/avatar/INST 1.svg', alt: 'Enstrüman 1' },
+        { type: 'image', src: '/images/avatar/INST 2.svg', alt: 'Enstrüman 2' },
+        { type: 'image', src: '/images/avatar/INST 3.svg', alt: 'Enstrüman 3' },
+        { type: 'image', src: '/images/avatar/INST 4.svg', alt: 'Enstrüman 4' },
+        { type: 'image', src: '/images/avatar/INST 5.svg', alt: 'Enstrüman 5' },
+        ...['⭐', '🌟', '✨', '💫', '🔥', '💧', '⚡', '☄️', '💎', '👑', '🎭', '🎨', '🎮', '🎯', '🎪', '🎬'].map(emoji => ({ type: 'emoji', value: emoji }))
+      ]
     },
     food: {
-      name: 'Yiyecekler',
+      name: 'Yiyecekler 🍕',
       icon: '🍕',
-      items: ['🍕', '🍔', '🌮', '🍟', '🍿', '🧋', '🍩', '🍪', '🎂', '🍰', '🧁', '🍓', '🍉', '🍊', '🍌', '🥑'].map(emoji => ({ type: 'emoji', value: emoji }))
+      items: [
+        { type: 'image', src: '/images/avatar/FOOD 1.svg', alt: 'Yiyecek 1' },
+        { type: 'image', src: '/images/avatar/FOOD 2.svg', alt: 'Yiyecek 2' },
+        { type: 'image', src: '/images/avatar/FOOD 3.svg', alt: 'Yiyecek 3' },
+        { type: 'image', src: '/images/avatar/FOOD 4.svg', alt: 'Yiyecek 4' },
+        { type: 'image', src: '/images/avatar/FOOD5.svg', alt: 'Yiyecek 5' },
+        { type: 'image', src: '/images/avatar/FOOD 6.svg', alt: 'Yiyecek 6' },
+        { type: 'image', src: '/images/avatar/FOOD 7.svg', alt: 'Yiyecek 7' },
+        { type: 'image', src: '/images/avatar/FOOD 8.svg', alt: 'Yiyecek 8' },
+        { type: 'image', src: '/images/avatar/FOOD 9.svg', alt: 'Yiyecek 9' },
+        ...['🍕', '🍔', '🌮', '🍟', '🍿', '🧋', '🍩', '🍪', '🎂', '🍰', '🧁', '🍓', '🍉', '🍊', '🍌', '🥑'].map(emoji => ({ type: 'emoji', value: emoji }))
+      ]
+    },
+    fruits: {
+      name: 'Meyveler 🍓',
+      icon: '🍓',
+      items: [
+        { type: 'image', src: '/images/avatar/FRUİT 1.svg', alt: 'Meyve 1' },
+        { type: 'image', src: '/images/avatar/FRUİT 2.svg', alt: 'Meyve 2' },
+        { type: 'image', src: '/images/avatar/FRUİT 3.svg', alt: 'Meyve 3' },
+        { type: 'image', src: '/images/avatar/FRUİT 4.svg', alt: 'Meyve 4' },
+        { type: 'image', src: '/images/avatar/FRUİT 5.svg', alt: 'Meyve 5' },
+        { type: 'image', src: '/images/avatar/FRUİT 6.svg', alt: 'Meyve 6' },
+        { type: 'image', src: '/images/avatar/FRUİT 7.svg', alt: 'Meyve 7' },
+        { type: 'image', src: '/images/avatar/FRUİT 8.svg', alt: 'Meyve 8' },
+        { type: 'image', src: '/images/avatar/FRUİT 9.svg', alt: 'Meyve 9' },
+        { type: 'image', src: '/images/avatar/FRUİT 10.svg', alt: 'Meyve 10' },
+        { type: 'image', src: '/images/avatar/FRUİT 11.svg', alt: 'Meyve 11' },
+        { type: 'image', src: '/images/avatar/FRUİT 12.svg', alt: 'Meyve 12' },
+        ...['🍎', '🍏', '🍊', '🍋', '🍌', '🍉', '🍇', '🍓', '🫐', '🍈', '🍒', '🍑', '🥭', '🍍', '🥥', '🥝'].map(emoji => ({ type: 'emoji', value: emoji }))
+      ]
     },
     symbols: {
       name: 'Semboller',
@@ -98,18 +164,44 @@ function ProfileCustomizationPage() {
     }
   }
 
-  // Avatar arkaplan renkleri
+  // Avatar arkaplan renkleri - Daha zengin ve çeşitli
   const avatarBackgrounds = [
-    { name: 'Gökyüzü Mavi 🌤️', gradient: 'bg-gradient-to-br from-sky-400 to-blue-500', border: 'border-sky-400' },
-    { name: 'Pembe Bulut ☁️', gradient: 'bg-gradient-to-br from-pink-300 to-purple-400', border: 'border-pink-300' },
-    { name: 'Mor Rüya 💜', gradient: 'bg-gradient-to-br from-purple-400 to-pink-400', border: 'border-purple-400' },
-    { name: 'Turkuaz Okyanus 🌊', gradient: 'bg-gradient-to-br from-cyan-400 to-blue-500', border: 'border-cyan-400' },
-    { name: 'Neon Yeşil 💚', gradient: 'bg-gradient-to-br from-green-400 to-emerald-500', border: 'border-green-400' },
-    { name: 'Gün Batımı 🌅', gradient: 'bg-gradient-to-br from-orange-400 to-red-500', border: 'border-orange-400' },
-    { name: 'Altın Işık ✨', gradient: 'bg-gradient-to-br from-yellow-300 to-orange-400', border: 'border-yellow-400' },
-    { name: 'Gümüş Glow 🪙', gradient: 'bg-gradient-to-br from-gray-300 to-slate-400', border: 'border-gray-400' },
-    { name: 'Gökkuşağı 🌈', gradient: 'bg-gradient-to-br from-purple-400 via-pink-400 to-orange-400', border: 'border-pink-400' },
-    { name: 'Beyaz ⚪', gradient: 'bg-white', border: 'border-gray-200' },
+    // Saf Renkler
+    { name: 'Beyaz ⚪', gradient: 'bg-white', border: 'border-gray-200', emoji: '⚪' },
+    { name: 'Siyah ⚫', gradient: 'bg-gradient-to-br from-gray-800 to-gray-900', border: 'border-gray-900', emoji: '⚫' },
+    
+    // Mavi Tonları
+    { name: 'Gökyüzü Mavi 🌤️', gradient: 'bg-gradient-to-br from-sky-300 via-sky-400 to-blue-500', border: 'border-sky-400', emoji: '🌤️' },
+    { name: 'Okyanus Mavisi 🌊', gradient: 'bg-gradient-to-br from-blue-400 via-cyan-400 to-teal-500', border: 'border-cyan-400', emoji: '🌊' },
+    { name: 'Gece Mavisi 🌙', gradient: 'bg-gradient-to-br from-indigo-600 via-blue-700 to-purple-800', border: 'border-indigo-600', emoji: '🌙' },
+    
+    // Pembe & Mor Tonları
+    { name: 'Pembe Bulut ☁️', gradient: 'bg-gradient-to-br from-pink-200 via-pink-300 to-purple-300', border: 'border-pink-300', emoji: '☁️' },
+    { name: 'Mor Rüya 💜', gradient: 'bg-gradient-to-br from-purple-400 via-violet-400 to-pink-400', border: 'border-purple-400', emoji: '💜' },
+    { name: 'Fuşya Parıltı 💗', gradient: 'bg-gradient-to-br from-fuchsia-400 via-pink-400 to-rose-500', border: 'border-fuchsia-400', emoji: '💗' },
+    
+    // Yeşil Tonları
+    { name: 'Neon Yeşil 💚', gradient: 'bg-gradient-to-br from-green-300 via-emerald-400 to-teal-500', border: 'border-green-400', emoji: '💚' },
+    { name: 'Orman Yeşili 🌲', gradient: 'bg-gradient-to-br from-green-600 via-emerald-600 to-teal-700', border: 'border-green-600', emoji: '🌲' },
+    { name: 'Mint Yeşili 🍃', gradient: 'bg-gradient-to-br from-teal-200 via-green-300 to-emerald-400', border: 'border-teal-300', emoji: '🍃' },
+    
+    // Turuncu & Kırmızı Tonları
+    { name: 'Gün Batımı 🌅', gradient: 'bg-gradient-to-br from-orange-300 via-orange-400 to-red-500', border: 'border-orange-400', emoji: '🌅' },
+    { name: 'Ateş 🔥', gradient: 'bg-gradient-to-br from-red-500 via-orange-500 to-yellow-400', border: 'border-red-500', emoji: '🔥' },
+    { name: 'Mercan 🪸', gradient: 'bg-gradient-to-br from-rose-400 via-coral-400 to-orange-500', border: 'border-rose-400', emoji: '🪸' },
+    
+    // Sarı & Altın Tonları
+    { name: 'Altın Işık ✨', gradient: 'bg-gradient-to-br from-yellow-200 via-yellow-300 to-orange-400', border: 'border-yellow-400', emoji: '✨' },
+    { name: 'Güneş ☀️', gradient: 'bg-gradient-to-br from-yellow-300 via-amber-400 to-orange-500', border: 'border-yellow-400', emoji: '☀️' },
+    
+    // Gri & Metalik Tonlar
+    { name: 'Gümüş Glow 🪙', gradient: 'bg-gradient-to-br from-gray-200 via-gray-300 to-slate-400', border: 'border-gray-400', emoji: '🪙' },
+    { name: 'Platin 💎', gradient: 'bg-gradient-to-br from-slate-300 via-gray-400 to-zinc-500', border: 'border-slate-400', emoji: '💎' },
+    
+    // Özel & Gökkuşağı
+    { name: 'Gökkuşağı 🌈', gradient: 'bg-gradient-to-r from-red-400 via-yellow-400 via-green-400 via-blue-400 to-purple-400', border: 'border-pink-400', emoji: '🌈' },
+    { name: 'Galaksi 🌌', gradient: 'bg-gradient-to-br from-purple-900 via-violet-800 to-indigo-900', border: 'border-purple-900', emoji: '🌌' },
+    { name: 'Aurora 🌠', gradient: 'bg-gradient-to-br from-teal-400 via-purple-500 to-pink-500', border: 'border-teal-400', emoji: '🌠' },
   ]
 
   // Avatar çerçeveleri (lig seviyesine göre)
@@ -359,20 +451,21 @@ function ProfileCustomizationPage() {
   const allBadges = [...TV_SHOW_BADGES.filter(b => b.unlocked).slice(0, 12)]
 
   const handleSave = () => {
-    // Save logic here
+    // Update the global profile context
+    updateProfile(localProfile)
     alert('Profil ayarların kaydedildi! ✨')
   }
 
   const toggleShowcaseBadge = (badgeId: string) => {
-    if (profile.showcaseBadges.includes(badgeId)) {
+    if (localProfile.showcaseBadges.includes(badgeId)) {
       setProfile({
-        ...profile,
-        showcaseBadges: profile.showcaseBadges.filter(id => id !== badgeId)
+        ...localProfile,
+        showcaseBadges: localProfile.showcaseBadges.filter(id => id !== badgeId)
       })
-    } else if (profile.showcaseBadges.length < 6) {
+    } else if (localProfile.showcaseBadges.length < 6) {
       setProfile({
-        ...profile,
-        showcaseBadges: [...profile.showcaseBadges, badgeId]
+        ...localProfile,
+        showcaseBadges: [...localProfile.showcaseBadges, badgeId]
       })
     }
   }
@@ -392,22 +485,22 @@ function ProfileCustomizationPage() {
           <div className="max-w-6xl mx-auto space-y-6">
             
             {/* Profile Preview */}
-            <Card className={`bg-gradient-to-br ${themeColors.find(t => t.name === profile.theme)?.gradient || 'from-purple-500 via-pink-500 to-orange-500'}`}>
+            <Card className={`bg-gradient-to-br ${themeColors.find(t => t.name === localProfile.theme)?.gradient || 'from-purple-500 via-pink-500 to-orange-500'}`}>
               <CardBody className="p-8">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center space-x-6">
                     <div className="relative">
                       <motion.div
                         whileHover={{ scale: 1.05 }}
-                        className={`w-24 h-24 ${avatarBackground} rounded-full flex items-center justify-center ${profile.avatar.startsWith('/images/') ? 'p-2 overflow-hidden' : 'text-5xl'} ${avatarFrame} shadow-xl`}
+                        className={`w-24 h-24 ${avatarBackground} rounded-full flex items-center justify-center ${localProfile.avatar.startsWith('/images/') ? 'p-2 overflow-hidden' : 'text-5xl'} ${avatarFrame} shadow-xl`}
                       >
-                        {profile.avatar.startsWith('/images/') ? (
+                        {localProfile.avatar.startsWith('/images/') ? (
                           <img 
-                            src={profile.avatar} 
+                            src={localProfile.avatar} 
                             alt="Profile Avatar" 
                             className="w-full h-full object-cover rounded-full"
                           />
-                        ) : profile.avatar}
+                        ) : localProfile.avatar}
                       </motion.div>
                       <motion.div
                         animate={{ rotate: 360 }}
@@ -418,8 +511,8 @@ function ProfileCustomizationPage() {
                       </motion.div>
                     </div>
                     <div className="text-white">
-                      <h2 className="text-3xl font-bold mb-2">{profile.displayName}</h2>
-                      <p className="text-white/90 mb-3 max-w-md">{profile.bio}</p>
+                      <h2 className="text-3xl font-bold mb-2">{localProfile.displayName}</h2>
+                      <p className="text-white/90 mb-3 max-w-md">{localProfile.bio}</p>
                       <div className="flex items-center space-x-2">
                         <Chip 
                           size="sm" 
@@ -433,14 +526,14 @@ function ProfileCustomizationPage() {
                           className="bg-white/20 text-white font-bold"
                           startContent={<Eye className="w-3 h-3" />}
                         >
-                          {profile.showcaseBadges.length} Vitrin Rozeti
+                          {localProfile.showcaseBadges.length} Vitrin Rozeti
                         </Chip>
                         <Chip 
                           size="sm" 
                           className="bg-white/20 text-white font-bold"
                           startContent={<Palette className="w-3 h-3" />}
                         >
-                          Tema: {profile.theme}
+                          Tema: {localProfile.theme}
                         </Chip>
                       </div>
                     </div>
@@ -448,7 +541,7 @@ function ProfileCustomizationPage() {
                   <Button
                     size="lg"
                     className="bg-white font-bold"
-                    style={{ color: profile.accentColor }}
+                    style={{ color: localProfile.accentColor }}
                     startContent={<Save className="w-5 h-5" />}
                     onPress={handleSave}
                   >
@@ -457,11 +550,11 @@ function ProfileCustomizationPage() {
                 </div>
 
                 {/* Showcase Badges */}
-                {profile.showcaseBadges.length > 0 && (
+                {localProfile.showcaseBadges.length > 0 && (
                   <div className="mt-6 pt-6 border-t border-white/20">
                     <p className="text-white/90 text-sm mb-3 font-semibold">VİTRİN ROZETLERİ</p>
                     <div className="flex flex-wrap gap-3">
-                      {profile.showcaseBadges.map(badgeId => {
+                      {localProfile.showcaseBadges.map(badgeId => {
                         const badge = allBadges.find(b => b.id === badgeId)
                         if (!badge) return null
                         return (
@@ -543,7 +636,7 @@ function ProfileCustomizationPage() {
                           Görünen Ad
                         </label>
                         <Input
-                          value={profile.displayName}
+                          value={localProfile.displayName}
                           onValueChange={(value) => setProfile({ ...profile, displayName: value })}
                           placeholder="Adın veya takma adın"
                           size="lg"
@@ -555,7 +648,7 @@ function ProfileCustomizationPage() {
                           Biyografi
                         </label>
                         <Textarea
-                          value={profile.bio}
+                          value={localProfile.bio}
                           onValueChange={(value) => setProfile({ ...profile, bio: value })}
                           placeholder="Kendini tanıt..."
                           size="lg"
@@ -563,7 +656,7 @@ function ProfileCustomizationPage() {
                           maxLength={150}
                         />
                         <p className="text-xs text-gray-500 mt-1">
-                          {profile.bio.length}/150 karakter
+                          {localProfile.bio.length}/150 karakter
                         </p>
                       </div>
 
@@ -581,15 +674,15 @@ function ProfileCustomizationPage() {
                             </div>
                             <motion.div
                               whileHover={{ scale: 1.1, rotate: 5 }}
-                              className={`w-20 h-20 ${avatarBackground} rounded-full flex items-center justify-center ${profile.avatar.startsWith('/images/') ? 'p-1 overflow-hidden' : 'text-4xl'} ${avatarFrame} transition-all`}
+                              className={`w-20 h-20 ${avatarBackground} rounded-full flex items-center justify-center ${localProfile.avatar.startsWith('/images/') ? 'p-1 overflow-hidden' : 'text-4xl'} ${avatarFrame} transition-all`}
                             >
-                              {profile.avatar.startsWith('/images/') ? (
+                              {localProfile.avatar.startsWith('/images/') ? (
                                 <img 
-                                  src={profile.avatar} 
+                                  src={localProfile.avatar} 
                                   alt="Avatar" 
                                   className="w-full h-full object-cover rounded-full"
                                 />
-                              ) : profile.avatar}
+                              ) : localProfile.avatar}
                             </motion.div>
                           </div>
                         </CardBody>
@@ -639,7 +732,7 @@ function ProfileCustomizationPage() {
                                 whileTap={{ scale: 0.9 }}
                                 onClick={() => setProfile({ ...profile, avatar: avatarValue })}
                                 className={`w-12 h-12 rounded-xl flex items-center justify-center ${isImage ? 'p-1 overflow-hidden' : 'text-2xl'} transition-all ${
-                                  profile.avatar === avatarValue
+                                  localProfile.avatar === avatarValue
                                     ? 'bg-gradient-to-br from-purple-500 to-pink-500 shadow-lg ring-4 ring-purple-300 dark:ring-purple-700'
                                     : 'bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700'
                                 }`}
@@ -654,31 +747,33 @@ function ProfileCustomizationPage() {
                       {/* Avatar Arkaplan Seçimi */}
                       <div>
                         <label className="block text-sm font-medium mb-3 text-gray-700 dark:text-gray-300">
-                          Avatar Arkaplanı
+                          Avatar Arkaplanı (21 Renk)
                         </label>
-                        <div className="grid grid-cols-4 gap-3">
+                        <div className="grid grid-cols-3 md:grid-cols-5 lg:grid-cols-6 gap-3">
                           {avatarBackgrounds.map((bg, index) => (
                             <motion.button
                               key={index}
                               whileHover={{ scale: 1.05 }}
                               whileTap={{ scale: 0.95 }}
                               onClick={() => setAvatarBackground(bg.gradient)}
-                              className={`p-3 rounded-xl transition-all ${
+                              className={`rounded-xl transition-all ${
                                 avatarBackground === bg.gradient
                                   ? 'ring-4 ring-purple-500 dark:ring-purple-400'
                                   : 'ring-2 ring-gray-200 dark:ring-gray-700'
                               }`}
                             >
-                              <div className={`h-16 ${bg.gradient} rounded-lg mb-2 flex items-center justify-center ${profile.avatar.startsWith('/images/') ? 'p-1' : 'text-3xl'}`}>
-                                {profile.avatar.startsWith('/images/') ? (
-                                  <img 
-                                    src={profile.avatar} 
-                                    alt="Avatar" 
-                                    className="w-full h-full object-cover rounded-lg"
-                                  />
-                                ) : profile.avatar}
+                              <div className="relative w-full aspect-square p-2">
+                                <div className={`w-full h-full ${bg.gradient} rounded-lg flex items-center justify-center ${localProfile.avatar.startsWith('/images/') ? 'p-2' : 'text-4xl'}`}>
+                                  {localProfile.avatar.startsWith('/images/') ? (
+                                    <img 
+                                      src={localProfile.avatar} 
+                                      alt="Avatar" 
+                                      className="w-full h-full object-cover rounded-lg"
+                                    />
+                                  ) : localProfile.avatar}
+                                </div>
                               </div>
-                              <p className="text-xs font-medium text-gray-700 dark:text-gray-300">
+                              <p className="text-xs font-medium text-gray-700 dark:text-gray-300 px-2 pb-2 text-center">
                                 {bg.name}
                               </p>
                             </motion.button>
@@ -692,7 +787,7 @@ function ProfileCustomizationPage() {
                           Avatar Çerçevesi
                           <Chip size="sm" color="warning" variant="flat">Lig Ödülü</Chip>
                         </label>
-                        <div className="grid grid-cols-4 gap-3">
+                        <div className="grid grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
                           {avatarFrames.map((frame, index) => {
                             const unlocked = isThemeUnlocked(frame.requiredLeague)
                             return (
@@ -702,28 +797,32 @@ function ProfileCustomizationPage() {
                                 whileTap={unlocked ? { scale: 0.95 } : {}}
                                 onClick={() => unlocked && setAvatarFrame(frame.style)}
                                 disabled={!unlocked}
-                                className={`p-3 rounded-xl transition-all relative ${
+                                className={`rounded-xl transition-all relative ${
                                   avatarFrame === frame.style
                                     ? 'ring-4 ring-purple-500 dark:ring-purple-400 bg-purple-50 dark:bg-purple-900/20'
                                     : 'ring-2 ring-gray-200 dark:ring-gray-700 bg-white dark:bg-gray-800'
                                 } ${!unlocked ? 'opacity-50 cursor-not-allowed' : ''}`}
                               >
-                                <div className={`h-16 ${avatarBackground} rounded-full mb-2 flex items-center justify-center ${profile.avatar.startsWith('/images/') ? 'p-1' : 'text-3xl'} ${frame.style} ${frame.shadow}`}>
-                                  {profile.avatar.startsWith('/images/') ? (
+                                <div className="relative w-full aspect-square p-2">
+                                  <div className={`w-full h-full ${avatarBackground} rounded-full flex items-center justify-center ${localProfile.avatar.startsWith('/images/') ? 'p-2' : 'text-4xl'} ${frame.style} ${frame.shadow}`}>
+                                  {localProfile.avatar.startsWith('/images/') ? (
                                     <img 
-                                      src={profile.avatar} 
+                                      src={localProfile.avatar} 
                                       alt="Avatar" 
                                       className="w-full h-full object-cover rounded-full"
                                     />
-                                  ) : profile.avatar}
+                                  ) : localProfile.avatar}
+                                  </div>
                                 </div>
-                                <p className="text-xs font-medium text-gray-700 dark:text-gray-300">
+                                <p className="text-xs font-medium text-gray-700 dark:text-gray-300 px-2 pb-2 text-center">
                                   {frame.name}
                                 </p>
                                 {frame.animated && (
-                                  <Chip size="sm" className="mt-1 text-[10px]" color="warning" variant="flat">
-                                    Animasyonlu
-                                  </Chip>
+                                  <div className="px-2 pb-2">
+                                    <Chip size="sm" className="text-[10px] w-full" color="warning" variant="flat">
+                                      Animasyonlu
+                                    </Chip>
+                                  </div>
                                 )}
                                 {!unlocked && (
                                   <div className="absolute inset-0 flex items-center justify-center bg-black/50 rounded-xl">
@@ -783,7 +882,7 @@ function ProfileCustomizationPage() {
                                   })}
                                   disabled={!unlocked}
                                   className={`p-4 rounded-xl transition-all relative ${
-                                    profile.theme === theme.name
+                                    localProfile.theme === theme.name
                                       ? 'ring-4 ring-offset-2 ring-purple-500 dark:ring-offset-gray-900'
                                       : ''
                                   } ${!unlocked ? 'opacity-40 cursor-not-allowed' : ''}`}
@@ -823,7 +922,7 @@ function ProfileCustomizationPage() {
                                   })}
                                   disabled={!unlocked}
                                   className={`p-4 rounded-xl transition-all relative ${
-                                    profile.theme === theme.name
+                                    localProfile.theme === theme.name
                                       ? 'ring-4 ring-offset-2 ring-purple-500 dark:ring-offset-gray-900'
                                       : ''
                                   } ${!unlocked ? 'opacity-40 cursor-not-allowed' : ''}`}
@@ -863,7 +962,7 @@ function ProfileCustomizationPage() {
                                   })}
                                   disabled={!unlocked}
                                   className={`p-4 rounded-xl transition-all relative ${
-                                    profile.theme === theme.name
+                                    localProfile.theme === theme.name
                                       ? 'ring-4 ring-offset-2 ring-purple-500 dark:ring-offset-gray-900'
                                       : ''
                                   } ${!unlocked ? 'opacity-40 cursor-not-allowed' : ''}`}
@@ -903,7 +1002,7 @@ function ProfileCustomizationPage() {
                                   })}
                                   disabled={!unlocked}
                                   className={`p-4 rounded-xl transition-all relative ${
-                                    profile.theme === theme.name
+                                    localProfile.theme === theme.name
                                       ? 'ring-4 ring-offset-2 ring-purple-500 dark:ring-offset-gray-900'
                                       : ''
                                   } ${!unlocked ? 'opacity-40 cursor-not-allowed' : ''}`}
@@ -943,7 +1042,7 @@ function ProfileCustomizationPage() {
                                   })}
                                   disabled={!unlocked}
                                   className={`p-4 rounded-xl transition-all relative ${
-                                    profile.theme === theme.name
+                                    localProfile.theme === theme.name
                                       ? 'ring-4 ring-offset-2 ring-purple-500 dark:ring-offset-gray-900'
                                       : ''
                                   } ${!unlocked ? 'opacity-40 cursor-not-allowed' : ''}`}
@@ -983,7 +1082,7 @@ function ProfileCustomizationPage() {
                                   })}
                                   disabled={!unlocked}
                                   className={`p-4 rounded-xl transition-all relative ${
-                                    profile.theme === theme.name
+                                    localProfile.theme === theme.name
                                       ? 'ring-4 ring-offset-2 ring-purple-500 dark:ring-offset-gray-900'
                                       : ''
                                   } ${!unlocked ? 'opacity-40 cursor-not-allowed' : ''}`}
@@ -1024,7 +1123,7 @@ function ProfileCustomizationPage() {
                                   })}
                                   disabled={!unlocked}
                                   className={`p-4 rounded-xl transition-all relative ${
-                                    profile.theme === theme.name
+                                    localProfile.theme === theme.name
                                       ? 'ring-4 ring-offset-2 ring-yellow-500 dark:ring-offset-gray-900 shadow-xl shadow-yellow-500/20'
                                       : ''
                                   } ${!unlocked ? 'opacity-40 cursor-not-allowed' : ''}`}
@@ -1055,13 +1154,13 @@ function ProfileCustomizationPage() {
                     <div className="space-y-6">
                       <div className="p-4 bg-gradient-to-r from-purple-50 to-pink-50 dark:from-purple-900/20 dark:to-pink-900/20 rounded-lg">
                         <p className="text-sm text-gray-700 dark:text-gray-300">
-                          <strong>Vitrin Rozetleri:</strong> Profilinde gösterilecek en özel {profile.showcaseBadges.length}/6 rozetini seç
+                          <strong>Vitrin Rozetleri:</strong> Profilinde gösterilecek en özel {localProfile.showcaseBadges.length}/6 rozetini seç
                         </p>
                       </div>
 
                       <div className="grid grid-cols-3 md:grid-cols-4 gap-4">
                         {allBadges.map(badge => {
-                          const isSelected = profile.showcaseBadges.includes(badge.id)
+                          const isSelected = localProfile.showcaseBadges.includes(badge.id)
                           return (
                             <motion.button
                               key={badge.id}
@@ -1109,10 +1208,10 @@ function ProfileCustomizationPage() {
                               </div>
                             </div>
                             <Switch
-                              isSelected={profile.privacy.showProfile}
+                              isSelected={localProfile.privacy.showProfile}
                               onValueChange={(value) => setProfile({
                                 ...profile,
-                                privacy: { ...profile.privacy, showProfile: value }
+                                privacy: { ...localProfile.privacy, showProfile: value }
                               })}
                             />
                           </div>
@@ -1126,10 +1225,10 @@ function ProfileCustomizationPage() {
                               </div>
                             </div>
                             <Switch
-                              isSelected={profile.privacy.showBadges}
+                              isSelected={localProfile.privacy.showBadges}
                               onValueChange={(value) => setProfile({
                                 ...profile,
-                                privacy: { ...profile.privacy, showBadges: value }
+                                privacy: { ...localProfile.privacy, showBadges: value }
                               })}
                             />
                           </div>
@@ -1143,10 +1242,10 @@ function ProfileCustomizationPage() {
                               </div>
                             </div>
                             <Switch
-                              isSelected={profile.privacy.showStats}
+                              isSelected={localProfile.privacy.showStats}
                               onValueChange={(value) => setProfile({
                                 ...profile,
-                                privacy: { ...profile.privacy, showStats: value }
+                                privacy: { ...localProfile.privacy, showStats: value }
                               })}
                             />
                           </div>
@@ -1160,10 +1259,10 @@ function ProfileCustomizationPage() {
                               </div>
                             </div>
                             <Switch
-                              isSelected={profile.privacy.showActivity}
+                              isSelected={localProfile.privacy.showActivity}
                               onValueChange={(value) => setProfile({
                                 ...profile,
-                                privacy: { ...profile.privacy, showActivity: value }
+                                privacy: { ...localProfile.privacy, showActivity: value }
                               })}
                             />
                           </div>
@@ -1184,10 +1283,10 @@ function ProfileCustomizationPage() {
                               </div>
                             </div>
                             <Switch
-                              isSelected={profile.notifications.email}
+                              isSelected={localProfile.notifications.email}
                               onValueChange={(value) => setProfile({
                                 ...profile,
-                                notifications: { ...profile.notifications, email: value }
+                                notifications: { ...localProfile.notifications, email: value }
                               })}
                             />
                           </div>
@@ -1201,10 +1300,10 @@ function ProfileCustomizationPage() {
                               </div>
                             </div>
                             <Switch
-                              isSelected={profile.notifications.push}
+                              isSelected={localProfile.notifications.push}
                               onValueChange={(value) => setProfile({
                                 ...profile,
-                                notifications: { ...profile.notifications, push: value }
+                                notifications: { ...localProfile.notifications, push: value }
                               })}
                             />
                           </div>
@@ -1218,10 +1317,10 @@ function ProfileCustomizationPage() {
                               </div>
                             </div>
                             <Switch
-                              isSelected={profile.notifications.badges}
+                              isSelected={localProfile.notifications.badges}
                               onValueChange={(value) => setProfile({
                                 ...profile,
-                                notifications: { ...profile.notifications, badges: value }
+                                notifications: { ...localProfile.notifications, badges: value }
                               })}
                             />
                           </div>

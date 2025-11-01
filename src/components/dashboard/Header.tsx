@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { useNavigate } from 'react-router-dom'
+import { useUserProfile } from '../../contexts/UserProfileContext'
+import { useDealerProfile } from '../../contexts/DealerProfileContext'
 import { 
   Input, 
   Button, 
@@ -35,6 +37,10 @@ interface HeaderProps {
 }
 
 function Header({ title = 'Dashboard', subtitle, userType = 'customer' }: HeaderProps) {
+  const customerProfile = userType === 'customer' ? useUserProfile() : null
+  const dealerProfile = userType === 'dealer' ? useDealerProfile() : null
+  const profile = userType === 'customer' ? customerProfile?.profile : dealerProfile?.profile
+  
   const navigate = useNavigate()
   const [searchValue, setSearchValue] = useState('')
   const [isSearchOpen, setIsSearchOpen] = useState(false)
@@ -237,33 +243,37 @@ function Header({ title = 'Dashboard', subtitle, userType = 'customer' }: Header
           {/* User Menu */}
           <Dropdown placement="bottom-end">
             <DropdownTrigger>
-              {userType === 'customer' ? (
-                <button className="transition-transform hover:scale-105">
-                  <div className="w-8 h-8 rounded-full overflow-hidden border-2 border-purple-300">
+              <button className="transition-transform hover:scale-105">
+                <div className="w-10 h-10 rounded-full overflow-hidden border-2 border-purple-300 flex items-center justify-center bg-gradient-to-br from-purple-100 to-pink-100 shadow-lg hover:shadow-xl transition-shadow">
+                  {profile?.avatar?.startsWith('/images/') ? (
+                    <img 
+                      src={profile.avatar} 
+                      alt={profile.displayName || 'User'}
+                      className="w-full h-full object-cover"
+                      onError={(e) => {
+                        console.error('Header avatar yüklenemedi!');
+                        e.currentTarget.style.display = 'none'
+                      }}
+                    />
+                  ) : profile?.avatar ? (
+                    <div className="text-xl">{profile.avatar}</div>
+                  ) : (
                     <img 
                       src="/images/avatar-girl-braids.png" 
                       alt="Profile" 
                       className="w-full h-full object-cover"
-                      onError={(e) => {
-                        console.error('Header avatar yüklenemedi!');
-                      }}
                     />
-                  </div>
-                </button>
-              ) : (
-                <Avatar
-                  as="button"
-                  className="transition-transform"
-                  src="https://i.pravatar.cc/150?u=a042581f4e29026024d"
-                  size="sm"
-                />
-              )}
+                  )}
+                </div>
+              </button>
             </DropdownTrigger>
             <DropdownMenu aria-label="Profile Actions" variant="flat">
               <DropdownItem key="profile" className="h-14 gap-2" textValue="Profile">
                 <p className="font-semibold">Signed in as</p>
                 <p className="font-semibold">
-                  {userType === 'dealer' ? 'sarah@company.com' : 'didar@email.com'}
+                  {userType === 'dealer' && dealerProfile?.profile?.email ? dealerProfile.profile.email : 
+                   userType === 'customer' && customerProfile?.profile?.displayName ? customerProfile.profile.displayName : 
+                   'user@email.com'}
                 </p>
               </DropdownItem>
               

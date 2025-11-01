@@ -138,15 +138,6 @@ function Logo({
           >
             QRATEX
           </motion.h1>
-          
-          <motion.p
-            className="text-xs text-gray-500 dark:text-gray-400 font-medium"
-            initial={animated ? { opacity: 0 } : {}}
-            animate={animated ? { opacity: 1 } : {}}
-            transition={{ delay: 0.6, duration: 0.4 }}
-          >
-            AI Feedback Platform
-          </motion.p>
         </motion.div>
       )}
     </motion.div>

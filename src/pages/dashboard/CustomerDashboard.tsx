@@ -6,6 +6,8 @@ import { useBadgeSystem } from '../../hooks/useBadgeSystem'
 import { useToast } from '../../contexts/ToastContext'
 import { useConfetti } from '../../hooks/useConfetti'
 import { useEasterEggs } from '../../hooks/useEasterEggs'
+import { useUserProfile } from '../../contexts/UserProfileContext'
+import { useCountUp } from '../../hooks/useCountUp'
 import BadgeCard from '../../components/badges/BadgeCard'
 import BadgeUnlockAnimation from '../../components/badges/BadgeUnlockAnimation'
 import { ExportButton } from '../../components/ui/ExportButton'
@@ -61,10 +63,17 @@ import GradientCard from '../../components/ui/GradientCard'
 import DailyRewardsWheel from '../../components/dashboard/DailyRewardsWheel'
 import LiveChallenges from '../../components/dashboard/LiveChallenges'
 import SocialActivityFeed from '../../components/dashboard/SocialActivityFeed'
+import DailyQuestsWidget from '../../components/dashboard/DailyQuestsWidget'
+import LeaderboardPreview from '../../components/dashboard/LeaderboardPreview'
+import ActivityTimeline from '../../components/dashboard/ActivityTimeline'
+import WeeklyStatsWidget from '../../components/dashboard/WeeklyStatsWidget'
+import AIRecommendationsWidget from '../../components/dashboard/AIRecommendationsWidget'
+import WidgetCustomization from '../../components/dashboard/WidgetCustomization'
 
 function CustomerDashboard() {
   const navigate = useNavigate()
   const { userBadges, userStats, notifications } = useBadgeSystem('current-user')
+  const { profile } = useUserProfile()
   const { showToast } = useToast()
   const { fireConfetti, fireworksConfetti, starConfetti, emojiConfetti } = useConfetti()
   const { handleTripleClick, triggerSecretBadge } = useEasterEggs()
@@ -80,6 +89,38 @@ function CustomerDashboard() {
   
   // 🔔 Canlı Bildirim Ticker State
   const [tickerIndex, setTickerIndex] = useState(0)
+  
+  // 🎨 Widget Özelleştirme State
+  const [showWidgetCustomization, setShowWidgetCustomization] = useState(false)
+  const [widgetSettings, setWidgetSettings] = useState(() => {
+    const saved = localStorage.getItem('dashboard-widgets')
+    return saved ? JSON.parse(saved) : {
+      dailyQuests: true,
+      leaderboard: true,
+      weeklyStats: true,
+      aiRecommendations: true,
+      activityTimeline: true,
+      dailyRewards: true,
+      liveChallenges: true
+    }
+  })
+
+  // Widget listesi
+  const widgets = [
+    { id: 'dailyQuests', name: 'Günlük Görevler', description: 'Günlük hedefler ve görevler', icon: Target, color: 'from-indigo-500 to-purple-500', enabled: widgetSettings.dailyQuests },
+    { id: 'leaderboard', name: 'Liderlik Tablosu', description: 'Top kullanıcılar ve sıralaman', icon: Trophy, color: 'from-purple-500 to-pink-500', enabled: widgetSettings.leaderboard },
+    { id: 'weeklyStats', name: 'Haftalık İstatistikler', description: 'Performans ve trend analizi', icon: BarChart3, color: 'from-green-500 to-emerald-500', enabled: widgetSettings.weeklyStats },
+    { id: 'aiRecommendations', name: 'AI Önerileri', description: 'Kişiselleştirilmiş öneriler', icon: Sparkles, color: 'from-indigo-500 to-purple-500', enabled: widgetSettings.aiRecommendations },
+    { id: 'activityTimeline', name: 'Son Aktiviteler', description: 'Aktivite geçmişin', icon: Clock, color: 'from-blue-500 to-cyan-500', enabled: widgetSettings.activityTimeline },
+    { id: 'dailyRewards', name: 'Günlük Ödül Çarkı', description: 'Ödül çevirme oyunu', icon: GiftIcon, color: 'from-pink-500 to-rose-500', enabled: widgetSettings.dailyRewards },
+    { id: 'liveChallenges', name: 'Canlı Meydan Okumalar', description: 'Aktif görevler', icon: Zap, color: 'from-red-500 to-orange-500', enabled: widgetSettings.liveChallenges }
+  ]
+
+  const handleToggleWidget = (widgetId: string) => {
+    const newSettings = { ...widgetSettings, [widgetId]: !widgetSettings[widgetId] }
+    setWidgetSettings(newSettings)
+    localStorage.setItem('dashboard-widgets', JSON.stringify(newSettings))
+  }
   
   // Saat güncelleme
   useEffect(() => {
@@ -126,6 +167,12 @@ function CustomerDashboard() {
   const weekComparison = 18 // % artış
   const giftPoints = 5420
   const socialContribution = 3200
+  
+  // Animasyonlu sayılar
+  const animatedPoints = useCountUp(totalPoints, 2000)
+  const animatedStreak = useCountUp(currentStreak, 1500)
+  const animatedProgress = useCountUp(weeklyProgress, 2000)
+  const animatedRank = useCountUp(leaderboardRank, 1800)
   
   // 📈 Güncellenmiş Stat Kartları
   const stats = [
@@ -635,7 +682,18 @@ function CustomerDashboard() {
                         }}
                       >
                         <div className="w-20 h-20 rounded-full overflow-hidden border-4 border-white shadow-xl bg-gradient-to-br from-blue-400 to-purple-400 flex items-center justify-center">
-                          <div className="text-4xl">👤</div>
+                          {profile.avatar.startsWith('/images/') ? (
+                            <img 
+                              src={profile.avatar} 
+                              alt={profile.displayName}
+                              className="w-full h-full object-cover"
+                              onError={(e) => {
+                                e.currentTarget.style.display = 'none'
+                              }}
+                            />
+                          ) : (
+                            <div className="text-4xl">{profile.avatar}</div>
+                          )}
                         </div>
                         {/* Online Status Badge */}
                         <div className="absolute bottom-0 right-0 flex items-center gap-1 bg-green-500 text-white text-xs font-semibold px-2 py-1 rounded-full shadow-lg">
@@ -651,7 +709,7 @@ function CustomerDashboard() {
                           animate={{ opacity: 1, x: 0 }}
                           transition={{ delay: 0.2 }}
                         >
-                          {greeting.text}, Ahmet! {greeting.emoji}
+                          {greeting.text}, {profile.displayName}! {greeting.emoji}
                         </motion.h2>
                         <motion.p 
                           className="text-sm md:text-base opacity-90 font-medium mb-2"
@@ -686,7 +744,7 @@ function CustomerDashboard() {
                         animate={{ scale: [1, 1.05, 1] }}
                         transition={{ duration: 2, repeat: Infinity }}
                       >
-                        {totalPoints.toLocaleString()}
+                        {animatedPoints.toLocaleString()}
                       </motion.p>
                       <div className="flex gap-2 justify-end">
                         <Button
@@ -950,6 +1008,171 @@ function CustomerDashboard() {
                 </motion.div>
               ))}
             </div>
+
+            {/* 🏆 Son Kazanılan Rozetler Showcase */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.35 }}
+            >
+              <Card className="relative overflow-hidden border-2 border-yellow-200 dark:border-yellow-800">
+                <div className="absolute top-0 left-0 w-60 h-60 bg-gradient-to-br from-yellow-400/20 to-orange-400/20 rounded-full blur-3xl" />
+                <CardBody className="p-6 relative z-10">
+                  <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 mb-6">
+                    <div className="flex items-center gap-3">
+                      <div className="w-12 h-12 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-xl flex items-center justify-center shadow-lg">
+                        <Trophy className="w-6 h-6 text-white" />
+                      </div>
+                      <div>
+                        <h3 className="text-xl font-bold text-gray-900 dark:text-white flex items-center gap-2">
+                          Son Kazanılan Rozetler
+                          <Chip size="sm" color="warning" variant="flat">
+                            🔥 Yeni!
+                          </Chip>
+                        </h3>
+                        <p className="text-sm text-gray-600 dark:text-gray-400">
+                          Şimdiye kadar <span className="font-bold text-purple-600">{userBadges.filter(b => b.unlocked).length}</span> rozet kazandın!
+                        </p>
+                      </div>
+                    </div>
+                    <Button
+                      color="warning"
+                      variant="shadow"
+                      endContent={<ArrowUpRight className="w-4 h-4" />}
+                      onClick={() => navigate('/customer/tv-badges')}
+                      className="font-semibold"
+                    >
+                      Tüm Rozetler
+                    </Button>
+                  </div>
+
+                  {/* Rozet Kartları */}
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    {userBadges.filter(b => b.unlocked).slice(0, 3).map((badge, index) => (
+                      <motion.div
+                        key={badge.id}
+                        initial={{ opacity: 0, scale: 0.8, rotateY: -180 }}
+                        animate={{ opacity: 1, scale: 1, rotateY: 0 }}
+                        transition={{ 
+                          delay: 0.5 + index * 0.1,
+                          type: "spring",
+                          stiffness: 100
+                        }}
+                        whileHover={{ 
+                          scale: 1.05,
+                          rotateY: 10,
+                          transition: { duration: 0.2 }
+                        }}
+                      >
+                        <Card 
+                          isPressable
+                          onClick={() => {
+                            setSelectedBadge(badge)
+                            starConfetti()
+                          }}
+                          className={`
+                            relative overflow-hidden cursor-pointer
+                            ${badge.rarity === 'legendary' ? 'bg-gradient-to-br from-yellow-50 to-orange-50 dark:from-yellow-900/20 dark:to-orange-900/20 border-2 border-yellow-400' :
+                              badge.rarity === 'epic' ? 'bg-gradient-to-br from-purple-50 to-pink-50 dark:from-purple-900/20 dark:to-pink-900/20 border-2 border-purple-400' :
+                              badge.rarity === 'rare' ? 'bg-gradient-to-br from-blue-50 to-cyan-50 dark:from-blue-900/20 dark:to-cyan-900/20 border-2 border-blue-400' :
+                              'bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-800 dark:to-gray-900 border-2 border-gray-300'}
+                          `}
+                        >
+                          <CardBody className="p-4">
+                            {/* Rozet İkonu */}
+                            <div className="relative mb-3">
+                              <motion.div
+                                animate={{ rotate: [0, 10, -10, 0] }}
+                                transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+                                className={`
+                                  w-16 h-16 mx-auto rounded-full flex items-center justify-center text-3xl
+                                  bg-gradient-to-br ${badge.gradient}
+                                  shadow-lg
+                                `}
+                              >
+                                {badge.svgPath ? (
+                                  <img
+                                    src={badge.svgPath}
+                                    alt={badge.name}
+                                    className="w-12 h-12 object-contain"
+                                  />
+                                ) : (
+                                  badge.icon
+                                )}
+                              </motion.div>
+                              {/* Parıltı efekti */}
+                              <motion.div
+                                className="absolute -top-1 -right-1 text-xl"
+                                animate={{ 
+                                  scale: [1, 1.3, 1],
+                                  rotate: [0, 180, 360]
+                                }}
+                                transition={{ duration: 3, repeat: Infinity }}
+                              >
+                                ✨
+                              </motion.div>
+                            </div>
+
+                            {/* Rozet Bilgisi */}
+                            <div className="text-center">
+                              <Chip
+                                size="sm"
+                                className={
+                                  badge.rarity === 'legendary' ? 'bg-yellow-500/20 border-yellow-500' :
+                                  badge.rarity === 'epic' ? 'bg-purple-500/20 border-purple-500' :
+                                  badge.rarity === 'rare' ? 'bg-blue-500/20 border-blue-500' :
+                                  'bg-gray-500/20 border-gray-500'
+                                }
+                                variant="bordered"
+                              >
+                                <span className="font-bold text-xs">
+                                  {badge.rarity === 'legendary' ? '⭐ Legendary' :
+                                   badge.rarity === 'epic' ? '💎 Epic' :
+                                   badge.rarity === 'rare' ? '🔷 Rare' : '⚪ Common'}
+                                </span>
+                              </Chip>
+
+                              <h4 className="font-bold text-sm text-gray-900 dark:text-white mt-2 mb-1">
+                                {badge.name}
+                              </h4>
+
+                              {badge.showName && (
+                                <p className="text-xs text-gray-600 dark:text-gray-400 mb-1">
+                                  📺 {badge.showName}
+                                </p>
+                              )}
+
+                              <p className="text-xs text-gray-700 dark:text-gray-300 line-clamp-2 mb-2">
+                                {badge.description}
+                              </p>
+
+                              <div className="flex items-center justify-center gap-2">
+                                <Chip
+                                  size="sm"
+                                  className="bg-gradient-to-r from-purple-500 to-pink-500 text-white font-bold"
+                                  startContent={<Star className="w-3 h-3" />}
+                                >
+                                  {badge.points}
+                                </Chip>
+                              </div>
+                            </div>
+
+                            {/* "Yeni!" etiketi */}
+                            <motion.div
+                              className="absolute top-2 right-2 bg-gradient-to-r from-red-500 to-pink-500 text-white text-xs font-bold px-2 py-1 rounded-full shadow-lg"
+                              animate={{ scale: [1, 1.1, 1] }}
+                              transition={{ duration: 1.5, repeat: Infinity }}
+                            >
+                              YENİ!
+                            </motion.div>
+                          </CardBody>
+                        </Card>
+                      </motion.div>
+                    ))}
+                  </div>
+                </CardBody>
+              </Card>
+            </motion.div>
 
             {/* 📅 Günlük Görev Özeti Widget */}
             <motion.div
@@ -1828,116 +2051,92 @@ function CustomerDashboard() {
               </motion.div>
             </div>
 
-            {/* 🎰 Günlük Ödül Çarkı & 🏆 Canlı Meydan Okumalar */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              {/* Daily Rewards Wheel */}
-              <motion.div
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ delay: 0.8 }}
-              >
-                <DailyRewardsWheel />
-              </motion.div>
+            {/* 🎯 Günlük Görevler & 🏆 Liderlik Tablosu */}
+            {(widgetSettings.dailyQuests || widgetSettings.leaderboard) && (
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                {/* Daily Quests */}
+                {widgetSettings.dailyQuests && (
+                  <motion.div
+                    initial={{ opacity: 0, scale: 0.95 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ delay: 0.8 }}
+                  >
+                    <DailyQuestsWidget />
+                  </motion.div>
+                )}
 
-              {/* Live Challenges */}
+                {/* Leaderboard Preview */}
+                {widgetSettings.leaderboard && (
+                  <motion.div
+                    initial={{ opacity: 0, scale: 0.95 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ delay: 0.9 }}
+                  >
+                    <LeaderboardPreview />
+                  </motion.div>
+                )}
+              </div>
+            )}
+
+            {/* 📊 Haftalık İstatistikler */}
+            {widgetSettings.weeklyStats && (
               <motion.div
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
-                transition={{ delay: 0.9 }}
+                transition={{ delay: 1.0 }}
               >
-                <LiveChallenges />
+                <WeeklyStatsWidget />
               </motion.div>
-            </div>
+            )}
 
             {/* 🤖 AI Önerileri */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.9 }}
-            >
-              <Card className="relative overflow-hidden border-2 border-cyan-200 dark:border-cyan-800">
-                <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-cyan-400/20 to-blue-400/20 rounded-full blur-2xl" />
-                <CardBody className="p-6 relative z-10">
-                  <div className="flex items-center justify-between mb-4">
-                    <h3 className="text-xl font-bold text-gray-900 dark:text-white flex items-center gap-2">
-                      🤖 Sana Özel AI Önerileri
-                      <Chip size="sm" color="primary" variant="flat" className="animate-pulse">
-                        Yeni
-                      </Chip>
-                    </h3>
-                    <Button
-                      size="sm"
-                      color="primary"
-                      variant="light"
-                      startContent={<Sparkles className="w-4 h-4" />}
-                      onClick={() => navigate('/customer/ai-assistant')}
-                    >
-                      AI Asistan
-                    </Button>
-                  </div>
+            {widgetSettings.aiRecommendations && (
+              <motion.div
+                initial={{ opacity: 0, scale: 0.95 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ delay: 1.2 }}
+              >
+                <AIRecommendationsWidget />
+              </motion.div>
+            )}
 
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    {aiRecommendations.map((rec, idx) => (
-                      <motion.div
-                        key={rec.id}
-                        initial={{ opacity: 0, scale: 0.95 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        transition={{ delay: 0.9 + idx * 0.1 }}
-                        whileHover={{ scale: 1.02 }}
-                      >
-                        <Card className="bg-gradient-to-br from-cyan-50 to-blue-50 dark:from-cyan-900/20 dark:to-blue-900/20 border-2 border-cyan-200 dark:border-cyan-800 h-full">
-                          <CardBody className="p-4">
-                            <div className="flex flex-col h-full">
-                              <div className="flex items-start gap-3 mb-3">
-                                <div className="text-3xl flex-shrink-0">{rec.icon}</div>
-                                <p className="text-sm text-gray-700 dark:text-gray-300 leading-relaxed flex-1">
-                                  {rec.text}
-                                </p>
-                              </div>
-                              <Button
-                                size="sm"
-                                color="primary"
-                                variant="flat"
-                                className="w-full mt-auto"
-                                endContent={<ArrowUpRight className="w-3 h-3" />}
-                                onClick={() => navigate(rec.link)}
-                              >
-                                {rec.action}
-                              </Button>
-                            </div>
-                          </CardBody>
-                        </Card>
-                      </motion.div>
-                    ))}
-                  </div>
+            {/* 💬 Son Aktiviteler Timeline */}
+            {widgetSettings.activityTimeline && (
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 1.4 }}
+              >
+                <ActivityTimeline />
+              </motion.div>
+            )}
 
-                  <div className="mt-4 pt-4 border-t border-gray-200 dark:border-gray-700">
-                    <div className="flex items-center justify-between">
-                      <p className="text-sm text-gray-600 dark:text-gray-400 flex items-center gap-2">
-                        <Sparkles className="w-4 h-4 text-cyan-500" />
-                        AI motorumuz senin için en iyi önerileri hazırlıyor
-                      </p>
-                      <Button
-                        size="sm"
-                        variant="light"
-                        className="text-cyan-600"
-                        endContent={<ArrowUpRight className="w-3 h-3" />}
-                        onClick={() => {
-                          showToast({
-                            type: 'info',
-                            title: 'AI Önerileri',
-                            message: 'Daha fazla öneri için AI Asistan sayfasını ziyaret edin!'
-                          })
-                          navigate('/customer/ai-assistant')
-                        }}
-                      >
-                        💡 Daha fazla öneri
-                      </Button>
-                    </div>
-                  </div>
-                </CardBody>
-              </Card>
-            </motion.div>
+            {/* 🎰 Günlük Ödül Çarkı & 🏆 Canlı Meydan Okumalar */}
+            {(widgetSettings.dailyRewards || widgetSettings.liveChallenges) && (
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                {/* Daily Rewards Wheel */}
+                {widgetSettings.dailyRewards && (
+                  <motion.div
+                    initial={{ opacity: 0, scale: 0.95 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ delay: 1.5 }}
+                  >
+                    <DailyRewardsWheel />
+                  </motion.div>
+                )}
+
+                {/* Live Challenges */}
+                {widgetSettings.liveChallenges && (
+                  <motion.div
+                    initial={{ opacity: 0, scale: 0.95 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ delay: 1.6 }}
+                  >
+                    <LiveChallenges />
+                  </motion.div>
+                )}
+              </div>
+            )}
 
             {/* 📊 Radar Chart & 🎵 Playlist - 2 Widget */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -2221,6 +2420,31 @@ function CustomerDashboard() {
           setSelectedBadge(null)
         }}
       />
+
+      {/* Widget Customization Modal */}
+      <WidgetCustomization
+        isOpen={showWidgetCustomization}
+        onClose={() => setShowWidgetCustomization(false)}
+        widgets={widgets}
+        onToggleWidget={handleToggleWidget}
+      />
+
+      {/* Floating Widget Customization Button */}
+      <motion.div
+        initial={{ opacity: 0, scale: 0 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ delay: 1 }}
+        className="fixed bottom-6 right-6 z-50"
+      >
+        <Button
+          isIconOnly
+          size="lg"
+          className="w-14 h-14 bg-gradient-to-r from-purple-500 to-pink-500 text-white shadow-2xl"
+          onClick={() => setShowWidgetCustomization(true)}
+        >
+          <Settings className="w-6 h-6" />
+        </Button>
+      </motion.div>
     </div>
   )
 }

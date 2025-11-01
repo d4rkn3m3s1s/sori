@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { Card, CardBody, Button, Chip, Progress } from '@nextui-org/react'
+import { Card, CardBody, Button, Chip, Progress, Modal, ModalContent, ModalHeader, ModalBody, ModalFooter, useDisclosure, Textarea, Select, SelectItem } from '@nextui-org/react'
 import { 
   Brain, 
   TrendingUp, 
@@ -15,17 +15,28 @@ import {
   Download,
   Settings,
   Play,
-  Pause
+  Pause,
+  Eye,
+  Sparkles
 } from 'lucide-react'
 import Sidebar from '../../components/dashboard/Sidebar'
 import Header from '../../components/dashboard/Header'
 import StatCard from '../../components/ui/StatCard'
 import GradientCard from '../../components/ui/GradientCard'
+import { useState } from 'react'
 
 function AIInsightsPage() {
+  const { isOpen: isConfigOpen, onOpen: onConfigOpen, onClose: onConfigClose } = useDisclosure()
+  const { isOpen: isDetailOpen, onOpen: onDetailOpen, onClose: onDetailClose } = useDisclosure()
+  const { isOpen: isActionOpen, onOpen: onActionOpen, onClose: onActionClose } = useDisclosure()
+  const [selectedInsight, setSelectedInsight] = useState<any>(null)
+  const [isRetraining, setIsRetraining] = useState(false)
+  const [isExporting, setIsExporting] = useState(false)
+  const [actionNote, setActionNote] = useState('')
+  const [actionType, setActionType] = useState('')
   const stats = [
     {
-      title: 'AI Predictions',
+      title: 'AI Tahminleri',
       value: '127',
       change: '+23%',
       changeType: 'positive' as const,
@@ -33,15 +44,15 @@ function AIInsightsPage() {
       gradient: 'primary' as const
     },
     {
-      title: 'Accuracy Rate',
-      value: '94.2%',
+      title: 'Doğruluk Oranı',
+      value: '%94.2',
       change: '+2.1%',
       changeType: 'positive' as const,
       icon: Target,
       gradient: 'success' as const
     },
     {
-      title: 'Insights Generated',
+      title: 'Üretilen İçgörüler',
       value: '45',
       change: '+18%',
       changeType: 'positive' as const,
@@ -49,7 +60,7 @@ function AIInsightsPage() {
       gradient: 'secondary' as const
     },
     {
-      title: 'Actions Taken',
+      title: 'Alınan Aksiyonlar',
       value: '32',
       change: '+12%',
       changeType: 'positive' as const,
@@ -58,104 +69,152 @@ function AIInsightsPage() {
     }
   ]
 
+  const handleRetrain = () => {
+    setIsRetraining(true)
+    setTimeout(() => {
+      setIsRetraining(false)
+      alert('✅ AI Modeli başarıyla yeniden eğitildi!')
+    }, 3000)
+  }
+
+  const handleExport = () => {
+    setIsExporting(true)
+    setTimeout(() => {
+      const data = JSON.stringify(aiInsights, null, 2)
+      const blob = new Blob([data], { type: 'application/json' })
+      const url = URL.createObjectURL(blob)
+      const a = document.createElement('a')
+      a.href = url
+      a.download = `ai-insights-${new Date().toISOString().split('T')[0]}.json`
+      document.body.appendChild(a)
+      a.click()
+      document.body.removeChild(a)
+      URL.revokeObjectURL(url)
+      setIsExporting(false)
+    }, 1000)
+  }
+
+  const handleViewDetails = (insight: any) => {
+    setSelectedInsight(insight)
+    onDetailOpen()
+  }
+
+  const handleTakeAction = (insight: any) => {
+    setSelectedInsight(insight)
+    setActionNote('')
+    setActionType('')
+    onActionOpen()
+  }
+
+  const handleSubmitAction = () => {
+    if (actionType && actionNote) {
+      alert(`✅ Aksiyon alındı!\n\nTip: ${actionType}\nNot: ${actionNote}`)
+      onActionClose()
+      setActionNote('')
+      setActionType('')
+    } else {
+      alert('⚠️ Lütfen aksiyon tipi ve not giriniz!')
+    }
+  }
+
   const aiInsights = [
     {
       id: 1,
       type: 'trend',
       priority: 'high',
-      title: 'Mobile Performance Issues Trending',
-      description: 'AI has detected a 23% increase in mobile app performance complaints over the past week. This trend is accelerating and requires immediate attention.',
+      title: 'Mobil Performans Sorunları Artışta',
+      description: 'AI, geçen hafta mobil uygulama performans şikayetlerinde %23 artış tespit etti. Bu trend hızlanıyor ve acil dikkat gerektiriyor.',
       confidence: 94,
-      impact: 'High',
-      category: 'Performance',
+      impact: 'Yüksek',
+      category: 'Performans',
       recommendations: [
-        'Optimize mobile app loading times',
-        'Review recent app updates for performance regressions',
-        'Implement performance monitoring tools'
+        'Mobil uygulama yüklenme sürelerini optimize edin',
+        'Son uygulama güncellemelerini performans gerilemeleri için inceleyin',
+        'Performans izleme araçlarını uygulayın'
       ],
-      status: 'active',
-      createdAt: '2 hours ago'
+      status: 'Aktif',
+      createdAt: '2 saat önce'
     },
     {
       id: 2,
       type: 'positive',
       priority: 'medium',
-      title: 'Customer Support Satisfaction Improving',
-      description: 'Customer support satisfaction has increased by 15% following recent team training initiatives. The AI predicts continued improvement.',
+      title: 'Müşteri Destek Memnuniyeti Artıyor',
+      description: 'Son eğitim girişimlerinin ardından müşteri destek memnuniyeti %15 arttı. AI, sürekli iyileşme öngörüyor.',
       confidence: 87,
-      impact: 'Medium',
-      category: 'Support',
+      impact: 'Orta',
+      category: 'Destek',
       recommendations: [
-        'Continue current training programs',
-        'Expand successful practices to other teams',
-        'Monitor satisfaction metrics closely'
+        'Mevcut eğitim programlarına devam edin',
+        'Başarılı uygulamaları diğer ekiplere genişletin',
+        'Memnuniyet metriklerini yakından izleyin'
       ],
-      status: 'monitoring',
-      createdAt: '4 hours ago'
+      status: 'İzleniyor',
+      createdAt: '4 saat önce'
     },
     {
       id: 3,
       type: 'prediction',
       priority: 'medium',
-      title: 'Seasonal Demand Forecast',
-      description: 'AI predicts a 35% increase in feedback volume during the upcoming holiday season based on historical patterns and current trends.',
+      title: 'Mevsimsel Talep Tahmini',
+      description: 'AI, geçmiş paternler ve mevcut trendlere dayanarak yaklaşan tatil sezonunda geri bildirim hacminde %35 artış öngörüyor.',
       confidence: 91,
-      impact: 'Medium',
-      category: 'Planning',
+      impact: 'Orta',
+      category: 'Planlama',
       recommendations: [
-        'Scale customer support team',
-        'Prepare additional QR codes',
-        'Implement automated response systems'
+        'Müşteri destek ekibini ölçeklendirin',
+        'Ek QR kodları hazırlayın',
+        'Otomatik yanıt sistemlerini uygulayın'
       ],
-      status: 'planning',
-      createdAt: '6 hours ago'
+      status: 'Planlanıyor',
+      createdAt: '6 saat önce'
     },
     {
       id: 4,
       type: 'anomaly',
       priority: 'low',
-      title: 'Unusual Feedback Pattern Detected',
-      description: 'An unusual spike in positive reviews for a specific product category has been detected. This may indicate a successful marketing campaign or product improvement.',
+      title: 'Olağandışı Geri Bildirim Paterni Tespit Edildi',
+      description: 'Belirli bir ürün kategorisi için pozitif yorumlarda olağandışı bir artış tespit edildi. Bu, başarılı bir pazarlama kampanyası veya ürün iyileştirmesi göstergesi olabilir.',
       confidence: 78,
-      impact: 'Low',
-      category: 'Product',
+      impact: 'Düşük',
+      category: 'Ürün',
       recommendations: [
-        'Investigate the cause of positive feedback',
-        'Document successful practices',
-        'Consider replicating for other products'
+        'Pozitif geri bildirimlerin nedenini araştırın',
+        'Başarılı uygulamaları belgeleyin',
+        'Diğer ürünler için tekrarlamayı düşünün'
       ],
-      status: 'investigating',
-      createdAt: '1 day ago'
+      status: 'Araştırılıyor',
+      createdAt: '1 gün önce'
     }
   ]
 
   const aiModels = [
     {
-      name: 'Sentiment Analysis',
+      name: 'Duygu Analizi',
       status: 'active',
       accuracy: 96.2,
-      lastTrained: '2 days ago',
+      lastTrained: '2 gün önce',
       predictions: 1247
     },
     {
-      name: 'Trend Detection',
+      name: 'Trend Tespiti',
       status: 'active',
       accuracy: 89.7,
-      lastTrained: '1 week ago',
+      lastTrained: '1 hafta önce',
       predictions: 89
     },
     {
-      name: 'Anomaly Detection',
+      name: 'Anomali Tespiti',
       status: 'training',
       accuracy: 92.1,
-      lastTrained: '3 days ago',
+      lastTrained: '3 gün önce',
       predictions: 156
     },
     {
-      name: 'Predictive Analytics',
+      name: 'Tahminsel Analitik',
       status: 'active',
       accuracy: 87.4,
-      lastTrained: '5 days ago',
+      lastTrained: '5 gün önce',
       predictions: 234
     }
   ]
@@ -195,8 +254,8 @@ function AIInsightsPage() {
       
       <div className="flex-1 flex flex-col overflow-hidden">
         <Header 
-          title="AI Insights" 
-          subtitle="Artificial Intelligence powered feedback analysis"
+          title="AI İçgörüler" 
+          subtitle="Yapay zeka destekli geri bildirim analizi"
           userType="dealer" 
         />
         
@@ -216,19 +275,19 @@ function AIInsightsPage() {
                     </div>
                     <div>
                       <h2 className="text-xl font-bold text-gray-900 dark:text-white">
-                        AI Engine Status
+                        AI Motor Durumu 🤖
                       </h2>
                       <p className="text-gray-600 dark:text-gray-400">
-                        Processing 1,047 feedback items in real-time
+                        Gerçek zamanlı 1,047 geri bildirim işleniyor
                       </p>
                       <div className="flex items-center space-x-4 mt-2">
                         <div className="flex items-center space-x-2">
                           <div className="w-3 h-3 bg-green-500 rounded-full animate-pulse" />
-                          <span className="text-sm text-gray-600 dark:text-gray-400">Active</span>
+                          <span className="text-sm text-gray-600 dark:text-gray-400">Aktif</span>
                         </div>
                         <div className="flex items-center space-x-2">
                           <Zap className="w-4 h-4 text-yellow-500" />
-                          <span className="text-sm text-gray-600 dark:text-gray-400">High Performance</span>
+                          <span className="text-sm text-gray-600 dark:text-gray-400">Yüksek Performans</span>
                         </div>
                       </div>
                     </div>
@@ -239,15 +298,18 @@ function AIInsightsPage() {
                       variant="bordered"
                       startContent={<Settings className="w-4 h-4" />}
                       className="border-white/20 text-gray-700 hover:bg-white/10"
+                      onPress={onConfigOpen}
                     >
-                      Configure
+                      Yapılandır
                     </Button>
                     <Button
                       variant="bordered"
-                      startContent={<RefreshCw className="w-4 h-4" />}
+                      startContent={<RefreshCw className={`w-4 h-4 ${isRetraining ? 'animate-spin' : ''}`} />}
                       className="border-white/20 text-gray-700 hover:bg-white/10"
+                      onPress={handleRetrain}
+                      isLoading={isRetraining}
                     >
-                      Retrain
+                      {isRetraining ? 'Eğitiliyor...' : 'Yeniden Eğit'}
                     </Button>
                   </div>
                 </div>
@@ -286,10 +348,10 @@ function AIInsightsPage() {
                         </div>
                         <div>
                           <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
-                            Latest AI Insights
+                            Son AI İçgörüler 💡
                           </h3>
                           <p className="text-sm text-gray-500 dark:text-gray-400">
-                            Real-time intelligence from your feedback data
+                            Geri bildirim verilerinizden gerçek zamanlı zeka
                           </p>
                         </div>
                       </div>
@@ -299,14 +361,16 @@ function AIInsightsPage() {
                           className="bg-green-100 text-green-800"
                           startContent={<div className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />}
                         >
-                          Live
+                          Canlı
                         </Chip>
                         <Button
                           size="sm"
                           variant="light"
                           startContent={<Download className="w-4 h-4" />}
+                          onPress={handleExport}
+                          isLoading={isExporting}
                         >
-                          Export
+                          {isExporting ? 'İndiriliyor...' : 'Dışa Aktar'}
                         </Button>
                       </div>
                     </div>
@@ -354,7 +418,7 @@ function AIInsightsPage() {
                                   
                                   <div className="flex items-center space-x-6 mb-4">
                                     <div className="flex items-center space-x-2">
-                                      <span className="text-sm text-gray-500">Confidence:</span>
+                                      <span className="text-sm text-gray-500">Güven:</span>
                                       <div className="flex items-center space-x-2">
                                         <Progress 
                                           value={insight.confidence} 
@@ -364,12 +428,12 @@ function AIInsightsPage() {
                                           }}
                                         />
                                         <span className="text-sm font-medium text-green-600">
-                                          {insight.confidence}%
+                                          %{insight.confidence}
                                         </span>
                                       </div>
                                     </div>
                                     <div className="text-sm text-gray-500">
-                                      Impact: <span className="font-medium">{insight.impact}</span>
+                                      Etki: <span className="font-medium">{insight.impact}</span>
                                     </div>
                                     <div className="text-sm text-gray-500">
                                       {insight.createdAt}
@@ -378,7 +442,7 @@ function AIInsightsPage() {
 
                                   <div className="bg-gray-50 dark:bg-gray-800 rounded-lg p-4">
                                     <h5 className="font-medium text-gray-900 dark:text-white mb-2">
-                                      AI Recommendations:
+                                      AI Önerileri: 🎯
                                     </h5>
                                     <ul className="space-y-1">
                                       {insight.recommendations.map((rec, idx) => (
@@ -402,14 +466,21 @@ function AIInsightsPage() {
                                 {insight.status}
                               </Chip>
                               <div className="flex space-x-2">
-                                <Button size="sm" variant="light">
-                                  View Details
+                                <Button 
+                                  size="sm" 
+                                  variant="light"
+                                  startContent={<Eye className="w-4 h-4" />}
+                                  onPress={() => handleViewDetails(insight)}
+                                >
+                                  Detayları Gör
                                 </Button>
                                 <Button 
                                   size="sm" 
                                   className="bg-gradient-to-r from-purple-500 to-pink-500 text-white"
+                                  startContent={<Sparkles className="w-4 h-4" />}
+                                  onPress={() => handleTakeAction(insight)}
                                 >
-                                  Take Action
+                                  Aksiyon Al
                                 </Button>
                               </div>
                             </div>
@@ -435,10 +506,10 @@ function AIInsightsPage() {
                       </div>
                       <div>
                         <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
-                          AI Models
+                          AI Modelleri 🧠
                         </h3>
                         <p className="text-sm text-gray-500 dark:text-gray-400">
-                          Model performance and status
+                          Model performansı ve durumu
                         </p>
                       </div>
                     </div>
@@ -462,13 +533,14 @@ function AIInsightsPage() {
                                 color={model.status === 'active' ? 'success' : 'warning'}
                                 variant="flat"
                               >
-                                {model.status}
+                                {model.status === 'active' ? 'Aktif' : 'Eğitiliyor'}
                               </Chip>
                               <Button
                                 isIconOnly
                                 size="sm"
                                 variant="light"
                                 className="text-gray-500"
+                                onPress={() => alert(`${model.name} modeli ${model.status === 'active' ? 'duraklatıldı' : 'başlatıldı'}!`)}
                               >
                                 {model.status === 'active' ? 
                                   <Pause className="w-4 h-4" /> : 
@@ -482,10 +554,10 @@ function AIInsightsPage() {
                             <div>
                               <div className="flex justify-between items-center mb-1">
                                 <span className="text-sm text-gray-600 dark:text-gray-400">
-                                  Accuracy
+                                  Doğruluk
                                 </span>
                                 <span className="text-sm font-medium text-gray-900 dark:text-white">
-                                  {model.accuracy}%
+                                  %{model.accuracy}
                                 </span>
                               </div>
                               <Progress 
@@ -499,10 +571,10 @@ function AIInsightsPage() {
 
                             <div className="flex justify-between text-sm">
                               <span className="text-gray-600 dark:text-gray-400">
-                                Last trained: {model.lastTrained}
+                                Son eğitim: {model.lastTrained}
                               </span>
                               <span className="text-gray-900 dark:text-white font-medium">
-                                {model.predictions} predictions
+                                {model.predictions} tahmin
                               </span>
                             </div>
                           </div>
@@ -514,14 +586,198 @@ function AIInsightsPage() {
                       <Button
                         className="w-full bg-gradient-to-r from-blue-500 to-cyan-500 text-white"
                         startContent={<Settings className="w-4 h-4" />}
+                        onPress={onConfigOpen}
                       >
-                        Manage Models
+                        Modelleri Yönet
                       </Button>
                     </div>
                   </CardBody>
                 </Card>
               </motion.div>
             </div>
+
+            {/* Modals */}
+            {/* Config Modal */}
+            <Modal isOpen={isConfigOpen} onClose={onConfigClose} size="2xl">
+              <ModalContent>
+                <ModalHeader>
+                  <div className="flex items-center gap-3">
+                    <Settings className="w-6 h-6 text-blue-500" />
+                    <span>AI Yapılandırma ⚙️</span>
+                  </div>
+                </ModalHeader>
+                <ModalBody>
+                  <div className="space-y-4">
+                    <div className="p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg">
+                      <h4 className="font-bold mb-2">Otomatik Eğitim</h4>
+                      <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">
+                        AI modellerini otomatik olarak güncelleyin
+                      </p>
+                      <div className="flex items-center justify-between">
+                        <span className="text-sm">Her gün saat 03:00'te eğit</span>
+                        <Chip color="success">Aktif</Chip>
+                      </div>
+                    </div>
+
+                    <div className="p-4 bg-purple-50 dark:bg-purple-900/20 rounded-lg">
+                      <h4 className="font-bold mb-2">Güven Eşiği</h4>
+                      <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">
+                        Minimum güven seviyesi: %85
+                      </p>
+                      <Progress value={85} color="secondary" />
+                    </div>
+
+                    <div className="p-4 bg-green-50 dark:bg-green-900/20 rounded-lg">
+                      <h4 className="font-bold mb-2">Bildirimler</h4>
+                      <p className="text-sm text-gray-600 dark:text-gray-400">
+                        ✅ Yüksek öncelikli içgörüler için bildirim gönder
+                      </p>
+                    </div>
+                  </div>
+                </ModalBody>
+                <ModalFooter>
+                  <Button variant="light" onPress={onConfigClose}>
+                    İptal
+                  </Button>
+                  <Button color="primary" onPress={() => { alert('✅ Ayarlar kaydedildi!'); onConfigClose(); }}>
+                    Kaydet
+                  </Button>
+                </ModalFooter>
+              </ModalContent>
+            </Modal>
+
+            {/* Detail Modal */}
+            <Modal isOpen={isDetailOpen} onClose={onDetailClose} size="3xl" scrollBehavior="inside">
+              <ModalContent>
+                <ModalHeader>
+                  <div className="flex items-center gap-3">
+                    <Eye className="w-6 h-6 text-purple-500" />
+                    <span>İçgörü Detayları 📊</span>
+                  </div>
+                </ModalHeader>
+                <ModalBody>
+                  {selectedInsight && (
+                    <div className="space-y-4">
+                      <div>
+                        <h3 className="text-xl font-bold mb-2">{selectedInsight.title}</h3>
+                        <div className="flex gap-2 mb-4">
+                          <Chip size="sm" color={getPriorityColor(selectedInsight.priority)}>
+                            {selectedInsight.priority}
+                          </Chip>
+                          <Chip size="sm">{selectedInsight.category}</Chip>
+                          <Chip size="sm" variant="flat">Güven: %{selectedInsight.confidence}</Chip>
+                        </div>
+                      </div>
+
+                      <div className="p-4 bg-gray-50 dark:bg-gray-800 rounded-lg">
+                        <h4 className="font-bold mb-2">Açıklama</h4>
+                        <p className="text-gray-600 dark:text-gray-400">{selectedInsight.description}</p>
+                      </div>
+
+                      <div className="p-4 bg-purple-50 dark:bg-purple-900/20 rounded-lg">
+                        <h4 className="font-bold mb-3">AI Önerileri</h4>
+                        <ul className="space-y-2">
+                          {selectedInsight.recommendations?.map((rec: string, idx: number) => (
+                            <li key={idx} className="flex items-start gap-2">
+                              <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5" />
+                              <span className="text-gray-700 dark:text-gray-300">{rec}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      <div className="grid grid-cols-3 gap-4">
+                        <div className="p-3 bg-blue-50 dark:bg-blue-900/20 rounded-lg text-center">
+                          <p className="text-sm text-gray-500 mb-1">Etki</p>
+                          <p className="font-bold text-blue-600">{selectedInsight.impact}</p>
+                        </div>
+                        <div className="p-3 bg-green-50 dark:bg-green-900/20 rounded-lg text-center">
+                          <p className="text-sm text-gray-500 mb-1">Durum</p>
+                          <p className="font-bold text-green-600">{selectedInsight.status}</p>
+                        </div>
+                        <div className="p-3 bg-purple-50 dark:bg-purple-900/20 rounded-lg text-center">
+                          <p className="text-sm text-gray-500 mb-1">Zaman</p>
+                          <p className="font-bold text-purple-600">{selectedInsight.createdAt}</p>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                </ModalBody>
+                <ModalFooter>
+                  <Button variant="light" onPress={onDetailClose}>
+                    Kapat
+                  </Button>
+                  <Button 
+                    color="primary" 
+                    onPress={() => { onDetailClose(); handleTakeAction(selectedInsight); }}
+                  >
+                    Aksiyon Al
+                  </Button>
+                </ModalFooter>
+              </ModalContent>
+            </Modal>
+
+            {/* Action Modal */}
+            <Modal isOpen={isActionOpen} onClose={onActionClose} size="2xl">
+              <ModalContent>
+                <ModalHeader>
+                  <div className="flex items-center gap-3">
+                    <Sparkles className="w-6 h-6 text-purple-500" />
+                    <span>Aksiyon Al 🎯</span>
+                  </div>
+                </ModalHeader>
+                <ModalBody>
+                  <div className="space-y-4">
+                    {selectedInsight && (
+                      <div className="p-3 bg-purple-50 dark:bg-purple-900/20 rounded-lg">
+                        <p className="text-sm font-semibold text-purple-600 dark:text-purple-400">
+                          {selectedInsight.title}
+                        </p>
+                      </div>
+                    )}
+
+                    <Select
+                      label="Aksiyon Tipi"
+                      placeholder="Bir aksiyon tipi seçin"
+                      value={actionType}
+                      onChange={(e) => setActionType(e.target.value)}
+                    >
+                      <SelectItem key="investigate" value="investigate">🔍 Araştır</SelectItem>
+                      <SelectItem key="implement" value="implement">⚙️ Uygula</SelectItem>
+                      <SelectItem key="monitor" value="monitor">👁️ İzle</SelectItem>
+                      <SelectItem key="escalate" value="escalate">⬆️ Yükselt</SelectItem>
+                      <SelectItem key="dismiss" value="dismiss">✖️ Reddet</SelectItem>
+                    </Select>
+
+                    <Textarea
+                      label="Aksiyon Notu"
+                      placeholder="Bu aksiyon hakkında notlarınızı yazın..."
+                      value={actionNote}
+                      onChange={(e) => setActionNote(e.target.value)}
+                      minRows={4}
+                    />
+
+                    <div className="p-3 bg-yellow-50 dark:bg-yellow-900/20 rounded-lg">
+                      <p className="text-sm text-yellow-800 dark:text-yellow-400">
+                        💡 Bu aksiyon ekibinize bildirilecek ve izlenecektir.
+                      </p>
+                    </div>
+                  </div>
+                </ModalBody>
+                <ModalFooter>
+                  <Button variant="light" onPress={onActionClose}>
+                    İptal
+                  </Button>
+                  <Button 
+                    color="primary" 
+                    className="bg-gradient-to-r from-purple-500 to-pink-500"
+                    onPress={handleSubmitAction}
+                  >
+                    Aksiyonu Kaydet
+                  </Button>
+                </ModalFooter>
+              </ModalContent>
+            </Modal>
           </div>
         </main>
       </div>
