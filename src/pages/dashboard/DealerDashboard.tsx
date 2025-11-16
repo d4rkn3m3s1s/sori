@@ -378,23 +378,23 @@ function DealerDashboard() {
 
   // Gelişmiş performans verileri (30 günlük)
   const performanceData = [
-    { day: 'Pzt', feedback: 45, satisfaction: 4.5, revenue: 12500, users: 89 },
-    { day: 'Sal', feedback: 52, satisfaction: 4.7, revenue: 15200, users: 94 },
-    { day: 'Çar', feedback: 38, satisfaction: 4.3, revenue: 11800, users: 76 },
-    { day: 'Per', feedback: 61, satisfaction: 4.9, revenue: 18400, users: 102 },
-    { day: 'Cum', feedback: 48, satisfaction: 4.6, revenue: 14300, users: 87 },
-    { day: 'Cmt', feedback: 70, satisfaction: 5.0, revenue: 21500, users: 118 },
-    { day: 'Paz', feedback: 55, satisfaction: 4.8, revenue: 16700, users: 95 }
+    { day: 'Pzt', feedback: 32, satisfaction: 4.5, revenue: 12500, users: 89 },
+    { day: 'Sal', feedback: 58, satisfaction: 4.7, revenue: 15200, users: 94 },
+    { day: 'Çar', feedback: 41, satisfaction: 4.3, revenue: 11800, users: 76 },
+    { day: 'Per', feedback: 67, satisfaction: 4.9, revenue: 18400, users: 102 },
+    { day: 'Cum', feedback: 49, satisfaction: 4.6, revenue: 14300, users: 87 },
+    { day: 'Cmt', feedback: 73, satisfaction: 5.0, revenue: 21500, users: 118 },
+    { day: 'Paz', feedback: 62, satisfaction: 4.8, revenue: 16700, users: 95 }
   ]
 
   // Saatlik aktivite (bugün)
   const hourlyActivity = [
-    { hour: '00-04', activity: 12 },
-    { hour: '04-08', activity: 23 },
-    { hour: '08-12', activity: 87 },
-    { hour: '12-16', activity: 145 },
-    { hour: '16-20', activity: 167 },
-    { hour: '20-24', activity: 98 }
+    { hour: '00-04', activity: 5 },
+    { hour: '04-08', activity: 15 },
+    { hour: '08-12', activity: 68 },
+    { hour: '12-16', activity: 142 },
+    { hour: '16-20', activity: 178 },
+    { hour: '20-24', activity: 95 }
   ]
 
   // Aile Demografisi Analizi
@@ -447,8 +447,8 @@ function DealerDashboard() {
     growth: '+18%'
   }
 
-  const maxFeedback = Math.max(...performanceData.map(d => d.feedback))
-  const maxActivity = Math.max(...hourlyActivity.map(d => d.activity))
+  const maxFeedback = Math.max(...performanceData.map(d => d.feedback), 1)
+  const maxActivity = Math.max(...hourlyActivity.map(d => d.activity), 1)
 
   const getSentimentIcon = (sentiment: string) => {
     switch (sentiment) {
@@ -1065,37 +1065,38 @@ function DealerDashboard() {
                     </div>
 
                     <div className="h-64 relative">
-                      <div className="flex items-end justify-between h-full space-x-2">
-                        {performanceData.map((data, index) => (
-                          <Tooltip
-                            key={index}
-                            content={
-                              <div className="p-2">
-                                <p className="font-bold">{data.day}</p>
-                                <p className="text-xs">Geri Bildirim: {data.feedback}</p>
-                                <p className="text-xs">Puan: {data.satisfaction}⭐</p>
-                                <p className="text-xs">Kullanıcı: {data.users}</p>
+                      <div className="flex items-end justify-between h-full gap-2">
+                        {performanceData.map((data, index) => {
+                          const barHeight = Math.max((data.feedback / maxFeedback) * 100, 10)
+                          return (
+                            <Tooltip
+                              key={index}
+                              content={
+                                <div className="p-2">
+                                  <p className="font-bold">{data.day}</p>
+                                  <p className="text-xs">Geri Bildirim: {data.feedback}</p>
+                                  <p className="text-xs">Puan: {data.satisfaction}⭐</p>
+                                  <p className="text-xs">Kullanıcı: {data.users}</p>
+                                </div>
+                              }
+                            >
+                              <div className="flex-1 flex flex-col items-center justify-end h-full min-w-0">
+                                <div
+                                  style={{ 
+                                    height: `${barHeight}%`,
+                                    minHeight: '24px'
+                                  }}
+                                  className="w-full bg-gradient-to-t from-purple-500 via-pink-500 to-blue-500 rounded-t-lg cursor-pointer hover:from-purple-600 hover:via-pink-600 hover:to-blue-600 transition-colors shadow-lg relative overflow-hidden group/bar"
+                                >
+                                  <div className="absolute inset-0 bg-white opacity-0 group-hover/bar:opacity-20 transition-opacity" />
+                                </div>
+                                <span className="text-xs text-gray-600 dark:text-gray-400 mt-2 font-medium whitespace-nowrap">
+                                  {data.day}
+                                </span>
                               </div>
-                            }
-                          >
-                            <div className="flex-1 flex flex-col items-center group">
-                              <motion.div
-                                initial={{ height: 0 }}
-                                animate={{ height: `${(data.feedback / maxFeedback) * 100}%` }}
-                                transition={{ delay: index * 0.1, duration: 0.5 }}
-                                className="w-full bg-gradient-to-t from-purple-500 via-pink-500 to-blue-500 rounded-t-lg cursor-pointer hover:from-purple-600 hover:via-pink-600 hover:to-blue-600 transition-colors min-h-[20px] shadow-lg relative overflow-hidden"
-                              >
-                                <motion.div
-                                  className="absolute inset-0 bg-white opacity-0 group-hover:opacity-20"
-                                  whileHover={{ opacity: 0.2 }}
-                                />
-                              </motion.div>
-                              <span className="text-xs text-gray-600 dark:text-gray-400 mt-2 font-medium">
-                                {data.day}
-                              </span>
-                            </div>
-                          </Tooltip>
-                        ))}
+                            </Tooltip>
+                          )
+                        })}
                       </div>
                     </div>
 
@@ -1138,30 +1139,34 @@ function DealerDashboard() {
                     </div>
 
                     <div className="h-64 relative">
-                      <div className="flex items-end justify-between h-full space-x-3">
-                        {hourlyActivity.map((data, index) => (
-                          <Tooltip
-                            key={index}
-                            content={
-                              <div className="p-2">
-                                <p className="font-bold">{data.hour}</p>
-                                <p className="text-xs">Aktivite: {data.activity}</p>
+                      <div className="flex items-end justify-between h-full gap-2">
+                        {hourlyActivity.map((data, index) => {
+                          const barHeight = Math.max((data.activity / maxActivity) * 100, 10)
+                          return (
+                            <Tooltip
+                              key={index}
+                              content={
+                                <div className="p-2">
+                                  <p className="font-bold">{data.hour}</p>
+                                  <p className="text-xs">Aktivite: {data.activity}</p>
+                                </div>
+                              }
+                            >
+                              <div className="flex-1 flex flex-col items-center justify-end h-full min-w-0">
+                                <div
+                                  style={{ 
+                                    height: `${barHeight}%`,
+                                    minHeight: '24px'
+                                  }}
+                                  className="w-full bg-gradient-to-t from-cyan-500 via-blue-500 to-indigo-500 rounded-t-xl cursor-pointer hover:from-cyan-600 hover:via-blue-600 hover:to-indigo-600 transition-colors shadow-lg"
+                                />
+                                <span className="text-[10px] text-gray-600 dark:text-gray-400 mt-2 font-medium whitespace-nowrap">
+                                  {data.hour}
+                                </span>
                               </div>
-                            }
-                          >
-                            <div className="flex-1 flex flex-col items-center group">
-                              <motion.div
-                                initial={{ height: 0 }}
-                                animate={{ height: `${(data.activity / maxActivity) * 100}%` }}
-                                transition={{ delay: index * 0.15, duration: 0.6 }}
-                                className="w-full bg-gradient-to-t from-cyan-500 via-blue-500 to-indigo-500 rounded-t-xl cursor-pointer hover:from-cyan-600 hover:via-blue-600 hover:to-indigo-600 transition-colors min-h-[20px] shadow-lg"
-                              />
-                              <span className="text-[10px] text-gray-600 dark:text-gray-400 mt-2 font-medium">
-                                {data.hour}
-                              </span>
-                            </div>
-                          </Tooltip>
-                        ))}
+                            </Tooltip>
+                          )
+                        })}
                       </div>
                     </div>
 

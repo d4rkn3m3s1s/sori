@@ -3,7 +3,6 @@ import { MotionConfig, useReducedMotion } from 'framer-motion'
 import { AnimationProvider, useAnimationLevel } from './contexts/AnimationContext'
 import { UserProfileProvider } from './contexts/UserProfileContext'
 import { DealerProfileProvider } from './contexts/DealerProfileContext'
-import AnimationSwitch from './components/ui/AnimationSwitch'
 import { useState, useEffect } from 'react'
 import Preloader from './components/ui/Preloader'
 import LandingPage from './pages/LandingPage'
@@ -72,6 +71,7 @@ import SMSPage from './pages/dealer/SMSPage'
 import IntegrationsPage from './pages/dealer/IntegrationsPage'
 import SubscriptionPage from './pages/dealer/SubscriptionPage'
 import TestDashboard from './pages/dashboard/TestDashboard'
+import TestLandingPage from './pages/TestLandingPage'
 
 function AppInner() {
   const [isLoading, setIsLoading] = useState(true)
@@ -101,9 +101,6 @@ function AppInner() {
       {!isLoading && (
         <MotionConfig reducedMotion={isReduced ? 'always' : 'never'}>
           <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 dark:from-slate-900 dark:to-slate-800 relative">
-            <div className="fixed bottom-4 right-4 z-[100] w-[240px] pointer-events-auto">
-              <AnimationSwitch />
-            </div>
             <Routes>
         <Route path="/" element={<LandingPage />} />
         <Route path="/dealer/login" element={<DealerLogin />} />
@@ -169,8 +166,9 @@ function AppInner() {
         <Route path="/customer/donations" element={<DonationPage />} />
         <Route path="/customer/ssp-leaderboard" element={<SSPGoodnessLeaderboard />} />
         <Route path="/customer/tv-badges" element={<TVShowBadgesPage />} />
-        <Route path="/customer/league" element={<LeagueSystemPage />} />
-        <Route path="/test" element={<TestDashboard />} />
+              <Route path="/customer/league" element={<LeagueSystemPage />} />
+              <Route path="/test" element={<TestDashboard />} />
+              <Route path="/test-landing" element={<TestLandingPage />} />
             </Routes>
           </div>
         </MotionConfig>

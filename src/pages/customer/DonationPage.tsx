@@ -256,11 +256,11 @@ function DonationPage() {
     }, 3500)
   }
 
-  // Kalpler animasyonunu temizle
+  // Kalpler animasyonunu temizle - Optimized
   useEffect(() => {
     const interval = setInterval(() => {
       setHearts(prev => prev.filter(heart => Date.now() - heart.id < 3000))
-    }, 100)
+    }, 500) // 100ms'den 500ms'ye çıkarıldı - performans için
     return () => clearInterval(interval)
   }, [])
 
@@ -287,178 +287,157 @@ function DonationPage() {
           userType="customer" 
         />
         
-        <main className="flex-1 overflow-y-auto p-6">
-          <div className="max-w-7xl mx-auto space-y-6">
+        <main className="flex-1 overflow-y-auto bg-gradient-to-br from-slate-50 via-blue-50 to-purple-50 dark:from-gray-900 dark:via-slate-900 dark:to-gray-900">
+          <div className="max-w-7xl mx-auto p-6 space-y-8">
             
-            {/* Hero Banner - Clean & Professional */}
-            <div>
-              <Card className="relative overflow-hidden border-2 border-white/20 shadow-2xl">
-                {/* Static Gradient Background */}
-                <div 
-                  className="absolute inset-0 z-0"
-                  style={{
-                    background: 'linear-gradient(135deg, #10b981 0%, #059669 50%, #14b8a6 100%)'
-                  }}
-                />
-
-                {/* Pattern Overlay */}
-                <div className="absolute inset-0 opacity-5 z-0" style={{
-                  backgroundImage: 'repeating-linear-gradient(45deg, transparent, transparent 35px, rgba(255,255,255,0.5) 35px, rgba(255,255,255,0.5) 70px)',
-                }} />
-                
-                <CardBody className="p-6 sm:p-8 relative z-10">
-                  <div className="flex flex-col md:flex-row items-center justify-between gap-6">
-                    <div className="flex items-center gap-6">
-                      <div className="text-6xl md:text-7xl filter drop-shadow-lg">
-                        💝
-                      </div>
-                      <div className="text-white">
-                        <h2 className="text-2xl md:text-4xl font-bold mb-2 drop-shadow-md">
-                          Küçük bir adım senden, büyük bir etki bizden.
-                        </h2>
-                        <p className="text-sm md:text-lg opacity-95 font-medium">
-                          Her puan, her yorum gerçek bir iyiliğe dönüşür ✨
-                        </p>
+            {/* Modern Hero Section - Glassmorphism Design */}
+            <motion.div
+              initial={{ opacity: 0, y: -30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, ease: "easeOut" }}
+              className="relative"
+            >
+              {/* Animated Background Blobs */}
+              <div className="absolute inset-0 overflow-hidden rounded-3xl">
+                <div className="absolute -top-20 -right-20 w-96 h-96 bg-gradient-to-br from-emerald-400/30 to-teal-500/30 rounded-full blur-3xl"></div>
+                <div className="absolute -bottom-20 -left-20 w-96 h-96 bg-gradient-to-br from-blue-400/30 to-purple-500/30 rounded-full blur-3xl"></div>
+              </div>
+              
+              <Card className="relative overflow-hidden border-0 shadow-2xl backdrop-blur-xl bg-white/70 dark:bg-gray-800/70">
+                <CardBody className="p-8 md:p-12 relative z-10">
+                  <div className="flex flex-col lg:flex-row items-center justify-between gap-8">
+                    {/* Left Content */}
+                    <div className="flex-1 text-center lg:text-left">
+                      <motion.div
+                        initial={{ scale: 0 }}
+                        animate={{ scale: 1 }}
+                        transition={{ delay: 0.2, type: "spring", bounce: 0.5 }}
+                        className="inline-block mb-6"
+                      >
+                        <div className="text-8xl md:text-9xl filter drop-shadow-2xl">
+                          💝
+                        </div>
+                      </motion.div>
+                      <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold bg-gradient-to-r from-emerald-600 via-blue-600 to-purple-600 bg-clip-text text-transparent mb-4 leading-tight">
+                        İyilik Yap, Dünyayı Değiştir
+                      </h1>
+                      <p className="text-lg md:text-xl text-gray-700 dark:text-gray-300 mb-6 font-medium">
+                        Puanlarınızla gerçek bir fark yaratın. Her bağış, bir hayatı değiştirir ✨
+                      </p>
+                      <div className="flex flex-wrap gap-3 justify-center lg:justify-start">
+                        <Chip size="lg" className="bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-bold">
+                          <Check className="w-4 h-4 mr-2" />
+                          %100 Şeffaf
+                        </Chip>
+                        <Chip size="lg" className="bg-gradient-to-r from-blue-500 to-cyan-500 text-white font-bold">
+                          <Heart className="w-4 h-4 mr-2" />
+                          Gerçek Etki
+                        </Chip>
                       </div>
                     </div>
                     
-                    {/* Stats - Clean */}
-                    <div className="flex gap-4">
+                    {/* Right Stats - Modern Glass Cards */}
+                    <div className="flex flex-row lg:flex-col gap-4">
                       {[
-                        { emoji: '🌳', count: '2,156', label: 'Fidan', color: 'from-green-400 to-emerald-400' },
-                        { emoji: '💧', count: '847', label: 'Su', color: 'from-blue-400 to-cyan-400' },
-                        { emoji: '🐾', count: '1,243', label: 'Mama', color: 'from-orange-400 to-amber-400' }
+                        { emoji: '🌳', count: '2,156', label: 'Fidan', gradient: 'from-green-500 to-emerald-500' },
+                        { emoji: '💧', count: '847', label: 'Su', gradient: 'from-blue-500 to-cyan-500' },
+                        { emoji: '🐾', count: '1,243', label: 'Mama', gradient: 'from-pink-500 to-rose-500' }
                       ].map((stat, idx) => (
-                        <div
+                        <motion.div
                           key={idx}
-                          className="relative bg-white/25 backdrop-blur-md rounded-2xl px-4 py-3 text-center min-w-[85px] border border-white/30"
+                          initial={{ opacity: 0, scale: 0.8 }}
+                          animate={{ opacity: 1, scale: 1 }}
+                          transition={{ delay: 0.3 + idx * 0.1 }}
+                          whileHover={{ scale: 1.05, y: -5 }}
+                          className="relative group"
                         >
-                          <div className="text-3xl mb-1 filter drop-shadow-md">
-                            {stat.emoji}
+                          <div className={`relative bg-gradient-to-br ${stat.gradient} rounded-2xl p-5 min-w-[120px] shadow-xl border border-white/20 backdrop-blur-sm`}>
+                            <div className="absolute inset-0 bg-white/10 rounded-2xl backdrop-blur-sm"></div>
+                            <div className="relative z-10 text-center">
+                              <div className="text-4xl mb-2 filter drop-shadow-lg">
+                                {stat.emoji}
+                              </div>
+                              <div className="text-2xl font-bold text-white mb-1">{stat.count}</div>
+                              <div className="text-xs font-semibold text-white/90 uppercase tracking-wide">{stat.label}</div>
+                            </div>
                           </div>
-                          <div className="text-xl font-bold text-white drop-shadow-md">{stat.count}</div>
-                          <div className="text-xs font-medium opacity-90 text-white">{stat.label}</div>
-                        </div>
+                        </motion.div>
                       ))}
                     </div>
                   </div>
                 </CardBody>
               </Card>
-            </div>
+            </motion.div>
             
-            {/* Back Button & SSP Leaderboard */}
-            <div className="flex items-center justify-between flex-wrap gap-3">
-              <div>
-                <Button
-                  variant="light"
-                  startContent={<ArrowLeft className="w-4 h-4" />}
-                  onClick={() => navigate('/customer/dashboard')}
-                >
-                  Dashboard'a Dön
-                </Button>
-              </div>
+            {/* Navigation Bar - Modern Design */}
+            <div className="flex items-center justify-between flex-wrap gap-4">
+              <Button
+                variant="flat"
+                className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md border border-gray-200 dark:border-gray-700"
+                startContent={<ArrowLeft className="w-4 h-4" />}
+                onClick={() => navigate('/customer/dashboard')}
+              >
+                Dashboard'a Dön
+              </Button>
 
-              <div>
-                <Button
-                  color="success"
-                  variant="shadow"
-                  startContent={<Trophy className="w-4 h-4" />}
-                  onClick={() => navigate('/customer/ssp-leaderboard')}
-                >
-                  💚 İyilik Liderlik Tablosu
-                </Button>
-              </div>
+              <Button
+                className="bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-bold shadow-lg hover:shadow-xl transition-all"
+                startContent={<Trophy className="w-4 h-4" />}
+                onClick={() => navigate('/customer/ssp-leaderboard')}
+              >
+                💚 İyilik Liderlik Tablosu
+              </Button>
             </div>
 
-            {/* Slogan Banner */}
-            <div>
-              <Card className="bg-gradient-to-r from-purple-500 via-pink-500 to-red-500">
-                <CardBody className="p-4">
-                  <div className="flex items-center justify-center gap-3 text-white">
-                    <div className="text-3xl">{currentSlogan.icon}</div>
-                    <h3 className="text-xl md:text-2xl font-bold text-center">
+            {/* Slogan Banner - Modern Design */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ delay: 0.2 }}
+            >
+              <Card className="relative overflow-hidden border-0 shadow-xl bg-gradient-to-r from-purple-600 via-pink-600 to-rose-600">
+                <div className="absolute inset-0 bg-black/10"></div>
+                <CardBody className="p-6 relative z-10">
+                  <div className="flex items-center justify-center gap-4 text-white">
+                    <motion.div 
+                      className="text-4xl"
+                      animate={{ rotate: [0, 10, -10, 0] }}
+                      transition={{ duration: 3, repeat: Infinity }}
+                    >
+                      {currentSlogan.icon}
+                    </motion.div>
+                    <h3 className="text-2xl md:text-3xl font-bold text-center drop-shadow-lg">
                       {currentSlogan.text}
                     </h3>
                   </div>
                 </CardBody>
               </Card>
-            </div>
+            </motion.div>
 
-            {/* User Stats - ULTRA MODERN! */}
+            {/* User Stats - Ultra Modern Glassmorphism Cards */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               <motion.div 
                 initial={{ opacity: 0, y: 20 }} 
                 animate={{ opacity: 1, y: 0 }}
+                whileHover={{ y: -5 }}
                 className="group"
               >
-                <Card className="relative overflow-hidden border-2 border-white/20 backdrop-blur-sm shadow-xl hover:shadow-2xl transition-all duration-300">
-                  {/* Animated Gradient Background */}
-                  <motion.div 
-                    className="absolute inset-0"
-                    style={{
-                      background: 'linear-gradient(135deg, #fbbf24 0%, #f97316 100%)'
-                    }}
-                    whileHover={{
-                      scale: 1.05,
-                    }}
-                    transition={{ duration: 0.3 }}
-                  />
+                <Card className="relative overflow-hidden border-0 shadow-2xl bg-gradient-to-br from-amber-500 via-orange-500 to-red-500">
+                  <div className="absolute inset-0 bg-gradient-to-br from-white/20 to-transparent"></div>
+                  <div className="absolute -top-10 -right-10 w-32 h-32 bg-white/10 rounded-full blur-2xl"></div>
                   
-                  {/* Floating Icon */}
-                  <motion.div 
-                    className="absolute text-5xl pointer-events-none"
-                    style={{
-                      left: '50%',
-                      top: '50%',
-                      transform: 'translate(-50%, -50%)',
-                    }}
-                    animate={{
-                      scale: [1, 1.15, 1],
-                      opacity: [0.1, 0.2, 0.1],
-                      rotate: [0, 10, -10, 0]
-                    }}
-                    transition={{
-                      duration: 4,
-                      repeat: Infinity,
-                    }}
-                  >
-                    ⭐
-                  </motion.div>
-
-                  <CardBody className="p-6 relative z-10">
+                  <CardBody className="p-8 relative z-10">
                     <div className="flex items-center justify-between text-white">
-                      <div>
-                        <p className="text-sm opacity-90 font-medium mb-1">Kullanılabilir Puan</p>
-                        <motion.p 
-                          className="text-4xl font-bold drop-shadow-lg"
-                          animate={{
-                            scale: [1, 1.05, 1],
-                          }}
-                          transition={{
-                            duration: 2,
-                            repeat: Infinity,
-                          }}
-                        >
+                      <div className="flex-1">
+                        <p className="text-sm font-semibold opacity-90 mb-2 uppercase tracking-wide">Kullanılabilir Puan</p>
+                        <p className="text-5xl font-extrabold drop-shadow-2xl mb-1">
                           {userPoints.toLocaleString()}
-                        </motion.p>
-                        <p className="text-xs opacity-75 font-medium mt-1">puan</p>
+                        </p>
+                        <p className="text-sm opacity-80 font-medium">puan mevcut</p>
                       </div>
-                      <motion.div
-                        className="bg-white/20 backdrop-blur-sm rounded-full p-3"
-                        animate={{
-                          rotate: [0, 360],
-                        }}
-                        transition={{
-                          duration: 8,
-                          repeat: Infinity,
-                          ease: "linear"
-                        }}
-                        whileHover={{
-                          scale: 1.05,
-                        }}
-                      >
-                        <Star className="w-8 h-8" />
-                      </motion.div>
+                      <div className="bg-white/30 backdrop-blur-md rounded-2xl p-4 shadow-xl border border-white/20">
+                        <Star className="w-10 h-10 text-white" />
+                      </div>
                     </div>
                   </CardBody>
                 </Card>
@@ -468,75 +447,25 @@ function DonationPage() {
                 initial={{ opacity: 0, y: 20 }} 
                 animate={{ opacity: 1, y: 0 }} 
                 transition={{ delay: 0.1 }}
+                whileHover={{ y: -5 }}
                 className="group"
               >
-                <Card className="relative overflow-hidden border-2 border-white/20 backdrop-blur-sm shadow-xl hover:shadow-2xl transition-all duration-300">
-                  <motion.div 
-                    className="absolute inset-0"
-                    style={{
-                      background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)'
-                    }}
-                    whileHover={{
-                      scale: 1.02,
-                    }}
-                    transition={{ duration: 0.3 }}
-                  />
+                <Card className="relative overflow-hidden border-0 shadow-2xl bg-gradient-to-br from-emerald-500 via-teal-500 to-cyan-500">
+                  <div className="absolute inset-0 bg-gradient-to-br from-white/20 to-transparent"></div>
+                  <div className="absolute -bottom-10 -left-10 w-32 h-32 bg-white/10 rounded-full blur-2xl"></div>
                   
-                  <motion.div 
-                    className="absolute text-5xl pointer-events-none"
-                    style={{
-                      left: '50%',
-                      top: '50%',
-                      transform: 'translate(-50%, -50%)',
-                    }}
-                    animate={{
-                      scale: [1, 1.08, 1],
-                      opacity: [0.08, 0.15, 0.08],
-                    }}
-                    transition={{
-                      duration: 5,
-                      repeat: Infinity,
-                      ease: "easeInOut"
-                    }}
-                  >
-                    💚
-                  </motion.div>
-
-                  <CardBody className="p-6 relative z-10">
+                  <CardBody className="p-8 relative z-10">
                     <div className="flex items-center justify-between text-white">
-                      <div>
-                        <p className="text-sm opacity-90 font-medium mb-1">Toplam Bağış</p>
-                        <motion.p 
-                          className="text-4xl font-bold drop-shadow-lg"
-                          animate={{
-                            scale: [1, 1.05, 1],
-                          }}
-                          transition={{
-                            duration: 2,
-                            repeat: Infinity,
-                            delay: 0.5,
-                          }}
-                        >
+                      <div className="flex-1">
+                        <p className="text-sm font-semibold opacity-90 mb-2 uppercase tracking-wide">Toplam Bağış</p>
+                        <p className="text-5xl font-extrabold drop-shadow-2xl mb-1">
                           {totalDonated.toLocaleString()}
-                        </motion.p>
-                        <p className="text-xs opacity-75 font-medium mt-1">puan</p>
+                        </p>
+                        <p className="text-sm opacity-80 font-medium">puan bağışlandı</p>
                       </div>
-                      <motion.div
-                        className="bg-white/20 backdrop-blur-sm rounded-full p-3"
-                        animate={{
-                          scale: [1, 1.2, 1],
-                          rotate: [0, 10, -10, 0],
-                        }}
-                        transition={{
-                          duration: 3,
-                          repeat: Infinity,
-                        }}
-                        whileHover={{
-                          scale: 1.15,
-                        }}
-                      >
-                        <Gift className="w-8 h-8" />
-                      </motion.div>
+                      <div className="bg-white/30 backdrop-blur-md rounded-2xl p-4 shadow-xl border border-white/20">
+                        <Gift className="w-10 h-10 text-white" />
+                      </div>
                     </div>
                   </CardBody>
                 </Card>
@@ -546,77 +475,27 @@ function DonationPage() {
                 initial={{ opacity: 0, y: 20 }} 
                 animate={{ opacity: 1, y: 0 }} 
                 transition={{ delay: 0.2 }}
+                whileHover={{ y: -5 }}
                 className="group"
               >
-                <Card className="relative overflow-hidden border-2 border-white/20 backdrop-blur-sm shadow-xl hover:shadow-2xl transition-all duration-300">
-                  <motion.div 
-                    className="absolute inset-0"
-                    style={{
-                      background: 'linear-gradient(135deg, #a855f7 0%, #ec4899 100%)'
-                    }}
-                    whileHover={{
-                      scale: 1.05,
-                    }}
-                    transition={{ duration: 0.3 }}
-                  />
+                <Card className="relative overflow-hidden border-0 shadow-2xl bg-gradient-to-br from-purple-500 via-pink-500 to-rose-500">
+                  <div className="absolute inset-0 bg-gradient-to-br from-white/20 to-transparent"></div>
+                  <div className="absolute -top-10 -left-10 w-32 h-32 bg-white/10 rounded-full blur-2xl"></div>
                   
-                  <motion.div 
-                    className="absolute text-5xl pointer-events-none"
-                    style={{
-                      left: '50%',
-                      top: '50%',
-                      transform: 'translate(-50%, -50%)',
-                    }}
-                    animate={{
-                      scale: [1, 1.15, 1],
-                      opacity: [0.1, 0.2, 0.1],
-                      rotate: [0, -15, 15, 0]
-                    }}
-                    transition={{
-                      duration: 3.5,
-                      repeat: Infinity,
-                    }}
-                  >
-                    👑
-                  </motion.div>
-
-                  <CardBody className="p-6 relative z-10">
+                  <CardBody className="p-8 relative z-10">
                     <div className="flex items-center justify-between text-white">
-                      <div>
-                        <p className="text-sm opacity-90 font-medium mb-1">Etki Seviyesi</p>
-                        <motion.p 
-                          className="text-3xl font-bold drop-shadow-lg"
-                          animate={{
-                            scale: [1, 1.08, 1],
-                          }}
-                          transition={{
-                            duration: 2,
-                            repeat: Infinity,
-                            delay: 1,
-                          }}
-                        >
+                      <div className="flex-1">
+                        <p className="text-sm font-semibold opacity-90 mb-2 uppercase tracking-wide">Etki Seviyesi</p>
+                        <p className="text-4xl font-extrabold drop-shadow-2xl">
                           {totalDonated > 100000 ? '👑 Efsane' :
                            totalDonated > 50000 ? '🦸 Kahraman' :
                            totalDonated > 20000 ? '⭐ Yıldız' :
                            totalDonated > 5000 ? '💪 Destekçi' : '🌱 Başlangıç'}
-                        </motion.p>
+                        </p>
                       </div>
-                      <motion.div
-                        className="bg-white/20 backdrop-blur-sm rounded-full p-3"
-                        animate={{
-                          rotate: [0, 5, -5, 0],
-                        }}
-                        transition={{
-                          duration: 5,
-                          repeat: Infinity,
-                          ease: "easeInOut"
-                        }}
-                        whileHover={{
-                          scale: 1.05,
-                        }}
-                      >
-                        <Award className="w-8 h-8" />
-                      </motion.div>
+                      <div className="bg-white/30 backdrop-blur-md rounded-2xl p-4 shadow-xl border border-white/20">
+                        <Award className="w-10 h-10 text-white" />
+                      </div>
                     </div>
                   </CardBody>
                 </Card>
@@ -632,75 +511,46 @@ function DonationPage() {
               <MultiGrowthSystem />
             </motion.div>
 
-            {/* Info Banner - Professional & Responsive */}
+            {/* Info Banner - Ultra Modern Design */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.4, ease: "easeOut" }}
             >
-              <Card className="relative overflow-hidden border-2 border-white/20 backdrop-blur-md shadow-2xl">
-                {/* Subtle Gradient Background */}
-                <motion.div 
-                  className="absolute inset-0"
-                  animate={{
-                    background: [
-                      'linear-gradient(135deg, #3b82f6 0%, #06b6d4 50%, #14b8a6 100%)',
-                      'linear-gradient(135deg, #14b8a6 0%, #3b82f6 50%, #06b6d4 100%)',
-                      'linear-gradient(135deg, #3b82f6 0%, #06b6d4 50%, #14b8a6 100%)',
-                    ]
-                  }}
-                  transition={{
-                    duration: 12,
-                    repeat: Infinity,
-                    ease: "easeInOut"
-                  }}
-                />
+              <Card className="relative overflow-hidden border-0 shadow-2xl bg-gradient-to-br from-blue-600 via-cyan-600 to-teal-600">
+                <div className="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent"></div>
+                <div className="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full blur-3xl"></div>
+                <div className="absolute bottom-0 left-0 w-64 h-64 bg-white/5 rounded-full blur-3xl"></div>
 
-                <CardBody className="p-5 sm:p-7 md:p-9 relative z-10">
-                  <div className="flex flex-col md:flex-row items-center gap-5 md:gap-7 text-white">
+                <CardBody className="p-8 md:p-12 relative z-10">
+                  <div className="flex flex-col md:flex-row items-center gap-8 text-white">
                     <motion.div 
-                      className="w-20 h-20 sm:w-24 sm:h-24 bg-white/25 backdrop-blur-md rounded-3xl flex items-center justify-center flex-shrink-0 border-2 border-white/40"
-                      animate={{
-                        rotate: [0, 3, -3, 0],
-                      }}
-                      transition={{
-                        duration: 6,
-                        repeat: Infinity,
-                        ease: "easeInOut"
-                      }}
+                      className="w-24 h-24 bg-white/20 backdrop-blur-xl rounded-3xl flex items-center justify-center flex-shrink-0 border-2 border-white/30 shadow-2xl"
+                      whileHover={{ scale: 1.1, rotate: 5 }}
                     >
-                      <PartyPopper className="w-10 h-10 sm:w-12 sm:h-12 text-white drop-shadow-lg" />
+                      <PartyPopper className="w-14 h-14 text-white drop-shadow-2xl" />
                     </motion.div>
                     <div className="flex-1 text-center md:text-left">
-                      <motion.h3 
-                        className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold mb-3 md:mb-4 flex flex-wrap items-center justify-center md:justify-start gap-2 drop-shadow-md"
-                        animate={{
-                          scale: [1, 1.02, 1]
-                        }}
-                        transition={{
-                          duration: 3,
-                          repeat: Infinity
-                        }}
-                      >
-                        <Sparkles className="w-6 h-6 md:w-7 md:h-7" />
+                      <h3 className="text-3xl md:text-4xl lg:text-5xl font-extrabold mb-4 flex flex-wrap items-center justify-center md:justify-start gap-3 drop-shadow-lg">
+                        <Sparkles className="w-8 h-8" />
                         Puanlarınız Gerçek Değişim Yaratıyor!
-                        <Sparkles className="w-6 h-6 md:w-7 md:h-7" />
-                      </motion.h3>
-                      <p className="text-sm sm:text-base md:text-lg lg:text-xl opacity-95 leading-relaxed font-medium mb-4">
+                        <Sparkles className="w-8 h-8" />
+                      </h3>
+                      <p className="text-lg md:text-xl opacity-95 leading-relaxed font-medium mb-6">
                         QR-tex olarak kazandığınız her puan, doğrudan sosyal sorumluluk projelerine dönüşüyor. 
-                        Bağışlarınız <span className="font-bold underline decoration-2">%100 şeffaflıkla</span> yerine ulaşıyor ve gerçek etki yaratıyor! 💝
+                        Bağışlarınız <span className="font-bold underline decoration-2 decoration-white/50">%100 şeffaflıkla</span> yerine ulaşıyor ve gerçek etki yaratıyor! 💝
                       </p>
-                      <div className="flex flex-wrap gap-2 md:gap-3 justify-center md:justify-start">
-                        <Chip size="md" className="bg-white/25 text-white font-bold text-xs sm:text-sm backdrop-blur-sm border border-white/30">
-                          <Check className="w-4 h-4 mr-1" />
+                      <div className="flex flex-wrap gap-3 justify-center md:justify-start">
+                        <Chip size="lg" className="bg-white/30 text-white font-bold backdrop-blur-md border border-white/40 shadow-lg">
+                          <Check className="w-5 h-5 mr-2" />
                           %100 Şeffaf
                         </Chip>
-                        <Chip size="md" className="bg-white/25 text-white font-bold text-xs sm:text-sm backdrop-blur-sm border border-white/30">
-                          <Heart className="w-4 h-4 mr-1" />
+                        <Chip size="lg" className="bg-white/30 text-white font-bold backdrop-blur-md border border-white/40 shadow-lg">
+                          <Heart className="w-5 h-5 mr-2" />
                           Gerçek Etki
                         </Chip>
-                        <Chip size="md" className="bg-white/25 text-white font-bold text-xs sm:text-sm backdrop-blur-sm border border-white/30">
-                          <Star className="w-4 h-4 mr-1" />
+                        <Chip size="lg" className="bg-white/30 text-white font-bold backdrop-blur-md border border-white/40 shadow-lg">
+                          <Star className="w-5 h-5 mr-2" />
                           Onaylı Projeler
                         </Chip>
                       </div>
@@ -710,177 +560,154 @@ function DonationPage() {
               </Card>
             </motion.div>
 
-            {/* Donation Cards */}
+            {/* Donation Cards - Modern Card Design */}
             <div>
-              <h2 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
-                <Heart className="w-5 h-5 sm:w-6 sm:h-6 text-red-500" />
-                Bağış Seçenekleri
-              </h2>
+              <div className="mb-8">
+                <h2 className="text-3xl md:text-4xl font-extrabold bg-gradient-to-r from-emerald-600 via-blue-600 to-purple-600 bg-clip-text text-transparent mb-2 flex items-center gap-3">
+                  <Heart className="w-8 h-8 text-red-500" />
+                  Bağış Seçenekleri
+                </h2>
+                <p className="text-gray-600 dark:text-gray-400 text-lg">Puanlarınızla destekleyebileceğiniz projeler</p>
+              </div>
               
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                 {donations.map((donation, index) => {
                   const progress = (donation.donated / donation.goal) * 100
                   const canAfford = userPoints >= donation.pointCost
+                  const remaining = donation.goal - donation.donated
+                  const isCompleted = donation.donated >= donation.goal
 
                   return (
                     <motion.div
                       key={donation.id}
-                      initial={{ opacity: 0, y: 30 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: index * 0.1, type: "spring", bounce: 0.4 }}
-                      whileHover={{ 
-                        scale: 1.03,
-                        y: -8,
-                      }}
+                      initial={{ opacity: 0, scale: 0.9 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      transition={{ delay: index * 0.1, type: "spring", bounce: 0.5 }}
+                      whileHover={{ scale: 1.05, rotate: 1 }}
                       className="relative group"
                     >
-                      {/* Floating Badge */}
-                      <motion.div 
-                        className="absolute text-3xl pointer-events-none z-30 -top-4 -right-2 drop-shadow-lg"
-                        animate={{
-                          y: [0, -10, 0],
-                          rotate: [0, 10, -10, 0]
-                        }}
-                        transition={{
-                          duration: 3,
-                          repeat: Infinity,
-                          delay: index * 0.2
-                        }}
-                      >
-                        {donation.emoji}
-                      </motion.div>
-                      
                       <Card 
-                        className={`h-full ${!canAfford ? 'opacity-60' : ''} relative overflow-hidden border-2 backdrop-blur-md shadow-xl hover:shadow-2xl transition-all duration-300`}
-                        style={{
-                          borderColor: canAfford ? 'rgba(255, 255, 255, 0.3)' : 'rgba(200, 200, 200, 0.2)',
-                          background: 'rgba(255, 255, 255, 0.05)'
-                        }}
+                        className={`h-full ${!canAfford ? 'opacity-50' : ''} relative overflow-hidden border-2 border-transparent hover:border-white/20 transition-all duration-300 bg-white dark:bg-gray-800 shadow-lg hover:shadow-2xl`}
                       >
-                        {/* Gradient Overlay on Hover */}
-                        <motion.div
-                          className={`absolute inset-0 bg-gradient-to-br ${donation.gradient} opacity-0 group-hover:opacity-10 transition-opacity duration-300`}
-                        />
+                        {/* Animated Gradient Background */}
+                        <div className={`absolute inset-0 bg-gradient-to-br ${donation.gradient} opacity-5 group-hover:opacity-10 transition-opacity duration-500`}></div>
                         
-                        {/* Sparkle Corner */}
-                        <motion.div 
-                          className="absolute top-4 right-4 text-2xl pointer-events-none opacity-40 group-hover:opacity-70 transition-opacity"
-                          animate={{
-                            scale: [1, 1.2, 1],
-                            rotate: [0, 180, 360]
-                          }}
-                          transition={{
-                            duration: 4,
-                            repeat: Infinity,
-                          }}
-                        >
-                          ✨
-                        </motion.div>
+                        {/* Decorative Corner Elements */}
+                        <div className={`absolute top-0 right-0 w-32 h-32 bg-gradient-to-br ${donation.gradient} opacity-5 rounded-bl-full blur-2xl`}></div>
+                        <div className={`absolute bottom-0 left-0 w-24 h-24 bg-gradient-to-tr ${donation.gradient} opacity-5 rounded-tr-full blur-2xl`}></div>
                         
-                        <CardBody className="p-6 relative z-10">
-                          {/* Icon and Badge */}
-                          <div className="flex items-start justify-between mb-5">
-                            <motion.div 
-                              className={`w-18 h-18 bg-gradient-to-br ${donation.gradient} rounded-2xl flex items-center justify-center text-4xl shadow-lg border-2 border-white/30`}
-                              whileHover={{
-                                scale: 1.1,
-                                rotate: [0, -10, 10, 0],
-                              }}
-                              transition={{
-                                duration: 0.5
-                              }}
-                            >
-                              {donation.emoji}
-                            </motion.div>
-                            {!canAfford && (
-                              <Chip size="sm" color="danger" variant="flat" className="font-semibold">
-                                Yetersiz Puan
-                              </Chip>
-                            )}
+                        <CardBody className="p-6 relative z-10 flex flex-col h-full">
+                          {/* Top Section - Icon and Title */}
+                          <div className="flex items-start justify-between mb-4">
+                            <div className="flex-1">
+                              <div className={`inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br ${donation.gradient} mb-3 shadow-lg`}>
+                                <span className="text-4xl">{donation.emoji}</span>
+                              </div>
+                              <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2">
+                                {donation.title}
+                              </h3>
+                              <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                                {donation.description}
+                              </p>
+                            </div>
                           </div>
 
-                          {/* Title and Description */}
-                          <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2">
-                            {donation.title}
-                          </h3>
-                          <p className="text-sm text-gray-600 dark:text-gray-400 mb-4">
-                            {donation.description}
-                          </p>
-
-                          {/* Categories */}
-                          <div className="flex flex-wrap gap-2 mb-4">
+                          {/* Categories Tags */}
+                          <div className="flex flex-wrap gap-2 mb-5">
                             {donation.categories.map((cat, i) => (
-                              <Chip key={i} size="sm" variant="flat">
+                              <Chip 
+                                key={i} 
+                                size="sm" 
+                                variant="flat"
+                                className={`bg-gradient-to-r ${donation.gradient} bg-opacity-20 text-gray-700 dark:text-gray-200 font-semibold`}
+                              >
                                 {cat}
                               </Chip>
                             ))}
                           </div>
 
-                          {/* Cost and Value */}
-                          <div className="bg-gray-50 dark:bg-gray-800 rounded-lg p-4 mb-4">
+                          {/* Progress Visualization */}
+                          <div className="mb-6">
+                            <div className="flex items-center justify-between mb-3">
+                              <div>
+                                <div className="text-3xl font-extrabold bg-gradient-to-r from-gray-900 to-gray-700 dark:from-white dark:to-gray-300 bg-clip-text text-transparent">
+                                  {donation.donated}
+                                </div>
+                                <div className="text-xs text-gray-500 dark:text-gray-400">/ {donation.goal} hedef</div>
+                              </div>
+                              <div className="text-right">
+                                <div className={`text-2xl font-bold bg-gradient-to-r ${donation.gradient} bg-clip-text text-transparent`}>
+                                  %{Math.round(progress)}
+                                </div>
+                                <div className="text-xs text-gray-500 dark:text-gray-400">tamamlandı</div>
+                              </div>
+                            </div>
+                            
+                            {/* Custom Progress Bar */}
+                            <div className="relative h-3 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
+                              <motion.div
+                                className={`absolute inset-y-0 left-0 bg-gradient-to-r ${donation.gradient} rounded-full`}
+                                initial={{ width: 0 }}
+                                animate={{ width: `${progress}%` }}
+                                transition={{ duration: 1, delay: index * 0.1 }}
+                              />
+                              <div className="absolute inset-0 flex items-center justify-center">
+                                <div className="h-full w-full bg-white/20 dark:bg-black/20 rounded-full"></div>
+                              </div>
+                            </div>
+                            
+                            {remaining > 0 && (
+                              <p className="text-xs text-gray-600 dark:text-gray-400 mt-2 flex items-center gap-1">
+                                <Target className="w-3 h-3" />
+                                {remaining} birim daha gerekli
+                              </p>
+                            )}
+                            {isCompleted && (
+                              <p className="text-xs text-emerald-600 dark:text-emerald-400 font-bold mt-2 flex items-center gap-1">
+                                <Sparkles className="w-3 h-3" />
+                                Tamamlandı! 🎉
+                              </p>
+                            )}
+                          </div>
+
+                          {/* Cost and Value Info */}
+                          <div className={`bg-gradient-to-r ${donation.gradient} bg-opacity-10 dark:bg-opacity-20 rounded-xl p-4 mb-5 border border-gray-200 dark:border-gray-700`}>
                             <div className="flex items-center justify-between mb-2">
-                              <span className="text-sm text-gray-600 dark:text-gray-400">Maliyet</span>
-                              <Chip color="warning" variant="solid" size="lg">
-                                <Star className="w-4 h-4 mr-1" />
-                                {donation.pointCost.toLocaleString()}
+                              <span className="text-sm font-semibold text-gray-700 dark:text-gray-300">Bağış Maliyeti</span>
+                              <Chip 
+                                size="sm" 
+                                className={`bg-gradient-to-r ${donation.gradient} text-white font-bold`}
+                              >
+                                <Star className="w-3 h-3 mr-1" />
+                                {donation.pointCost.toLocaleString()} puan
                               </Chip>
                             </div>
-                            <div className="text-xs text-gray-500 dark:text-gray-500 mb-1">
-                              Gerçek Değer: {donation.realValue}
+                            <div className="text-xs text-gray-600 dark:text-gray-400">
+                              💎 Gerçek Değer: {donation.realValue}
                             </div>
-                            <div className="text-xs text-green-600 dark:text-green-400 font-semibold">
+                            <div className="text-sm font-semibold text-emerald-600 dark:text-emerald-400 mt-1">
                               ✨ {donation.impact}
                             </div>
                           </div>
 
-                          {/* Progress */}
-                          <div className="mb-4 relative">
-                            <div className="flex items-center justify-between mb-2">
-                              <motion.span 
-                                className="text-xs text-gray-600 dark:text-gray-400 flex items-center gap-1"
-                                animate={{
-                                  x: [0, 2, 0],
-                                }}
-                                transition={{
-                                  duration: 2,
-                                  repeat: Infinity,
-                                }}
-                              >
-                                <TrendingUp className="w-3 h-3" />
-                                Topluluk İlerlemesi
-                              </motion.span>
-                              <motion.span 
-                                className="text-xs font-bold text-gray-900 dark:text-white"
-                                animate={{
-                                  scale: [1, 1.1, 1],
-                                }}
-                                transition={{
-                                  duration: 2,
-                                  repeat: Infinity,
-                                }}
-                              >
-                                {donation.donated} / {donation.goal}
-                              </motion.span>
-                            </div>
-                            <Progress
-                              value={progress}
-                              className="h-2"
-                              aria-label={`${donation.title} bağış ilerlemesi: ${donation.donated} / ${donation.goal}`}
-                              classNames={{
-                                indicator: `bg-gradient-to-r ${donation.gradient}`
-                              }}
-                            />
-                          </div>
-
-                          {/* Button - Performance Optimized */}
+                          {/* Action Button */}
                           <Button
-                            color="primary"
-                            className={`w-full bg-gradient-to-r ${donation.gradient} text-white font-bold`}
+                            className={`w-full bg-gradient-to-r ${donation.gradient} text-white font-bold shadow-lg hover:shadow-xl transition-all text-base py-6`}
                             size="lg"
                             isDisabled={!canAfford}
                             onPress={() => setSelectedDonation(donation)}
                           >
-                            💝 Bağış Yap
+                            {isCompleted ? (
+                              <>
+                                <Sparkles className="w-5 h-5 mr-2" />
+                                Tamamla ve Bağış Yap
+                              </>
+                            ) : (
+                              <>
+                                <Heart className="w-5 h-5 mr-2" />
+                                Bağış Yap
+                              </>
+                            )}
                           </Button>
                         </CardBody>
                       </Card>
@@ -890,17 +717,51 @@ function DonationPage() {
               </div>
             </div>
 
-            {/* Certificates Section */}
+            {/* Completion Banner - Her Tamamlama Gerçek Bağış */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.6 }}
+            >
+              <Card className="relative overflow-hidden border-0 shadow-2xl bg-gradient-to-r from-orange-500 via-red-500 to-pink-500">
+                <div className="absolute inset-0 bg-black/10"></div>
+                <CardBody className="p-6 relative z-10">
+                  <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-white">
+                    <div className="flex items-center gap-4 flex-1">
+                      <div className="w-16 h-16 bg-white/20 backdrop-blur-md rounded-2xl flex items-center justify-center border-2 border-white/30">
+                        <MessageCircle className="w-8 h-8 text-white" />
+                      </div>
+                      <div>
+                        <h3 className="text-2xl md:text-3xl font-extrabold mb-2 drop-shadow-lg">
+                          Her Tamamlama Gerçek Bağış!
+                        </h3>
+                        <p className="text-sm md:text-base opacity-95 font-medium">
+                          Yorum yap, puan kazan, biriktir, tamamla. Her birim gerçek bir iyiliğe dönüşür!
+                        </p>
+                      </div>
+                    </div>
+                    <div className="text-4xl md:text-5xl">
+                      <Sparkles className="w-12 h-12 text-white drop-shadow-lg" />
+                    </div>
+                  </div>
+                </CardBody>
+              </Card>
+            </motion.div>
+
+            {/* Certificates Section - Modern Design */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.5 }}
             >
-              <h2 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
-                <Award className="w-5 h-5 sm:w-6 sm:h-6 text-yellow-500" />
-                Güvenilirlik Sertifikalarımız
-              </h2>
-              <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
+              <div className="mb-6">
+                <h2 className="text-3xl md:text-4xl font-extrabold bg-gradient-to-r from-yellow-600 via-orange-600 to-red-600 bg-clip-text text-transparent mb-2 flex items-center gap-3">
+                  <Award className="w-8 h-8 text-yellow-500" />
+                  Güvenilirlik Sertifikalarımız
+                </h2>
+                <p className="text-gray-600 dark:text-gray-400 text-lg">Onaylı ve güvenilir bağış platformu</p>
+              </div>
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
                 {[
                   { name: 'ISO 9001', desc: 'Kalite Yönetimi', color: 'from-blue-500 to-cyan-500', icon: '🏆' },
                   { name: 'SGK Onaylı', desc: 'Sosyal Güvenlik', color: 'from-green-500 to-emerald-500', icon: '✅' },
@@ -914,19 +775,23 @@ function DonationPage() {
                     transition={{ delay: 0.6 + index * 0.1 }}
                     whileHover={{ scale: 1.05 }}
                   >
-                    <Card className="h-full">
-                      <CardBody className="p-3 sm:p-4 md:p-6 text-center">
-                        <div className={`w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 mx-auto mb-2 md:mb-3 bg-gradient-to-br ${cert.color} rounded-2xl flex items-center justify-center text-2xl sm:text-3xl shadow-lg`}>
+                    <Card className="h-full border-0 shadow-lg hover:shadow-xl transition-all bg-white dark:bg-gray-800 group">
+                      <CardBody className="p-6 text-center">
+                        <motion.div 
+                          className={`w-20 h-20 mx-auto mb-4 bg-gradient-to-br ${cert.color} rounded-3xl flex items-center justify-center text-4xl shadow-2xl border-4 border-white/50`}
+                          whileHover={{ scale: 1.1, rotate: 5 }}
+                          transition={{ type: "spring", stiffness: 300 }}
+                        >
                           {cert.icon}
-                        </div>
-                        <h3 className="font-bold text-sm md:text-base text-gray-900 dark:text-white mb-1">
+                        </motion.div>
+                        <h3 className="font-extrabold text-lg text-gray-900 dark:text-white mb-2">
                           {cert.name}
                         </h3>
-                        <p className="text-xs text-gray-600 dark:text-gray-400">
+                        <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">
                           {cert.desc}
                         </p>
-                        <Chip size="sm" color="success" variant="flat" className="mt-2">
-                          Onaylı
+                        <Chip size="md" className="bg-gradient-to-r from-green-500 to-emerald-500 text-white font-bold shadow-lg">
+                          ✓ Onaylı
                         </Chip>
                       </CardBody>
                     </Card>
@@ -935,20 +800,23 @@ function DonationPage() {
               </div>
             </motion.div>
 
-            {/* My Donations History */}
+            {/* My Donations History - Modern Design */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.7 }}
             >
-              <Card>
-                <CardBody className="p-4 sm:p-6">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 sm:mb-6">
-                    <h2 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white flex items-center gap-2">
-                      <MessageCircle className="w-5 h-5 sm:w-6 sm:h-6 text-blue-500" />
-                      Bağış Geçmişim
-                    </h2>
-                    <Chip color="primary" variant="flat" size="sm">
+              <Card className="border-0 shadow-xl bg-white dark:bg-gray-800">
+                <CardBody className="p-6 md:p-8">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                    <div>
+                      <h2 className="text-3xl md:text-4xl font-extrabold bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 bg-clip-text text-transparent mb-2 flex items-center gap-3">
+                        <MessageCircle className="w-8 h-8 text-blue-500" />
+                        Bağış Geçmişim
+                      </h2>
+                      <p className="text-gray-600 dark:text-gray-400 text-lg">Yaptığınız tüm bağışların kaydı</p>
+                    </div>
+                    <Chip size="lg" className="bg-gradient-to-r from-blue-500 to-purple-500 text-white font-bold shadow-lg">
                       {myDonations.length} Bağış
                     </Chip>
                   </div>
@@ -961,13 +829,16 @@ function DonationPage() {
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ delay: index * 0.1 }}
                       >
-                        <Card className="bg-gradient-to-r from-gray-50 to-gray-100 dark:from-gray-800 dark:to-gray-700">
-                          <CardBody className="p-3 sm:p-4">
-                            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-4">
+                        <Card className="border-0 shadow-md hover:shadow-lg transition-all bg-gradient-to-r from-gray-50 to-blue-50 dark:from-gray-800 dark:to-gray-700 group">
+                          <CardBody className="p-5">
+                            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
                               {/* Emoji Icon */}
-                              <div className="w-14 h-14 sm:w-16 sm:h-16 bg-gradient-to-br from-blue-400 to-cyan-500 rounded-xl flex items-center justify-center text-2xl sm:text-3xl flex-shrink-0">
+                              <motion.div 
+                                className="w-16 h-16 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-2xl flex items-center justify-center text-3xl flex-shrink-0 shadow-lg border-2 border-white/50"
+                                whileHover={{ scale: 1.1, rotate: 5 }}
+                              >
                                 {donation.emoji}
-                              </div>
+                              </motion.div>
 
                               {/* Details */}
                               <div className="flex-1 min-w-0">
@@ -1023,46 +894,61 @@ function DonationPage() {
               </Card>
             </motion.div>
 
-            {/* Impact Stats */}
-            <Card className="bg-gradient-to-br from-green-50 to-emerald-50 dark:from-green-900/20 dark:to-emerald-900/20">
-              <CardBody className="p-6">
-                <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-6 flex items-center gap-2">
-                  <TrendingUp className="w-5 h-5 text-green-500" />
-                  Topluluk Etkisi
-                </h2>
+            {/* Impact Stats - Modern Design */}
+            <Card className="border-0 shadow-xl bg-gradient-to-br from-emerald-50 via-teal-50 to-cyan-50 dark:from-emerald-900/20 dark:via-teal-900/20 dark:to-cyan-900/20">
+              <CardBody className="p-8">
+                <div className="mb-8">
+                  <h2 className="text-3xl md:text-4xl font-extrabold bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-600 bg-clip-text text-transparent mb-2 flex items-center gap-3">
+                    <TrendingUp className="w-8 h-8 text-emerald-500" />
+                    Topluluk Etkisi
+                  </h2>
+                  <p className="text-gray-600 dark:text-gray-400 text-lg">Birlikte yarattığımız değişim</p>
+                </div>
                 
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-                  <div className="text-center">
-                    <div className="w-16 h-16 mx-auto mb-3 bg-gradient-to-br from-blue-400 to-cyan-500 rounded-full flex items-center justify-center">
-                      <Droplet className="w-8 h-8 text-white" />
+                  <motion.div 
+                    className="text-center group"
+                    whileHover={{ scale: 1.05, y: -5 }}
+                  >
+                    <div className="w-20 h-20 mx-auto mb-4 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-3xl flex items-center justify-center shadow-2xl border-4 border-white/50">
+                      <Droplet className="w-10 h-10 text-white" />
                     </div>
-                    <p className="text-3xl font-bold text-gray-900 dark:text-white mb-1">847</p>
-                    <p className="text-sm text-gray-600 dark:text-gray-400">Su Bağışı</p>
-                  </div>
+                    <p className="text-4xl font-extrabold text-gray-900 dark:text-white mb-2">847</p>
+                    <p className="text-sm font-semibold text-gray-600 dark:text-gray-400 uppercase tracking-wide">Su Bağışı</p>
+                  </motion.div>
 
-                  <div className="text-center">
-                    <div className="w-16 h-16 mx-auto mb-3 bg-gradient-to-br from-pink-400 to-red-500 rounded-full flex items-center justify-center">
-                      <Heart className="w-8 h-8 text-white" />
+                  <motion.div 
+                    className="text-center group"
+                    whileHover={{ scale: 1.05, y: -5 }}
+                  >
+                    <div className="w-20 h-20 mx-auto mb-4 bg-gradient-to-br from-pink-500 to-rose-500 rounded-3xl flex items-center justify-center shadow-2xl border-4 border-white/50">
+                      <Heart className="w-10 h-10 text-white" />
                     </div>
-                    <p className="text-3xl font-bold text-gray-900 dark:text-white mb-1">1,243</p>
-                    <p className="text-sm text-gray-600 dark:text-gray-400">Mama Bağışı</p>
-                  </div>
+                    <p className="text-4xl font-extrabold text-gray-900 dark:text-white mb-2">1,243</p>
+                    <p className="text-sm font-semibold text-gray-600 dark:text-gray-400 uppercase tracking-wide">Mama Bağışı</p>
+                  </motion.div>
 
-                  <div className="text-center">
-                    <div className="w-16 h-16 mx-auto mb-3 bg-gradient-to-br from-green-400 to-emerald-500 rounded-full flex items-center justify-center">
-                      <TreePine className="w-8 h-8 text-white" />
+                  <motion.div 
+                    className="text-center group"
+                    whileHover={{ scale: 1.05, y: -5 }}
+                  >
+                    <div className="w-20 h-20 mx-auto mb-4 bg-gradient-to-br from-green-500 to-emerald-500 rounded-3xl flex items-center justify-center shadow-2xl border-4 border-white/50">
+                      <TreePine className="w-10 h-10 text-white" />
                     </div>
-                    <p className="text-3xl font-bold text-gray-900 dark:text-white mb-1">2,156</p>
-                    <p className="text-sm text-gray-600 dark:text-gray-400">Fidan Bağışı</p>
-                  </div>
+                    <p className="text-4xl font-extrabold text-gray-900 dark:text-white mb-2">2,156</p>
+                    <p className="text-sm font-semibold text-gray-600 dark:text-gray-400 uppercase tracking-wide">Fidan Bağışı</p>
+                  </motion.div>
 
-                  <div className="text-center">
-                    <div className="w-16 h-16 mx-auto mb-3 bg-gradient-to-br from-purple-400 to-pink-500 rounded-full flex items-center justify-center">
-                      <Users className="w-8 h-8 text-white" />
+                  <motion.div 
+                    className="text-center group"
+                    whileHover={{ scale: 1.05, y: -5 }}
+                  >
+                    <div className="w-20 h-20 mx-auto mb-4 bg-gradient-to-br from-purple-500 to-pink-500 rounded-3xl flex items-center justify-center shadow-2xl border-4 border-white/50">
+                      <Users className="w-10 h-10 text-white" />
                     </div>
-                    <p className="text-3xl font-bold text-gray-900 dark:text-white mb-1">4,246</p>
-                    <p className="text-sm text-gray-600 dark:text-gray-400">Aktif Bağışçı</p>
-                  </div>
+                    <p className="text-4xl font-extrabold text-gray-900 dark:text-white mb-2">4,246</p>
+                    <p className="text-sm font-semibold text-gray-600 dark:text-gray-400 uppercase tracking-wide">Aktif Bağışçı</p>
+                  </motion.div>
                 </div>
               </CardBody>
             </Card>

@@ -571,7 +571,7 @@ function AdvancedCustomerDashboard() {
                         </Button>
                       </div>
 
-                      <div className="grid grid-cols-5 gap-2">
+                      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2">
                         {topBadges.map((badge, index) => (
                           <motion.div
                             key={badge.id}

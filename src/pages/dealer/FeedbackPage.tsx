@@ -464,7 +464,7 @@ function FeedbackPage() {
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-3 gap-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
                     <div className="p-4 bg-green-50 dark:bg-green-900/20 rounded-xl">
                       <div className="flex items-center justify-between mb-2">
                         <Smile className="w-6 h-6 text-green-500" />
@@ -994,7 +994,7 @@ function FeedbackPage() {
                 transition={{ duration: 0.5 }}
               >
                 <Card>
-                  <CardBody className="p-12 text-center">
+                  <CardBody className="p-6 sm:p-8 md:p-12 text-center">
                     <MessageSquare className="w-16 h-16 text-gray-300 mx-auto mb-4" />
                     <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2">
                       Geri Bildirim Bulunamadı

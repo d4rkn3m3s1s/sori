@@ -303,3 +303,15 @@ Dashboard → "Hızlı Aksiyonlar" → "Hedefler"
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+

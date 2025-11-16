@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { Card, CardBody, CardHeader } from '@nextui-org/react'
 import { Button } from '@nextui-org/react'
 import { Input } from '@nextui-org/react'
@@ -33,9 +34,21 @@ interface Survey {
 }
 
 const SurveysPage = () => {
+  const location = useLocation()
+  const navigate = useNavigate()
   const [searchTerm, setSearchTerm] = useState('')
   const [statusFilter, setStatusFilter] = useState('all')
   const [showCreateModal, setShowCreateModal] = useState(false)
+
+  // URL parametresinden modal açma kontrolü
+  useEffect(() => {
+    const params = new URLSearchParams(location.search)
+    if (params.get('create') === 'true') {
+      setShowCreateModal(true)
+      // URL'den parametreyi temizle
+      navigate(location.pathname, { replace: true })
+    }
+  }, [location, navigate])
 
   // Mock data
   const surveys: Survey[] = [

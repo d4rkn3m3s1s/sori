@@ -12,7 +12,7 @@ import BadgeCard from '../../components/badges/BadgeCard'
 import BadgeUnlockAnimation from '../../components/badges/BadgeUnlockAnimation'
 import { ExportButton } from '../../components/ui/ExportButton'
 import { exportDashboardData } from '../../utils/exportUtils'
-import { PWAInstallButton, NetworkStatus } from '../../components/ui/PWAInstallButton'
+import { PWAInstallButton } from '../../components/ui/PWAInstallButton'
 import { 
   MessageSquare, 
   Star, 
@@ -435,7 +435,7 @@ function CustomerDashboard() {
 
   // ⏰ Saat & Tarih Fonksiyonları
   const formatTime = () => {
-    return currentTime.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit', second: '2-digit' })
+    return currentTime.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' })
   }
   
   const formatDate = () => {
@@ -657,7 +657,6 @@ function CustomerDashboard() {
         
         {/* PWA Components */}
         <PWAInstallButton variant="banner" />
-        <NetworkStatus />
         
         <main className="flex-1 overflow-y-auto p-6">
           <div className="max-w-7xl mx-auto space-y-6">
@@ -688,17 +687,18 @@ function CustomerDashboard() {
                               alt={profile.displayName}
                               className="w-full h-full object-cover"
                               onError={(e) => {
-                                e.currentTarget.style.display = 'none'
+                                e.currentTarget.src = '/images/avatar/AVATAR KADIN 5.svg'
                               }}
                             />
-                          ) : (
+                          ) : profile.avatar ? (
                             <div className="text-4xl">{profile.avatar}</div>
+                          ) : (
+                            <img 
+                              src="/images/avatar/AVATAR KADIN 5.svg"
+                              alt="Profile"
+                              className="w-full h-full object-cover"
+                            />
                           )}
-                        </div>
-                        {/* Online Status Badge */}
-                        <div className="absolute bottom-0 right-0 flex items-center gap-1 bg-green-500 text-white text-xs font-semibold px-2 py-1 rounded-full shadow-lg">
-                          <div className="w-2 h-2 bg-white rounded-full animate-pulse"></div>
-                          Çevrimiçi
                         </div>
                       </motion.div>
                       
@@ -1771,7 +1771,7 @@ function CustomerDashboard() {
                     </div>
 
                     {/* Recent Badges */}
-                    <div className="grid grid-cols-4 gap-3">
+                    <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
                       {userBadges.filter(b => b.unlocked).slice(0, 4).map((badge, index) => (
                         <motion.div
                           key={badge.id}

@@ -30,7 +30,17 @@ function loadStoredLevel(): AnimationLevel | null {
 }
 
 export const AnimationProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [level, setLevel] = useState<AnimationLevel>(() => loadStoredLevel() ?? 'system')
+  const [level, setLevel] = useState<AnimationLevel>(() => {
+    const stored = loadStoredLevel()
+    // Eğer reduced seçiliyse, normal'e geç
+    if (stored === 'reduced') {
+      try {
+        localStorage.setItem('animation-level', 'normal')
+      } catch {}
+      return 'normal'
+    }
+    return stored ?? 'system'
+  })
   const [systemReduced, setSystemReduced] = useState<boolean>(getSystemPrefersReduced())
 
   useEffect(() => {
@@ -81,6 +91,9 @@ export function useAnimationLevel(): AnimationContextValue {
   if (!ctx) throw new Error('useAnimationLevel must be used within AnimationProvider')
   return ctx
 }
+
+
+
 
 
 

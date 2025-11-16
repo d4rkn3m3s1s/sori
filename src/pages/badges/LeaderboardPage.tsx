@@ -1,11 +1,10 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Card, CardBody, Avatar, Chip, Tabs, Tab, Button, Select, SelectItem, Modal, ModalContent, ModalHeader, ModalBody, ModalFooter, Progress, Tooltip } from '@nextui-org/react'
-import { Trophy, Crown, Medal, Star, TrendingUp, Users, Calendar, Filter, Zap, Target, Eye, Sparkles, ArrowUp, ArrowDown, Minus, Flame, Award, BarChart3, MessageCircle, Heart } from 'lucide-react'
+import { Card, CardBody, Avatar, Chip, Tabs, Tab, Button, Modal, ModalContent, ModalHeader, ModalBody, ModalFooter, Progress, Tooltip, Badge as NextUIBadge } from '@nextui-org/react'
+import { Trophy, Crown, Medal, Star, TrendingUp, Users, Zap, Target, Eye, Sparkles, ArrowUp, ArrowDown, Flame, Award, BarChart3, Calendar, Filter, MessageCircle, Heart, Gift } from 'lucide-react'
 import Sidebar from '../../components/dashboard/Sidebar'
 import Header from '../../components/dashboard/Header'
 import { useBadgeSystem } from '../../hooks/useBadgeSystem'
-import BadgeCard from '../../components/badges/BadgeCard'
 import { Badge } from '../../types/badge'
 import { BADGE_LEVELS } from '../../data/badges'
 
@@ -19,16 +18,9 @@ interface UserProfile {
   level: number
   topBadges: Badge[]
   isVip: boolean
-  categoryStats: {
-    activity: number
-    behavior: number
-    brand: number
-    special: number
-  }
   weeklyGrowth: number
   monthlyGrowth: number
-  joinDate: string
-  lastActive: string
+  streak: number
 }
 
 function LeaderboardPage() {
@@ -36,132 +28,35 @@ function LeaderboardPage() {
   const [activeTab, setActiveTab] = useState('overall')
   const [timeFilter, setTimeFilter] = useState('all-time')
   const [selectedUser, setSelectedUser] = useState<UserProfile | null>(null)
-  const [showCompareModal, setShowCompareModal] = useState(false)
-  const [compareUser, setCompareUser] = useState<UserProfile | null>(null)
-  const [categoryFilter, setCategoryFilter] = useState<string>('all')
-  const [leagueFilter, setLeagueFilter] = useState<string>('all')
-  const [regionFilter, setRegionFilter] = useState<'all' | 'turkey' | 'global'>('all')
+  const [showProfileModal, setShowProfileModal] = useState(false)
 
-  const timeFilters = [
-    { key: 'all-time', label: 'Tüm Zamanlar' },
-    { key: 'this-month', label: 'Bu Ay' },
-    { key: 'this-week', label: 'Bu Hafta' },
-    { key: 'today', label: 'Bugün' }
-  ]
-
-  const getRankIcon = (rank: number) => {
-    switch (rank) {
-      case 1: return <Crown className="w-6 h-6 text-yellow-500" />
-      case 2: return <Medal className="w-6 h-6 text-gray-400" />
-      case 3: return <Medal className="w-6 h-6 text-orange-600" />
-      default: return <span className="w-6 h-6 flex items-center justify-center text-sm font-bold text-gray-600">#{rank}</span>
-    }
-  }
-
-  const getRankBadge = (rank: number) => {
-    switch (rank) {
-      case 1: return { color: 'warning', text: '🥇 1.' }
-      case 2: return { color: 'default', text: '🥈 2.' }
-      case 3: return { color: 'warning', text: '🥉 3.' }
-      default: return { color: 'primary', text: `#${rank}` }
-    }
-  }
-
-  const getRankChangeIcon = (growth: number) => {
-    if (growth > 0) return <ArrowUp className="w-4 h-4 text-green-500" />
-    if (growth < 0) return <ArrowDown className="w-4 h-4 text-red-500" />
-    return <Minus className="w-4 h-4 text-gray-400" />
-  }
-
-  const getRankChangeColor = (growth: number) => {
-    if (growth > 0) return 'text-green-600 dark:text-green-400'
-    if (growth < 0) return 'text-red-600 dark:text-red-400'
-    return 'text-gray-600 dark:text-gray-400'
-  }
-
-  // Yeni lig sistemi fonksiyonları
   const getLeagueInfo = (points: number) => {
     const league = [...BADGE_LEVELS].reverse().find(level => points >= level.requiredPoints) || BADGE_LEVELS[0]
     return league
   }
 
-  const getLeagueBadge = (points: number) => {
-    const league = getLeagueInfo(points)
-    return (
-      <Chip 
-        size="sm"
-        className={`bg-gradient-to-r ${league.gradient} text-white font-bold`}
-        startContent={<span className="text-sm">{league.icon}</span>}
-      >
-        {league.name}
-      </Chip>
-    )
+  const getPodiumPosition = (rank: number) => {
+    switch(rank) {
+      case 1: return { height: 'h-32', color: 'from-yellow-400 to-yellow-600', icon: '👑', position: 'order-2' }
+      case 2: return { height: 'h-24', color: 'from-gray-300 to-gray-500', icon: '🥈', position: 'order-1' }
+      case 3: return { height: 'h-20', color: 'from-orange-400 to-orange-600', icon: '🥉', position: 'order-3' }
+      default: return { height: 'h-16', color: 'from-blue-400 to-blue-600', icon: '🏅', position: '' }
+    }
   }
 
   const handleViewProfile = (user: any) => {
-    // Mock olarak detaylı profil oluştur
     const detailedProfile: UserProfile = {
       ...user,
-      categoryStats: {
-        activity: Math.floor(Math.random() * 20),
-        behavior: Math.floor(Math.random() * 15),
-        brand: Math.floor(Math.random() * 10),
-        special: Math.floor(Math.random() * 5)
-      },
       weeklyGrowth: Math.floor(Math.random() * 200) - 50,
       monthlyGrowth: Math.floor(Math.random() * 500) - 100,
-      joinDate: '15 Ocak 2024',
-      lastActive: '2 saat önce'
+      streak: Math.floor(Math.random() * 30)
     }
     setSelectedUser(detailedProfile)
+    setShowProfileModal(true)
   }
 
-  const handleCompareWith = (user: any) => {
-    const detailedProfile: UserProfile = {
-      ...user,
-      categoryStats: {
-        activity: Math.floor(Math.random() * 20),
-        behavior: Math.floor(Math.random() * 15),
-        brand: Math.floor(Math.random() * 10),
-        special: Math.floor(Math.random() * 5)
-      },
-      weeklyGrowth: Math.floor(Math.random() * 200) - 50,
-      monthlyGrowth: Math.floor(Math.random() * 500) - 100,
-      joinDate: '10 Şubat 2024',
-      lastActive: '5 dakika önce'
-    }
-    setCompareUser(detailedProfile)
-    setShowCompareModal(true)
-  }
-
-  // Lig filtreleme
-  const filteredLeaderboard = leaderboard.filter(user => {
-    // League filter
-    if (leagueFilter !== 'all') {
-      const userLeague = getLeagueInfo(user.totalPoints)
-      if (userLeague.name !== leagueFilter) return false
-    }
-    
-    // Region filter (Mock - gerçekte backend'den gelecek)
-    if (regionFilter !== 'all') {
-      // Mock: username'e göre basit bir region ataması
-      const isTurkish = user.username.includes('TR') || Math.random() > 0.5
-      if (regionFilter === 'turkey' && !isTurkish) return false
-      if (regionFilter === 'global' && isTurkish) return false
-    }
-    
-    return true
-  })
-
-  const topUsers = filteredLeaderboard.slice(0, 3)
-  const otherUsers = filteredLeaderboard.slice(3)
-
-  const categoryLeaders = {
-    activity: leaderboard[0],
-    behavior: leaderboard[1],
-    brand: leaderboard[2],
-    special: leaderboard[0]
-  }
+  const topUsers = leaderboard.slice(0, 3)
+  const otherUsers = leaderboard.slice(3, 20)
 
   if (isLoading) {
     return (
@@ -171,7 +66,11 @@ function LeaderboardPage() {
           <Header title="Liderlik Tablosu" subtitle="Sıralama yükleniyor..." userType="customer" />
           <main className="flex-1 flex items-center justify-center">
             <div className="text-center">
-              <div className="w-16 h-16 border-4 border-purple-500 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
+              <motion.div 
+                className="w-16 h-16 border-4 border-purple-500 border-t-transparent rounded-full mx-auto mb-4"
+                animate={{ rotate: 360 }}
+                transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
+              />
               <p className="text-gray-600 dark:text-gray-400">Liderlik tablosu yükleniyor...</p>
             </div>
           </main>
@@ -181,7 +80,7 @@ function LeaderboardPage() {
   }
 
   return (
-    <div className="flex h-screen bg-gray-50 dark:bg-gray-900">
+    <div className="flex h-screen bg-gradient-to-br from-gray-50 via-purple-50/20 to-blue-50/20 dark:from-gray-900 dark:via-purple-900/10 dark:to-blue-900/10">
       <Sidebar userType="customer" />
       
       <div className="flex-1 flex flex-col overflow-hidden">
@@ -191,118 +90,102 @@ function LeaderboardPage() {
           userType="customer" 
         />
         
-        <main className="flex-1 overflow-y-auto p-3 sm:p-4 md:p-6">
-          <div className="max-w-7xl mx-auto space-y-4 sm:space-y-6">
-            {/* Header Stats */}
+        <main className="flex-1 overflow-y-auto">
+          <div className="max-w-7xl mx-auto p-4 sm:p-6 lg:p-8 space-y-6">
+            
+            {/* Hero Stats Banner */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: -20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
+              transition={{ duration: 0.6 }}
             >
-              <Card className="bg-gradient-to-r from-purple-600 via-pink-600 to-blue-600">
-                <CardBody className="p-6">
-                  <div className="flex items-center justify-between text-white">
-                    <div className="flex items-center space-x-4">
-                      <div className="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center backdrop-blur-sm">
-                        <Trophy className="w-8 h-8 text-white" />
-                      </div>
-                      <div>
-                        <h2 className="text-2xl font-bold">Liderlik Tablosu</h2>
-                        <p className="text-white/90">En başarılı rozet koleksiyoncuları</p>
+              <Card className="bg-gradient-to-r from-purple-600 via-pink-600 to-blue-600 border-none shadow-2xl">
+                <CardBody className="p-6 sm:p-8">
+                  <div className="flex flex-col md:flex-row items-center justify-between gap-6">
+                    {/* Left Side */}
+                    <div className="flex items-center gap-4">
+                      <motion.div 
+                        className="w-16 h-16 sm:w-20 sm:h-20 bg-white/20 rounded-2xl flex items-center justify-center backdrop-blur-sm"
+                        animate={{ rotate: [0, 5, -5, 0] }}
+                        transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+                      >
+                        <Trophy className="w-8 h-8 sm:w-10 sm:h-10 text-white" />
+                      </motion.div>
+                      <div className="text-white">
+                        <h2 className="text-2xl sm:text-3xl font-bold mb-1">Liderlik Tablosu</h2>
+                        <p className="text-white/90 text-sm sm:text-base">Topluluğun en iyileriyle yarış!</p>
                       </div>
                     </div>
-                    
-                    <div className="text-right">
-                      <div className="text-3xl font-bold">#{userStats?.rank || 0}</div>
-                      <div className="text-sm text-white/80">Senin Sıran</div>
-                    </div>
-                  </div>
 
-                  <div className="grid grid-cols-3 gap-2 sm:gap-4 mt-6">
-                    <div className="text-center">
-                      <div className="text-lg sm:text-xl font-bold">{userStats?.totalBadges || 0}</div>
-                      <div className="text-xs text-white/80">Rozetlerin</div>
-                    </div>
-                    <div className="text-center">
-                      <div className="text-xl font-bold">{userStats?.totalPoints || 0}</div>
-                      <div className="text-xs text-white/80">Puanın</div>
-                    </div>
-                    <div className="text-center">
-                      <div className="text-xl font-bold flex items-center justify-center">{getLeagueBadge(userStats?.totalPoints || 0)}</div>
-                      <div className="text-xs text-white/80">Ligin</div>
+                    {/* Right Side - Your Stats */}
+                    <div className="flex flex-col sm:flex-row gap-4 sm:gap-6 text-white">
+                      <div className="text-center bg-white/10 rounded-xl px-6 py-3 backdrop-blur-sm">
+                        <div className="text-3xl font-bold">#{userStats?.rank || 0}</div>
+                        <div className="text-xs text-white/80 mt-1">Senin Sıran</div>
+                      </div>
+                      <div className="text-center bg-white/10 rounded-xl px-6 py-3 backdrop-blur-sm">
+                        <div className="text-3xl font-bold">{userStats?.totalPoints || 0}</div>
+                        <div className="text-xs text-white/80 mt-1">Toplam Puan</div>
+                      </div>
+                      <div className="text-center bg-white/10 rounded-xl px-6 py-3 backdrop-blur-sm">
+                        <div className="text-3xl font-bold">{userStats?.totalBadges || 0}</div>
+                        <div className="text-xs text-white/80 mt-1">Rozet</div>
+                      </div>
                     </div>
                   </div>
                 </CardBody>
               </Card>
             </motion.div>
 
-            {/* Filters */}
+            {/* Time Filters */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.1 }}
+              transition={{ duration: 0.6, delay: 0.1 }}
             >
-              <Card>
-                <CardBody className="p-6">
-                  <div className="flex flex-col sm:flex-row gap-4 items-center justify-between">
-                    <Tabs
-                      selectedKey={activeTab}
-                      onSelectionChange={(key) => setActiveTab(key as string)}
+              <Card className="shadow-lg border-2 border-purple-100 dark:border-purple-900/30">
+                <CardBody className="p-4">
+                  <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <Tabs 
+                      selectedKey={timeFilter}
+                      onSelectionChange={(key) => setTimeFilter(key as string)}
+                      color="secondary"
+                      variant="bordered"
                       classNames={{
-                        tabList: "bg-gray-100 dark:bg-gray-800",
+                        tabList: "gap-2",
                         cursor: "bg-gradient-to-r from-purple-500 to-pink-500",
-                        tab: "text-gray-600 dark:text-gray-400",
-                        tabContent: "group-data-[selected=true]:text-white"
+                        tab: "px-4 py-2"
                       }}
                     >
-                      <Tab key="overall" title="Genel Sıralama" />
-                      <Tab key="weekly" title="Haftalık" />
-                      <Tab key="monthly" title="Aylık" />
+                      <Tab key="all-time" title={
+                        <div className="flex items-center gap-2">
+                          <Trophy className="w-4 h-4" />
+                          <span className="hidden sm:inline">Tüm Zamanlar</span>
+                          <span className="sm:hidden">Tümü</span>
+                        </div>
+                      } />
+                      <Tab key="this-month" title={
+                        <div className="flex items-center gap-2">
+                          <Calendar className="w-4 h-4" />
+                          <span>Bu Ay</span>
+                        </div>
+                      } />
+                      <Tab key="this-week" title={
+                        <div className="flex items-center gap-2">
+                          <Flame className="w-4 h-4" />
+                          <span>Bu Hafta</span>
+                        </div>
+                      } />
                     </Tabs>
 
-                    <div className="flex gap-3 flex-wrap">
-                      <Select
-                        placeholder="Bölge Seçimi"
-                        selectedKeys={regionFilter ? [regionFilter] : []}
-                        onSelectionChange={(keys) => setRegionFilter(Array.from(keys)[0] as 'all' | 'turkey' | 'global')}
-                        className="min-w-[150px]"
-                        variant="bordered"
-                        startContent={<Users className="w-4 h-4 text-gray-400" />}
-                        items={[
-                          { key: 'all', label: '🌐 Tüm Bölgeler' },
-                          { key: 'turkey', label: '🇹🇷 Türkiye Ligi' },
-                          { key: 'global', label: '🌍 Global Lig' }
-                        ]}
+                    <div className="flex items-center gap-2">
+                      <Chip 
+                        startContent={<Users className="w-4 h-4" />}
+                        color="secondary"
+                        variant="flat"
                       >
-                        {(item: any) => <SelectItem key={item.key}>{item.label}</SelectItem>}
-                      </Select>
-                      
-                      <Select
-                        placeholder="Lig Filtresi"
-                        selectedKeys={leagueFilter ? [leagueFilter] : []}
-                        onSelectionChange={(keys) => setLeagueFilter(Array.from(keys)[0] as string)}
-                        className="min-w-[150px]"
-                        variant="bordered"
-                        startContent={<Trophy className="w-4 h-4 text-gray-400" />}
-                        items={[{ key: 'all', label: 'Tüm Ligler' }, ...BADGE_LEVELS.map(l => ({ key: l.name, label: `${l.icon} ${l.name}` }))]}
-                      >
-                        {(item: any) => <SelectItem key={item.key}>{item.label}</SelectItem>}
-                      </Select>
-
-                      <Select
-                        placeholder="Zaman Filtresi"
-                        selectedKeys={timeFilter ? [timeFilter] : []}
-                        onSelectionChange={(keys) => setTimeFilter(Array.from(keys)[0] as string)}
-                        className="min-w-[150px]"
-                        variant="bordered"
-                        startContent={<Filter className="w-4 h-4 text-gray-400" />}
-                      >
-                        {timeFilters.map((filter) => (
-                          <SelectItem key={filter.key} value={filter.key}>
-                            {filter.label}
-                          </SelectItem>
-                        ))}
-                      </Select>
+                        {leaderboard.length} Kullanıcı
+                      </Chip>
                     </div>
                   </div>
                 </CardBody>
@@ -311,682 +194,422 @@ function LeaderboardPage() {
 
             {/* Top 3 Podium */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.2 }}
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
             >
-              <Card>
-                <CardBody className="p-4 sm:p-6 md:p-8">
-                  <h3 className="text-lg sm:text-xl font-bold text-center mb-6 sm:mb-8 text-gray-900 dark:text-white">
-                    🏆 En İyi 3 Rozet Koleksiyoncusu
-                  </h3>
+              <div className="grid grid-cols-3 gap-2 sm:gap-3 md:gap-4 max-w-5xl mx-auto mb-8">
+                {topUsers.map((user, index) => {
+                  const podium = getPodiumPosition(user.rank)
+                  const league = getLeagueInfo(user.totalPoints)
                   
-                  <div className="flex items-end justify-center space-x-2 sm:space-x-4 md:space-x-8">
-                    {/* 2nd Place */}
-                    {topUsers[1] && (
-                      <motion.div
-                        initial={{ opacity: 0, y: 50 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 0.3 }}
-                        className="text-center"
+                  return (
+                    <motion.div
+                      key={user.userId}
+                      className={`${podium.position} flex flex-col`}
+                      initial={{ opacity: 0, y: 50 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.6, delay: 0.3 + index * 0.1 }}
+                    >
+                      <Card 
+                        isPressable
+                        onPress={() => handleViewProfile(user)}
+                        className={`bg-gradient-to-br ${podium.color} border-none shadow-2xl hover:scale-105 transition-transform duration-300 h-full`}
                       >
-                        <div className="w-20 h-16 bg-gradient-to-t from-gray-300 to-gray-400 rounded-t-lg flex items-end justify-center mb-4 relative">
-                          <div className="absolute -top-12">
-                            <Avatar
-                              src={topUsers[1].avatar}
-                              className="w-16 h-16 border-4 border-gray-300"
-                            />
-                            <div className="absolute -top-2 -right-2">
-                              <Medal className="w-6 h-6 text-gray-400" />
-                            </div>
-                          </div>
-                          <span className="text-white font-bold text-lg mb-2">2</span>
-                        </div>
-                        <h4 className="font-semibold text-gray-900 dark:text-white">
-                          {topUsers[1].username}
-                        </h4>
-                        <p className="text-sm text-gray-600 dark:text-gray-400">
-                          {topUsers[1].totalPoints} puan
-                        </p>
-                        <div className="flex justify-center mt-2 space-x-1">
-                          {topUsers[1].topBadges.slice(0, 3).map((badge) => (
-                            <div key={badge.id} className="w-6 h-6 text-sm">
-                              {badge.icon}
-                            </div>
-                          ))}
-                        </div>
-                      </motion.div>
-                    )}
+                        <CardBody className="p-4 sm:p-5 flex flex-col items-center">
+                          {/* Crown/Medal Icon */}
+                          <motion.div 
+                            className="text-2xl sm:text-3xl md:text-4xl mb-2"
+                            animate={{ 
+                              y: user.rank === 1 ? [0, -8, 0] : 0,
+                              rotate: user.rank === 1 ? [0, 5, -5, 0] : 0
+                            }}
+                            transition={{ 
+                              duration: 2, 
+                              repeat: Infinity, 
+                              ease: "easeInOut" 
+                            }}
+                          >
+                            {podium.icon}
+                          </motion.div>
 
-                    {/* 1st Place */}
-                    {topUsers[0] && (
-                      <motion.div
-                        initial={{ opacity: 0, y: 50 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 0.2 }}
-                        className="text-center"
-                      >
-                        <div className="w-24 h-20 bg-gradient-to-t from-yellow-400 to-yellow-500 rounded-t-lg flex items-end justify-center mb-4 relative">
-                          <div className="absolute -top-14">
-                            <Avatar
-                              src={topUsers[0].avatar}
-                              className="w-20 h-20 border-4 border-yellow-400"
-                            />
-                            <div className="absolute -top-2 -right-2">
-                              <Crown className="w-8 h-8 text-yellow-500" />
-                            </div>
-                          </div>
-                          <span className="text-white font-bold text-xl mb-2">1</span>
-                        </div>
-                        <h4 className="font-bold text-lg text-gray-900 dark:text-white">
-                          {topUsers[0].username}
-                        </h4>
-                        <p className="text-sm text-gray-600 dark:text-gray-400">
-                          {topUsers[0].totalPoints} puan
-                        </p>
-                        <Chip size="sm" className="bg-yellow-100 text-yellow-800 mt-1">
-                          👑 Şampiyon
-                        </Chip>
-                        <div className="flex justify-center mt-2 space-x-1">
-                          {topUsers[0].topBadges.slice(0, 3).map((badge) => (
-                            <div key={badge.id} className="w-6 h-6 text-sm">
-                              {badge.icon}
-                            </div>
-                          ))}
-                        </div>
-                      </motion.div>
-                    )}
-
-                    {/* 3rd Place */}
-                    {topUsers[2] && (
-                      <motion.div
-                        initial={{ opacity: 0, y: 50 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 0.4 }}
-                        className="text-center"
-                      >
-                        <div className="w-20 h-12 bg-gradient-to-t from-orange-400 to-orange-500 rounded-t-lg flex items-end justify-center mb-4 relative">
-                          <div className="absolute -top-10">
-                            <Avatar
-                              src={topUsers[2].avatar}
-                              className="w-14 h-14 border-4 border-orange-400"
-                            />
-                            <div className="absolute -top-1 -right-1">
-                              <Medal className="w-5 h-5 text-orange-600" />
-                            </div>
-                          </div>
-                          <span className="text-white font-bold mb-1">3</span>
-                        </div>
-                        <h4 className="font-semibold text-gray-900 dark:text-white">
-                          {topUsers[2].username}
-                        </h4>
-                        <p className="text-sm text-gray-600 dark:text-gray-400">
-                          {topUsers[2].totalPoints} puan
-                        </p>
-                        <div className="flex justify-center mt-2 space-x-1">
-                          {topUsers[2].topBadges.slice(0, 3).map((badge) => (
-                            <div key={badge.id} className="w-6 h-6 text-sm">
-                              {badge.icon}
-                            </div>
-                          ))}
-                        </div>
-                      </motion.div>
-                    )}
-                  </div>
-                </CardBody>
-              </Card>
-            </motion.div>
-
-            {/* Full Leaderboard */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.3 }}
-            >
-              <Card>
-                <CardBody className="p-6">
-                  <div className="flex items-center space-x-3 mb-6">
-                    <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-purple-500 rounded-lg flex items-center justify-center">
-                      <Users className="w-5 h-5 text-white" />
-                    </div>
-                    <div>
-                      <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
-                        Tam Sıralama
-                      </h3>
-                      <p className="text-sm text-gray-500 dark:text-gray-400">
-                        Tüm kullanıcıların rozet performansı
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="space-y-3">
-                    {leaderboard.map((user, index) => {
-                      const rankBadge = getRankBadge(user.rank)
-                      const isCurrentUser = user.userId === 'current-user'
-                      const weeklyGrowth = Math.floor(Math.random() * 200) - 50 // Mock data
-                      
-                      return (
-                        <motion.div
-                          key={user.userId}
-                          initial={{ opacity: 0, x: -20 }}
-                          animate={{ opacity: 1, x: 0 }}
-                          transition={{ delay: index * 0.05 }}
-                          className={`flex items-center space-x-4 p-4 rounded-lg border transition-all hover:shadow-lg ${
-                            isCurrentUser 
-                              ? 'bg-gradient-to-r from-purple-50 to-pink-50 border-purple-200 dark:from-purple-900/20 dark:to-pink-900/20 dark:border-purple-700' 
-                              : 'bg-gray-50 dark:bg-gray-800 border-gray-200 dark:border-gray-700 hover:bg-gray-100 dark:hover:bg-gray-700'
-                          }`}
-                        >
-                          {/* Rank */}
-                          <div className="flex flex-col items-center justify-center w-14">
-                            {getRankIcon(user.rank)}
-                            <div className="flex items-center mt-1">
-                              {getRankChangeIcon(weeklyGrowth)}
-                              <span className={`text-xs font-medium ${getRankChangeColor(weeklyGrowth)}`}>
-                                {Math.abs(weeklyGrowth)}
-                              </span>
-                            </div>
+                          {/* Avatar */}
+                          <div className="relative mb-3">
+                            <NextUIBadge 
+                              content={`#${user.rank}`}
+                              color={user.rank === 1 ? "warning" : "default"}
+                              placement="top-right"
+                              className="font-bold text-xs"
+                              classNames={{
+                                badge: "text-xs px-1.5"
+                              }}
+                            >
+                              <Avatar 
+                                src={user.avatar}
+                                className={`
+                                  ${user.rank === 1 ? 'w-24 h-24 sm:w-28 sm:h-28 md:w-32 md:h-32' : 'w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28'}
+                                  ring-4 ring-white/80 shadow-xl
+                                `}
+                              />
+                            </NextUIBadge>
+                            {user.isVip && (
+                              <motion.div 
+                                className="absolute -bottom-1 -right-1 bg-purple-500 rounded-full p-1 sm:p-1.5"
+                                animate={{ scale: [1, 1.2, 1] }}
+                                transition={{ duration: 1, repeat: Infinity }}
+                              >
+                                <Sparkles className="w-3 h-3 sm:w-4 sm:h-4 text-white" />
+                              </motion.div>
+                            )}
                           </div>
 
                           {/* User Info */}
-                          <Avatar
-                            src={user.avatar}
-                            className="w-14 h-14 cursor-pointer ring-2 ring-offset-2 ring-transparent hover:ring-purple-500 transition-all"
-                            onClick={() => handleViewProfile(user)}
-                          />
-                          
-                          <div className="flex-1 min-w-0">
-                            <div className="flex items-center space-x-2">
-                              <h4 className={`font-semibold truncate ${isCurrentUser ? 'text-purple-700 dark:text-purple-300' : 'text-gray-900 dark:text-white'}`}>
-                                {user.username}
-                                {isCurrentUser && <span className="text-sm text-purple-600"> (Sen)</span>}
-                              </h4>
-                              {user.isVip && (
-                                <Chip size="sm" className="bg-gradient-to-r from-yellow-400 to-orange-400 text-white">
-                                  <Crown className="w-3 h-3 mr-1" />
-                                  VIP
-                                </Chip>
-                              )}
-                              {user.rank <= 3 && (
-                                <Tooltip content="Top 3 Kullanıcı">
-                                  <Flame className="w-4 h-4 text-orange-500 animate-pulse" />
-                                </Tooltip>
-                              )}
-                            </div>
-                            <div className="flex items-center space-x-3 text-sm text-gray-600 dark:text-gray-400">
-                              <span className="flex items-center">
-                                {getLeagueBadge(user.totalPoints)}
-                              </span>
-                              <span className="flex items-center">
-                                <Trophy className="w-3 h-3 mr-1" />
-                                {user.totalBadges} rozet
-                              </span>
-                              <span className={`flex items-center ${getRankChangeColor(weeklyGrowth)}`}>
-                                <TrendingUp className="w-3 h-3 mr-1" />
-                                {weeklyGrowth > 0 ? '+' : ''}{weeklyGrowth} bu hafta
-                              </span>
-                            </div>
-                          </div>
-
-                          {/* Top Badges */}
-                          <div className="hidden md:flex space-x-1">
-                            {user.topBadges.slice(0, 3).map((badge) => (
-                              <Tooltip key={badge.id} content={badge.name}>
-                                <div className="relative group cursor-pointer">
-                                  <div className="w-9 h-9 text-xl hover:scale-110 transition-transform">
-                                    {badge.icon}
-                                  </div>
-                                </div>
-                              </Tooltip>
-                            ))}
-                            {user.totalBadges > 3 && (
-                              <div className="w-9 h-9 bg-gray-200 dark:bg-gray-700 rounded-full flex items-center justify-center text-xs font-medium text-gray-600 dark:text-gray-300">
-                                +{user.totalBadges - 3}
-                              </div>
-                            )}
-                          </div>
-
-                          {/* Actions */}
-                          <div className="flex items-center space-x-2">
-                            <Tooltip content="Profili Görüntüle">
-                              <Button
-                                isIconOnly
+                          <div className="text-center text-white w-full">
+                            <h3 className={`font-bold mb-2 truncate ${user.rank === 1 ? 'text-base sm:text-lg md:text-xl' : 'text-sm sm:text-base md:text-lg'}`}>
+                              {user.username}
+                            </h3>
+                            
+                            {/* League Badge */}
+                            <div className="flex justify-center mb-3">
+                              <Chip 
                                 size="sm"
-                                variant="flat"
-                                color="primary"
-                                onPress={() => handleViewProfile(user)}
+                                className="bg-white/20 backdrop-blur-sm text-white font-semibold text-xs"
+                                startContent={<span className="text-xs">{league.icon}</span>}
                               >
-                                <Eye className="w-4 h-4" />
-                              </Button>
-                            </Tooltip>
-                            {!isCurrentUser && (
-                              <Tooltip content="Karşılaştır">
-                                <Button
-                                  isIconOnly
-                                  size="sm"
-                                  variant="flat"
-                                  color="secondary"
-                                  onPress={() => handleCompareWith(user)}
-                                >
-                                  <Target className="w-4 h-4" />
-                                </Button>
-                              </Tooltip>
-                            )}
-                          </div>
+                                <span className="hidden sm:inline">{league.name}</span>
+                                <span className="sm:hidden">{league.icon}</span>
+                              </Chip>
+                            </div>
 
-                          {/* Points */}
-                          <div className="text-right min-w-[90px]">
-                            <div className={`text-xl font-bold ${isCurrentUser ? 'text-purple-700 dark:text-purple-300' : 'text-gray-900 dark:text-white'}`}>
-                              {user.totalPoints.toLocaleString()}
+                            {/* Points */}
+                            <div className="bg-white/10 backdrop-blur-sm rounded-xl p-3 mb-2 w-full">
+                              <div className={`font-bold ${user.rank === 1 ? 'text-xl sm:text-2xl md:text-3xl' : 'text-lg sm:text-xl md:text-2xl'}`}>
+                                {user.totalPoints.toLocaleString()}
+                              </div>
+                              <div className="text-xs sm:text-sm text-white/80">Puan</div>
                             </div>
-                            <div className="text-xs text-gray-500 dark:text-gray-400 flex items-center justify-end">
-                              <Sparkles className="w-3 h-3 mr-1" />
-                              puan
+
+                            {/* Badges Count */}
+                            <div className="flex items-center justify-center gap-1.5 text-xs sm:text-sm text-white/90 bg-white/10 backdrop-blur-sm rounded-lg py-2 px-3">
+                              <Award className="w-3 h-3 sm:w-4 sm:h-4" />
+                              <span className="font-medium">{user.totalBadges} Rozet</span>
                             </div>
                           </div>
-                        </motion.div>
-                      )
-                    })}
-                  </div>
-                </CardBody>
-              </Card>
+                        </CardBody>
+                      </Card>
+                    </motion.div>
+                  )
+                })}
+              </div>
             </motion.div>
 
-            {/* Category Leaders */}
+            {/* Rest of Leaderboard */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.4 }}
+              transition={{ duration: 0.6, delay: 0.4 }}
             >
-              <Card>
-                <CardBody className="p-6">
-                  <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-6">
-                    🎯 Kategori Liderleri
-                  </h3>
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-                    {/* Activity Leader */}
-                    {categoryLeaders.activity && (
-                      <Card className="bg-gradient-to-br from-blue-50 to-cyan-50 dark:from-blue-900/20 dark:to-cyan-900/20 hover:shadow-lg transition-shadow">
-                        <CardBody className="p-4 text-center">
-                          <div className="w-12 h-12 bg-blue-500 rounded-full mx-auto mb-3 flex items-center justify-center">
-                            <Zap className="w-6 h-6 text-white" />
-                          </div>
-                          <h4 className="font-semibold text-sm text-gray-600 dark:text-gray-400 mb-2">Aktivite Lideri</h4>
-                          <Avatar src={categoryLeaders.activity.avatar} className="w-16 h-16 mx-auto mb-2" />
-                          <p className="font-bold text-gray-900 dark:text-white">{categoryLeaders.activity.username}</p>
-                          <p className="text-xs text-gray-500">{categoryLeaders.activity.totalPoints} puan</p>
-                        </CardBody>
-                      </Card>
-                    )}
+              <Card className="shadow-lg border-2 border-purple-100 dark:border-purple-900/30">
+                <CardBody className="p-4 sm:p-6">
+                  <div className="flex items-center justify-between mb-6">
+                    <h3 className="text-xl font-bold flex items-center gap-2">
+                      <BarChart3 className="w-5 h-5 text-purple-600" />
+                      Sıralama
+                    </h3>
+                    <Chip color="secondary" variant="flat" size="sm">
+                      {otherUsers.length} Kullanıcı
+                    </Chip>
+                  </div>
 
-                    {/* Behavior Leader */}
-                    {categoryLeaders.behavior && (
-                      <Card className="bg-gradient-to-br from-green-50 to-emerald-50 dark:from-green-900/20 dark:to-emerald-900/20 hover:shadow-lg transition-shadow">
-                        <CardBody className="p-4 text-center">
-                          <div className="w-12 h-12 bg-green-500 rounded-full mx-auto mb-3 flex items-center justify-center">
-                            <Heart className="w-6 h-6 text-white" />
-                          </div>
-                          <h4 className="font-semibold text-sm text-gray-600 dark:text-gray-400 mb-2">Davranış Lideri</h4>
-                          <Avatar src={categoryLeaders.behavior.avatar} className="w-16 h-16 mx-auto mb-2" />
-                          <p className="font-bold text-gray-900 dark:text-white">{categoryLeaders.behavior.username}</p>
-                          <p className="text-xs text-gray-500">{categoryLeaders.behavior.totalPoints} puan</p>
-                        </CardBody>
-                      </Card>
-                    )}
+                  <div className="space-y-3">
+                    <AnimatePresence>
+                      {otherUsers.map((user, index) => {
+                        const league = getLeagueInfo(user.totalPoints)
+                        
+                        return (
+                          <motion.div
+                            key={user.userId}
+                            initial={{ opacity: 0, x: -20 }}
+                            animate={{ opacity: 1, x: 0 }}
+                            exit={{ opacity: 0, x: 20 }}
+                            transition={{ duration: 0.3, delay: index * 0.05 }}
+                          >
+                            <Card 
+                              isPressable
+                              onPress={() => handleViewProfile(user)}
+                              className="hover:shadow-lg hover:scale-[1.02] transition-all duration-300 border border-gray-200 dark:border-gray-700"
+                            >
+                              <CardBody className="p-4">
+                                <div className="flex items-center gap-3 sm:gap-4">
+                                  {/* Rank Number */}
+                                  <div className="flex-shrink-0 w-10 sm:w-12 h-10 sm:h-12 rounded-xl bg-gradient-to-br from-purple-100 to-pink-100 dark:from-purple-900/30 dark:to-pink-900/30 flex items-center justify-center">
+                                    <span className="font-bold text-purple-700 dark:text-purple-300">
+                                      #{user.rank}
+                                    </span>
+                                  </div>
 
-                    {/* Brand Leader */}
-                    {categoryLeaders.brand && (
-                      <Card className="bg-gradient-to-br from-purple-50 to-pink-50 dark:from-purple-900/20 dark:to-pink-900/20 hover:shadow-lg transition-shadow">
-                        <CardBody className="p-4 text-center">
-                          <div className="w-12 h-12 bg-purple-500 rounded-full mx-auto mb-3 flex items-center justify-center">
-                            <Star className="w-6 h-6 text-white" />
-                          </div>
-                          <h4 className="font-semibold text-sm text-gray-600 dark:text-gray-400 mb-2">Marka Lideri</h4>
-                          <Avatar src={categoryLeaders.brand.avatar} className="w-16 h-16 mx-auto mb-2" />
-                          <p className="font-bold text-gray-900 dark:text-white">{categoryLeaders.brand.username}</p>
-                          <p className="text-xs text-gray-500">{categoryLeaders.brand.totalPoints} puan</p>
-                        </CardBody>
-                      </Card>
-                    )}
+                                  {/* Avatar */}
+                                  <div className="relative flex-shrink-0">
+                                    <Avatar 
+                                      src={user.avatar}
+                                      className="w-12 h-12 sm:w-14 sm:h-14"
+                                    />
+                                    {user.isVip && (
+                                      <div className="absolute -top-1 -right-1 bg-purple-500 rounded-full p-0.5">
+                                        <Sparkles className="w-3 h-3 text-white" />
+                                      </div>
+                                    )}
+                                  </div>
 
-                    {/* Special Leader */}
-                    {categoryLeaders.special && (
-                      <Card className="bg-gradient-to-br from-orange-50 to-red-50 dark:from-orange-900/20 dark:to-red-900/20 hover:shadow-lg transition-shadow">
-                        <CardBody className="p-4 text-center">
-                          <div className="w-12 h-12 bg-gradient-to-r from-orange-500 to-red-500 rounded-full mx-auto mb-3 flex items-center justify-center">
-                            <Sparkles className="w-6 h-6 text-white" />
-                          </div>
-                          <h4 className="font-semibold text-sm text-gray-600 dark:text-gray-400 mb-2">Özel Rozet Lideri</h4>
-                          <Avatar src={categoryLeaders.special.avatar} className="w-16 h-16 mx-auto mb-2" />
-                          <p className="font-bold text-gray-900 dark:text-white">{categoryLeaders.special.username}</p>
-                          <p className="text-xs text-gray-500">{categoryLeaders.special.totalPoints} puan</p>
-                        </CardBody>
-                      </Card>
-                    )}
+                                  {/* User Info */}
+                                  <div className="flex-1 min-w-0">
+                                    <div className="flex items-center gap-2 mb-1">
+                                      <h4 className="font-semibold text-sm sm:text-base truncate">
+                                        {user.username}
+                                      </h4>
+                                      {user.isVip && (
+                                        <Chip size="sm" color="secondary" variant="flat" className="text-xs">
+                                          VIP
+                                        </Chip>
+                                      )}
+                                    </div>
+                                    
+                                    <div className="flex items-center gap-2 flex-wrap">
+                                      <Chip 
+                                        size="sm"
+                                        className={`bg-gradient-to-r ${league.gradient} text-white text-xs`}
+                                        startContent={<span className="text-xs">{league.icon}</span>}
+                                      >
+                                        {league.name}
+                                      </Chip>
+                                      <span className="text-xs text-gray-500 dark:text-gray-400">
+                                        {user.totalBadges} rozet
+                                      </span>
+                                    </div>
+                                  </div>
+
+                                  {/* Points */}
+                                  <div className="text-right flex-shrink-0">
+                                    <div className="font-bold text-lg sm:text-xl text-purple-600 dark:text-purple-400">
+                                      {user.totalPoints.toLocaleString()}
+                                    </div>
+                                    <div className="text-xs text-gray-500 dark:text-gray-400">
+                                      puan
+                                    </div>
+                                  </div>
+
+                                  {/* Arrow */}
+                                  <div className="flex-shrink-0 hidden sm:block">
+                                    <Eye className="w-5 h-5 text-gray-400" />
+                                  </div>
+                                </div>
+                              </CardBody>
+                            </Card>
+                          </motion.div>
+                        )
+                      })}
+                    </AnimatePresence>
                   </div>
                 </CardBody>
               </Card>
             </motion.div>
+
+            {/* Quick Stats */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.5 }}
+              className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4"
+            >
+              <Card className="bg-gradient-to-br from-blue-500 to-blue-600 border-none">
+                <CardBody className="p-4 text-white text-center">
+                  <Users className="w-8 h-8 mx-auto mb-2 opacity-80" />
+                  <div className="text-2xl font-bold mb-1">{leaderboard.length}</div>
+                  <div className="text-xs opacity-90">Toplam Kullanıcı</div>
+                </CardBody>
+              </Card>
+
+              <Card className="bg-gradient-to-br from-purple-500 to-purple-600 border-none">
+                <CardBody className="p-4 text-white text-center">
+                  <Award className="w-8 h-8 mx-auto mb-2 opacity-80" />
+                  <div className="text-2xl font-bold mb-1">
+                    {leaderboard.reduce((sum, u) => sum + u.totalBadges, 0)}
+                  </div>
+                  <div className="text-xs opacity-90">Toplam Rozet</div>
+                </CardBody>
+              </Card>
+
+              <Card className="bg-gradient-to-br from-pink-500 to-pink-600 border-none">
+                <CardBody className="p-4 text-white text-center">
+                  <Star className="w-8 h-8 mx-auto mb-2 opacity-80" />
+                  <div className="text-2xl font-bold mb-1">
+                    {Math.floor(leaderboard.reduce((sum, u) => sum + u.totalPoints, 0) / leaderboard.length)}
+                  </div>
+                  <div className="text-xs opacity-90">Ortalama Puan</div>
+                </CardBody>
+              </Card>
+
+              <Card className="bg-gradient-to-br from-orange-500 to-orange-600 border-none">
+                <CardBody className="p-4 text-white text-center">
+                  <Flame className="w-8 h-8 mx-auto mb-2 opacity-80" />
+                  <div className="text-2xl font-bold mb-1">{topUsers[0]?.totalPoints || 0}</div>
+                  <div className="text-xs opacity-90">En Yüksek Puan</div>
+                </CardBody>
+              </Card>
+            </motion.div>
+
           </div>
         </main>
-
-        {/* User Profile Modal */}
-        <AnimatePresence>
-          {selectedUser && (
-            <Modal
-              isOpen={!!selectedUser}
-              onClose={() => setSelectedUser(null)}
-              size="2xl"
-              backdrop="blur"
-              placement="center"
-              classNames={{
-                backdrop: "bg-black/50 backdrop-blur-sm",
-                base: "border-[#292f46] bg-white dark:bg-[#19172c]",
-                header: "border-b-[1px] border-gray-200 dark:border-[#292f46]",
-                footer: "border-t-[1px] border-gray-200 dark:border-[#292f46]",
-              }}
-            >
-              <ModalContent>
-                <ModalHeader>
-                  <div className="flex items-center space-x-4">
-                    <Avatar src={selectedUser.avatar} className="w-16 h-16" />
-                    <div>
-                      <h3 className="text-2xl font-bold text-gray-900 dark:text-white flex items-center space-x-2">
-                        <span>{selectedUser.username}</span>
-                        {selectedUser.isVip && <Crown className="w-5 h-5 text-yellow-500" />}
-                      </h3>
-                      <div className="flex items-center space-x-3 text-sm text-gray-600 dark:text-gray-400">
-                        <span className="flex items-center">
-                          {getRankIcon(selectedUser.rank)} Sıralama: #{selectedUser.rank}
-                        </span>
-                        <span className="flex items-center gap-2">
-                          Lig: {getLeagueBadge(selectedUser.totalPoints)}
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                </ModalHeader>
-
-                <ModalBody className="py-6">
-                  {/* Stats Overview */}
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
-                    <Card>
-                      <CardBody className="p-4 text-center">
-                        <Trophy className="w-8 h-8 text-blue-500 mx-auto mb-2" />
-                        <p className="text-2xl font-bold text-gray-900 dark:text-white">{selectedUser.totalBadges}</p>
-                        <p className="text-xs text-gray-500">Toplam Rozet</p>
-                      </CardBody>
-                    </Card>
-                    <Card>
-                      <CardBody className="p-4 text-center">
-                        <Sparkles className="w-8 h-8 text-yellow-500 mx-auto mb-2" />
-                        <p className="text-2xl font-bold text-gray-900 dark:text-white">{selectedUser.totalPoints.toLocaleString()}</p>
-                        <p className="text-xs text-gray-500">Toplam Puan</p>
-                      </CardBody>
-                    </Card>
-                    <Card>
-                      <CardBody className="p-4 text-center">
-                        <TrendingUp className="w-8 h-8 text-green-500 mx-auto mb-2" />
-                        <p className={`text-2xl font-bold ${getRankChangeColor(selectedUser.weeklyGrowth)}`}>
-                          {selectedUser.weeklyGrowth > 0 ? '+' : ''}{selectedUser.weeklyGrowth}
-                        </p>
-                        <p className="text-xs text-gray-500">Bu Hafta</p>
-                      </CardBody>
-                    </Card>
-                  </div>
-
-                  {/* Category Performance */}
-                  <div className="mb-6">
-                    <h4 className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-3">Kategori Performansı</h4>
-                    <div className="space-y-3">
-                      <div>
-                        <div className="flex items-center justify-between mb-1">
-                          <span className="text-sm text-gray-600 dark:text-gray-400 flex items-center">
-                            <Zap className="w-4 h-4 mr-1 text-blue-500" />
-                            Aktivite
-                          </span>
-                          <span className="text-sm font-medium">{selectedUser.categoryStats.activity} rozet</span>
-                        </div>
-                        <Progress
-                          value={(selectedUser.categoryStats.activity / 20) * 100}
-                          color="primary"
-                          size="sm"
-                        />
-                      </div>
-                      <div>
-                        <div className="flex items-center justify-between mb-1">
-                          <span className="text-sm text-gray-600 dark:text-gray-400 flex items-center">
-                            <Heart className="w-4 h-4 mr-1 text-green-500" />
-                            Davranış
-                          </span>
-                          <span className="text-sm font-medium">{selectedUser.categoryStats.behavior} rozet</span>
-                        </div>
-                        <Progress
-                          value={(selectedUser.categoryStats.behavior / 15) * 100}
-                          color="success"
-                          size="sm"
-                        />
-                      </div>
-                      <div>
-                        <div className="flex items-center justify-between mb-1">
-                          <span className="text-sm text-gray-600 dark:text-gray-400 flex items-center">
-                            <Star className="w-4 h-4 mr-1 text-purple-500" />
-                            Marka
-                          </span>
-                          <span className="text-sm font-medium">{selectedUser.categoryStats.brand} rozet</span>
-                        </div>
-                        <Progress
-                          value={(selectedUser.categoryStats.brand / 10) * 100}
-                          color="secondary"
-                          size="sm"
-                        />
-                      </div>
-                      <div>
-                        <div className="flex items-center justify-between mb-1">
-                          <span className="text-sm text-gray-600 dark:text-gray-400 flex items-center">
-                            <Sparkles className="w-4 h-4 mr-1 text-orange-500" />
-                            Özel
-                          </span>
-                          <span className="text-sm font-medium">{selectedUser.categoryStats.special} rozet</span>
-                        </div>
-                        <Progress
-                          value={(selectedUser.categoryStats.special / 5) * 100}
-                          color="warning"
-                          size="sm"
-                        />
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Top Badges */}
-                  <div>
-                    <h4 className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-3">En İyi Rozetler</h4>
-                    <div className="grid grid-cols-4 gap-3">
-                      {selectedUser.topBadges.slice(0, 8).map((badge) => (
-                        <Tooltip key={badge.id} content={badge.name}>
-                          <div className="bg-gray-100 dark:bg-gray-800 rounded-lg p-3 text-center hover:scale-105 transition-transform cursor-pointer">
-                            <div className="text-3xl mb-1">{badge.icon}</div>
-                            <p className="text-xs text-gray-600 dark:text-gray-400 truncate">{badge.name}</p>
-                          </div>
-                        </Tooltip>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Activity Info */}
-                  <div className="mt-6 p-4 bg-gray-50 dark:bg-gray-800 rounded-lg">
-                    <div className="grid grid-cols-2 gap-4 text-sm">
-                      <div>
-                        <p className="text-gray-500 dark:text-gray-400">Katılım Tarihi</p>
-                        <p className="font-medium text-gray-900 dark:text-white">{selectedUser.joinDate}</p>
-                      </div>
-                      <div>
-                        <p className="text-gray-500 dark:text-gray-400">Son Aktiflik</p>
-                        <p className="font-medium text-gray-900 dark:text-white">{selectedUser.lastActive}</p>
-                      </div>
-                    </div>
-                  </div>
-                </ModalBody>
-
-                <ModalFooter>
-                  <Button variant="bordered" onPress={() => setSelectedUser(null)}>
-                    Kapat
-                  </Button>
-                  {selectedUser.userId !== 'current-user' && (
-                    <Button color="secondary" onPress={() => {
-                      handleCompareWith(selectedUser)
-                      setSelectedUser(null)
-                    }}>
-                      Karşılaştır
-                    </Button>
-                  )}
-                </ModalFooter>
-              </ModalContent>
-            </Modal>
-          )}
-        </AnimatePresence>
-
-        {/* Compare Modal */}
-        <AnimatePresence>
-          {showCompareModal && compareUser && userStats && (
-            <Modal
-              isOpen={showCompareModal}
-              onClose={() => setShowCompareModal(false)}
-              size="3xl"
-              backdrop="blur"
-              placement="center"
-              classNames={{
-                backdrop: "bg-black/50 backdrop-blur-sm",
-                base: "border-[#292f46] bg-white dark:bg-[#19172c]",
-              }}
-            >
-              <ModalContent>
-                <ModalHeader>
-                  <h3 className="text-2xl font-bold text-gray-900 dark:text-white flex items-center">
-                    <BarChart3 className="w-6 h-6 mr-2" />
-                    Rozet Karşılaştırması
-                  </h3>
-                </ModalHeader>
-
-                <ModalBody className="py-6">
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
-                    {/* Current User */}
-                    <div className="text-center">
-                      <div className="bg-gradient-to-br from-purple-50 to-pink-50 dark:from-purple-900/20 dark:to-pink-900/20 rounded-lg p-4 md:p-6 mb-4">
-                        <Avatar src="https://i.pravatar.cc/150?u=current" className="w-20 h-20 mx-auto mb-3" />
-                        <h4 className="font-bold text-lg text-gray-900 dark:text-white mb-1">Sen</h4>
-                        <Chip size="sm" className="bg-purple-100 text-purple-800">
-                          #{userStats.rank}
-                        </Chip>
-                      </div>
-                      
-                      <div className="space-y-3 text-left">
-                        <div className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-800 rounded-lg">
-                          <span className="text-sm text-gray-600 dark:text-gray-400">Toplam Puan</span>
-                          <span className="font-bold text-gray-900 dark:text-white">{userStats.totalPoints}</span>
-                        </div>
-                        <div className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-800 rounded-lg">
-                          <span className="text-sm text-gray-600 dark:text-gray-400">Toplam Rozet</span>
-                          <span className="font-bold text-gray-900 dark:text-white">{userStats.totalBadges}</span>
-                        </div>
-                        <div className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-800 rounded-lg">
-                          <span className="text-sm text-gray-600 dark:text-gray-400">Lig</span>
-                          <span>{getLeagueBadge(userStats.totalPoints)}</span>
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Compare User */}
-                    <div className="text-center">
-                      <div className="bg-gradient-to-br from-blue-50 to-cyan-50 dark:from-blue-900/20 dark:to-cyan-900/20 rounded-lg p-6 mb-4">
-                        <Avatar src={compareUser.avatar} className="w-20 h-20 mx-auto mb-3" />
-                        <h4 className="font-bold text-lg text-gray-900 dark:text-white mb-1">{compareUser.username}</h4>
-                        <Chip size="sm" className="bg-blue-100 text-blue-800">
-                          #{compareUser.rank}
-                        </Chip>
-                      </div>
-                      
-                      <div className="space-y-3 text-left">
-                        <div className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-800 rounded-lg">
-                          <span className="text-sm text-gray-600 dark:text-gray-400">Toplam Puan</span>
-                          <span className="font-bold text-gray-900 dark:text-white">{compareUser.totalPoints}</span>
-                        </div>
-                        <div className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-800 rounded-lg">
-                          <span className="text-sm text-gray-600 dark:text-gray-400">Toplam Rozet</span>
-                          <span className="font-bold text-gray-900 dark:text-white">{compareUser.totalBadges}</span>
-                        </div>
-                        <div className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-800 rounded-lg">
-                          <span className="text-sm text-gray-600 dark:text-gray-400">Lig</span>
-                          <span>{getLeagueBadge(compareUser.totalPoints)}</span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Category Comparison */}
-                  <div className="mt-6 p-4 bg-gray-50 dark:bg-gray-800 rounded-lg">
-                    <h5 className="font-semibold text-gray-900 dark:text-white mb-4">Kategori Karşılaştırması</h5>
-                    <div className="space-y-3">
-                      {Object.entries(compareUser.categoryStats).map(([category, value]) => {
-                        const currentUserValue = Math.floor(Math.random() * 20) // Mock data
-                        const total = Math.max(value, currentUserValue, 1)
-                        const comparePercentage = (value / total) * 100
-                        const currentPercentage = (currentUserValue / total) * 100
-                        
-                        return (
-                          <div key={category}>
-                            <p className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2 capitalize">{category}</p>
-                            <div className="flex items-center space-x-2">
-                              <Progress value={currentPercentage} color="secondary" size="sm" className="flex-1" />
-                              <span className="text-xs font-medium w-8 text-right">{currentUserValue}</span>
-                              <span className="text-xs text-gray-400">vs</span>
-                              <span className="text-xs font-medium w-8">{value}</span>
-                              <Progress value={comparePercentage} color="primary" size="sm" className="flex-1" />
-                            </div>
-                          </div>
-                        )
-                      })}
-                    </div>
-                  </div>
-
-                  {/* Insights */}
-                  <div className="mt-6 p-4 bg-gradient-to-r from-purple-50 to-pink-50 dark:from-purple-900/20 dark:to-pink-900/20 rounded-lg">
-                    <h5 className="font-semibold text-gray-900 dark:text-white mb-2 flex items-center">
-                      <Sparkles className="w-4 h-4 mr-2" />
-                      İçgörüler
-                    </h5>
-                    <ul className="text-sm text-gray-700 dark:text-gray-300 space-y-1">
-                      {compareUser.totalPoints > (userStats?.totalPoints || 0) ? (
-                        <li>• {compareUser.username} senden {compareUser.totalPoints - (userStats?.totalPoints || 0)} puan önde</li>
-                      ) : (
-                        <li>• Sen {compareUser.username}'den {(userStats?.totalPoints || 0) - compareUser.totalPoints} puan öndesin</li>
-                      )}
-                      {compareUser.totalBadges > (userStats?.totalBadges || 0) ? (
-                        <li>• {compareUser.username}'in {compareUser.totalBadges - (userStats?.totalBadges || 0)} rozet daha fazla</li>
-                      ) : (
-                        <li>• Senin {(userStats?.totalBadges || 0) - compareUser.totalBadges} rozet daha fazla</li>
-                      )}
-                      <li>• Aktivite kategorisinde daha fazla rozet kazanarak öne geçebilirsin!</li>
-                    </ul>
-                  </div>
-                </ModalBody>
-
-                <ModalFooter>
-                  <Button variant="bordered" onPress={() => setShowCompareModal(false)}>
-                    Kapat
-                  </Button>
-                  <Button color="primary" onPress={() => {
-                    setShowCompareModal(false)
-                    // Navigate to badge collection to see how to unlock more badges
-                  }}>
-                    Rozetlerime Git
-                  </Button>
-                </ModalFooter>
-              </ModalContent>
-            </Modal>
-          )}
-        </AnimatePresence>
       </div>
+
+      {/* User Profile Modal */}
+      <AnimatePresence>
+        {showProfileModal && selectedUser && (
+          <Modal 
+            isOpen={showProfileModal} 
+            onClose={() => setShowProfileModal(false)}
+            size="2xl"
+            scrollBehavior="inside"
+            classNames={{
+              backdrop: "bg-gradient-to-t from-zinc-900 to-zinc-900/10 backdrop-opacity-20"
+            }}
+          >
+            <ModalContent>
+              {(onClose) => (
+                <>
+                  <ModalHeader className="flex flex-col gap-1 bg-gradient-to-r from-purple-500 to-pink-500 text-white">
+                    <div className="flex items-center gap-3">
+                      <Avatar 
+                        src={selectedUser.avatar}
+                        className="w-16 h-16 ring-4 ring-white"
+                      />
+                      <div>
+                        <h3 className="text-xl font-bold">{selectedUser.username}</h3>
+                        <div className="flex items-center gap-2 mt-1">
+                          <Chip size="sm" className="bg-white/20 text-white">
+                            #{selectedUser.rank}
+                          </Chip>
+                          {selectedUser.isVip && (
+                            <Chip size="sm" className="bg-white/20 text-white">
+                              <Sparkles className="w-3 h-3 mr-1" />
+                              VIP
+                            </Chip>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  </ModalHeader>
+                  <ModalBody className="py-6">
+                    {/* Stats Overview */}
+                    <div className="grid grid-cols-3 gap-4 mb-6">
+                      <Card className="bg-gradient-to-br from-purple-50 to-purple-100 dark:from-purple-900/20 dark:to-purple-800/20">
+                        <CardBody className="p-4 text-center">
+                          <Trophy className="w-6 h-6 mx-auto mb-2 text-purple-600" />
+                          <div className="text-2xl font-bold text-purple-600">
+                            {selectedUser.totalPoints.toLocaleString()}
+                          </div>
+                          <div className="text-xs text-gray-600 dark:text-gray-400">Toplam Puan</div>
+                        </CardBody>
+                      </Card>
+
+                      <Card className="bg-gradient-to-br from-pink-50 to-pink-100 dark:from-pink-900/20 dark:to-pink-800/20">
+                        <CardBody className="p-4 text-center">
+                          <Award className="w-6 h-6 mx-auto mb-2 text-pink-600" />
+                          <div className="text-2xl font-bold text-pink-600">
+                            {selectedUser.totalBadges}
+                          </div>
+                          <div className="text-xs text-gray-600 dark:text-gray-400">Rozet</div>
+                        </CardBody>
+                      </Card>
+
+                      <Card className="bg-gradient-to-br from-blue-50 to-blue-100 dark:from-blue-900/20 dark:to-blue-800/20">
+                        <CardBody className="p-4 text-center">
+                          <Flame className="w-6 h-6 mx-auto mb-2 text-orange-600" />
+                          <div className="text-2xl font-bold text-orange-600">
+                            {selectedUser.streak}
+                          </div>
+                          <div className="text-xs text-gray-600 dark:text-gray-400">Gün Serisi</div>
+                        </CardBody>
+                      </Card>
+                    </div>
+
+                    {/* Growth Stats */}
+                    <div className="space-y-4 mb-6">
+                      <h4 className="font-semibold flex items-center gap-2">
+                        <TrendingUp className="w-4 h-4" />
+                        Büyüme İstatistikleri
+                      </h4>
+                      
+                      <div className="space-y-3">
+                        <div>
+                          <div className="flex justify-between text-sm mb-1">
+                            <span>Haftalık Büyüme</span>
+                            <span className={selectedUser.weeklyGrowth > 0 ? 'text-green-600' : 'text-red-600'}>
+                              {selectedUser.weeklyGrowth > 0 ? '+' : ''}{selectedUser.weeklyGrowth} puan
+                            </span>
+                          </div>
+                          <Progress 
+                            value={Math.abs(selectedUser.weeklyGrowth)} 
+                            maxValue={200}
+                            color={selectedUser.weeklyGrowth > 0 ? 'success' : 'danger'}
+                            size="sm"
+                          />
+                        </div>
+
+                        <div>
+                          <div className="flex justify-between text-sm mb-1">
+                            <span>Aylık Büyüme</span>
+                            <span className={selectedUser.monthlyGrowth > 0 ? 'text-green-600' : 'text-red-600'}>
+                              {selectedUser.monthlyGrowth > 0 ? '+' : ''}{selectedUser.monthlyGrowth} puan
+                            </span>
+                          </div>
+                          <Progress 
+                            value={Math.abs(selectedUser.monthlyGrowth)} 
+                            maxValue={500}
+                            color={selectedUser.monthlyGrowth > 0 ? 'success' : 'danger'}
+                            size="sm"
+                          />
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Top Badges */}
+                    <div>
+                      <h4 className="font-semibold flex items-center gap-2 mb-3">
+                        <Star className="w-4 h-4" />
+                        En İyi Rozetler
+                      </h4>
+                      <div className="grid grid-cols-3 gap-3">
+                        {selectedUser.topBadges.slice(0, 6).map((badge, index) => (
+                          <Tooltip key={index} content={badge.name}>
+                            <Card isPressable className="hover:scale-105 transition-transform">
+                              <CardBody className="p-3 text-center">
+                                <div className="text-3xl mb-1">{badge.icon}</div>
+                                <div className="text-xs font-medium truncate">{badge.name}</div>
+                              </CardBody>
+                            </Card>
+                          </Tooltip>
+                        ))}
+                      </div>
+                    </div>
+                  </ModalBody>
+                  <ModalFooter>
+                    <Button color="danger" variant="light" onPress={onClose}>
+                      Kapat
+                    </Button>
+                    <Button 
+                      color="secondary"
+                      startContent={<MessageCircle className="w-4 h-4" />}
+                    >
+                      Mesaj Gönder
+                    </Button>
+                  </ModalFooter>
+                </>
+              )}
+            </ModalContent>
+          </Modal>
+        )}
+      </AnimatePresence>
     </div>
   )
 }

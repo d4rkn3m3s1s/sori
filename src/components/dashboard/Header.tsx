@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { useNavigate } from 'react-router-dom'
 import { useUserProfile } from '../../contexts/UserProfileContext'
@@ -13,7 +13,12 @@ import {
   Badge,
   Avatar,
   Card,
-  CardBody
+  CardBody,
+  Modal,
+  ModalContent,
+  ModalHeader,
+  ModalBody,
+  ModalFooter
 } from '@nextui-org/react'
 import { 
   Search, 
@@ -44,6 +49,7 @@ function Header({ title = 'Dashboard', subtitle, userType = 'customer' }: Header
   const navigate = useNavigate()
   const [searchValue, setSearchValue] = useState('')
   const [isSearchOpen, setIsSearchOpen] = useState(false)
+  const [isHelpOpen, setIsHelpOpen] = useState(false)
   const notifications = [
     {
       id: 1,
@@ -82,13 +88,48 @@ function Header({ title = 'Dashboard', subtitle, userType = 'customer' }: Header
   }
 
   const handleNewSurvey = () => {
-    // Navigate to survey creation page
-    console.log('Creating new survey...')
+    navigate('/dealer/surveys?create=true')
+  }
+
+  const handleDownload = () => {
+    // Export dashboard data as JSON
+    const exportData = {
+      generatedAt: new Date().toISOString(),
+      generatedBy: userType === 'dealer' ? 'Dealer Dashboard' : 'Customer Dashboard',
+      data: {
+        timestamp: new Date().toISOString(),
+        userType: userType
+      }
+    }
+    
+    const data = JSON.stringify(exportData, null, 2)
+    const blob = new Blob([data], { type: 'application/json' })
+    const url = URL.createObjectURL(blob)
+    const a = document.createElement('a')
+    a.href = url
+    a.download = `qratex-dashboard-${new Date().toISOString().split('T')[0]}.json`
+    document.body.appendChild(a)
+    a.click()
+    document.body.removeChild(a)
+    URL.revokeObjectURL(url)
   }
 
   const handleLogout = () => {
     navigate('/')
   }
+
+  // Ctrl+K keyboard shortcut
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+        e.preventDefault()
+        setIsSearchOpen(true)
+      }
+    }
+
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [])
 
   return (
     <motion.header
@@ -152,6 +193,8 @@ function Header({ title = 'Dashboard', subtitle, userType = 'customer' }: Header
                 variant="light"
                 isIconOnly
                 className="text-gray-500 hover:text-gray-700 hidden sm:flex"
+                onClick={handleDownload}
+                title="Rapor İndir"
               >
                 <Download className="w-5 h-5" />
               </Button>
@@ -224,12 +267,18 @@ function Header({ title = 'Dashboard', subtitle, userType = 'customer' }: Header
             variant="light"
             isIconOnly
             className="text-gray-500 hover:text-gray-700 hidden sm:flex"
+            onClick={() => setIsHelpOpen(true)}
           >
             <HelpCircle className="w-5 h-5" />
           </Button>
 
           {/* Notifications */}
-          <Button variant="light" isIconOnly className="relative hidden sm:flex">
+          <Button 
+            variant="light" 
+            isIconOnly 
+            className="relative hidden sm:flex"
+            onClick={() => navigate(userType === 'dealer' ? '/dealer/notifications' : '/customer/enhanced-notifications')}
+          >
             <Badge 
               content={unreadCount} 
               color="danger" 
@@ -251,15 +300,20 @@ function Header({ title = 'Dashboard', subtitle, userType = 'customer' }: Header
                       alt={profile.displayName || 'User'}
                       className="w-full h-full object-cover"
                       onError={(e) => {
-                        console.error('Header avatar yüklenemedi!');
-                        e.currentTarget.style.display = 'none'
+                        // Fallback to default avatar
+                        e.currentTarget.src = userType === 'dealer' 
+                          ? '/images/avatar/AVATAR ERKEK 1.svg'
+                          : '/images/avatar/AVATAR KADIN 5.svg'
                       }}
                     />
                   ) : profile?.avatar ? (
                     <div className="text-xl">{profile.avatar}</div>
                   ) : (
                     <img 
-                      src="/images/avatar-girl-braids.png" 
+                      src={userType === 'dealer' 
+                        ? '/images/avatar/AVATAR ERKEK 1.svg'
+                        : '/images/avatar/AVATAR KADIN 5.svg'
+                      }
                       alt="Profile" 
                       className="w-full h-full object-cover"
                     />
@@ -281,6 +335,7 @@ function Header({ title = 'Dashboard', subtitle, userType = 'customer' }: Header
                 key="settings" 
                 startContent={<Settings className="w-4 h-4" />}
                 textValue="Settings"
+                onClick={() => navigate(userType === 'dealer' ? '/dealer/settings' : '/customer/settings')}
               >
                 Settings
               </DropdownItem>
@@ -289,6 +344,7 @@ function Header({ title = 'Dashboard', subtitle, userType = 'customer' }: Header
                 key="profile-settings" 
                 startContent={<User className="w-4 h-4" />}
                 textValue="Profile"
+                onClick={() => navigate(userType === 'dealer' ? '/dealer/profile-customization' : '/customer/profile-customization')}
               >
                 Profile
               </DropdownItem>
@@ -312,6 +368,92 @@ function Header({ title = 'Dashboard', subtitle, userType = 'customer' }: Header
         isOpen={isSearchOpen} 
         onClose={() => setIsSearchOpen(false)} 
       />
+
+      {/* Help Modal */}
+      <Modal 
+        isOpen={isHelpOpen} 
+        onClose={() => setIsHelpOpen(false)}
+        size="2xl"
+        scrollBehavior="inside"
+      >
+        <ModalContent>
+          <ModalHeader className="flex items-center gap-2">
+            <HelpCircle className="w-5 h-5 text-purple-500" />
+            <span>Yardım & Destek</span>
+          </ModalHeader>
+          <ModalBody>
+            <div className="space-y-6">
+              {/* Hızlı Yardım */}
+              <div>
+                <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-3">🚀 Hızlı Başlangıç</h3>
+                <div className="space-y-2">
+                  <Card className="bg-gradient-to-r from-purple-50 to-pink-50 dark:from-purple-900/20 dark:to-pink-900/20">
+                    <CardBody className="p-4">
+                      <p className="text-sm text-gray-700 dark:text-gray-300">
+                        <strong>1.</strong> Dashboard'da tüm istatistiklerinizi görüntüleyin
+                      </p>
+                    </CardBody>
+                  </Card>
+                  <Card className="bg-gradient-to-r from-blue-50 to-cyan-50 dark:from-blue-900/20 dark:to-cyan-900/20">
+                    <CardBody className="p-4">
+                      <p className="text-sm text-gray-700 dark:text-gray-300">
+                        <strong>2.</strong> Rozetlerinizi toplayın ve seviye atlayın
+                      </p>
+                    </CardBody>
+                  </Card>
+                  <Card className="bg-gradient-to-r from-green-50 to-emerald-50 dark:from-green-900/20 dark:to-emerald-900/20">
+                    <CardBody className="p-4">
+                      <p className="text-sm text-gray-700 dark:text-gray-300">
+                        <strong>3.</strong> Günlük görevleri tamamlayarak puan kazanın
+                      </p>
+                    </CardBody>
+                  </Card>
+                </div>
+              </div>
+
+              {/* Klavye Kısayolları */}
+              <div>
+                <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-3">⌨️ Klavye Kısayolları</h3>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+                  <div className="flex items-center justify-between p-2 bg-gray-50 dark:bg-gray-800 rounded">
+                    <span className="text-sm">Arama</span>
+                    <kbd className="px-2 py-1 bg-gray-200 dark:bg-gray-700 rounded text-xs">Ctrl + K</kbd>
+                  </div>
+                  <div className="flex items-center justify-between p-2 bg-gray-50 dark:bg-gray-800 rounded">
+                    <span className="text-sm">Tema Değiştir</span>
+                    <kbd className="px-2 py-1 bg-gray-200 dark:bg-gray-700 rounded text-xs">T</kbd>
+                  </div>
+                </div>
+              </div>
+
+              {/* İletişim */}
+              <div>
+                <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-3">📞 İletişim</h3>
+                <div className="space-y-2">
+                  <p className="text-sm text-gray-600 dark:text-gray-400">
+                    <strong>Email:</strong> destek@qratex.com
+                  </p>
+                  <p className="text-sm text-gray-600 dark:text-gray-400">
+                    <strong>Telefon:</strong> +90 (850) 123 45 67
+                  </p>
+                  <p className="text-sm text-gray-600 dark:text-gray-400">
+                    <strong>Destek Saatleri:</strong> Pazartesi - Cuma, 09:00 - 18:00
+                  </p>
+                </div>
+              </div>
+            </div>
+          </ModalBody>
+          <ModalFooter>
+            <Button 
+              color="primary" 
+              variant="flat"
+              onPress={() => setIsHelpOpen(false)}
+            >
+              Anladım
+            </Button>
+          </ModalFooter>
+        </ModalContent>
+      </Modal>
     </motion.header>
   )
 }

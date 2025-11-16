@@ -619,7 +619,7 @@ function TreeGrowthSystem() {
                   </p>
                 </div>
 
-                <div className="grid grid-cols-3 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                   <div className="p-4 bg-green-50 dark:bg-green-900/20 rounded-lg">
                     <p className="text-3xl font-bold text-green-600">75</p>
                     <p className="text-sm text-gray-600 dark:text-gray-400">Tohum</p>

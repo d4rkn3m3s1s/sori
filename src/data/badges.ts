@@ -1139,7 +1139,7 @@ export const BADGE_LEVELS = [
   { 
     level: 1, 
     requiredPoints: 0, 
-    name: 'Kör', 
+    name: 'KÖR', 
     color: '#78716C',
     gradient: 'from-stone-500 to-stone-600',
     icon: '🔥',
@@ -1149,51 +1149,51 @@ export const BADGE_LEVELS = [
   { 
     level: 2, 
     requiredPoints: 150, 
-    name: 'Ezgi', 
+    name: 'VEYRA', 
     color: '#10B981',
     gradient: 'from-emerald-400 to-green-500',
-    icon: '🎵',
-    description: 'Ritmi yakalamaya başladın',
-    benefits: ['%10 bonus puan', 'Özel rozetler', 'Ezgi badge']
+    icon: '🌿',
+    description: 'Yeşeren ve büyüyen güç',
+    benefits: ['%10 bonus puan', 'Özel rozetler', 'Veyra badge']
   },
   { 
     level: 3, 
     requiredPoints: 400, 
-    name: 'Parıltı', 
+    name: 'SAVAŞÇI', 
     color: '#3B82F6',
     gradient: 'from-blue-400 to-cyan-500',
-    icon: '✨',
-    description: 'Parlayan bir yıldız gibi',
-    benefits: ['%20 bonus puan', 'Parıltı efektleri', 'VIP desteği']
+    icon: '⚔️',
+    description: 'Kararlı ve güçlü bir savaşçı',
+    benefits: ['%20 bonus puan', 'Savaşçı efektleri', 'VIP desteği']
   },
   { 
     level: 4, 
     requiredPoints: 800, 
-    name: 'Ahenk', 
+    name: 'ETERON', 
     color: '#8B5CF6',
     gradient: 'from-purple-400 to-violet-500',
-    icon: '🎼',
-    description: 'Mükemmel uyum ve denge',
+    icon: '💫',
+    description: 'Sonsuz ve gizemli güç',
     benefits: ['%30 bonus puan', 'Öncelikli görünürlük', 'Özel avatar']
   },
   { 
     level: 5, 
     requiredPoints: 1500, 
-    name: 'Yücelik', 
+    name: 'VERTA', 
     color: '#F59E0B',
     gradient: 'from-amber-400 to-orange-500',
     icon: '👑',
-    description: 'Saygın ve etkili bir konum',
+    description: 'Zirveye ulaşmış asil güç',
     benefits: ['%40 bonus puan', 'Premium özellikler', 'Altın avatar çerçevesi']
   },
   { 
     level: 6, 
     requiredPoints: 2500, 
-    name: 'Efsanevi', 
+    name: 'ZENOR', 
     color: '#EC4899',
     gradient: 'from-pink-400 to-rose-500',
-    icon: '🌟',
-    description: 'Efsaneler arasında efsane',
-    benefits: ['%50 bonus puan', 'Tüm premium özellikler', 'Efsanevi rozetler', 'Topluluk lideri']
+    icon: '⭐',
+    description: 'Tüm liglerin efendisi',
+    benefits: ['%50 bonus puan', 'Tüm premium özellikler', 'Zenor rozetleri', 'Topluluk lideri']
   }
 ]

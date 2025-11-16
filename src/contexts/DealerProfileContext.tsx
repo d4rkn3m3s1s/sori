@@ -44,7 +44,7 @@ export function DealerProfileProvider({ children }: { children: ReactNode }) {
     companyName: 'QR-tex Solutions',
     email: 'sarah@qratex.com',
     bio: 'Müşteri deneyimini geliştirmeye odaklanıyoruz 💼',
-    avatar: '/images/avatar/AVATAR 1 KADIN.svg',
+    avatar: '/images/avatar/AVATAR ERKEK 1.svg',
     subscription: {
       plan: 'premium',
       status: 'active'
@@ -88,4 +88,5 @@ export function useDealerProfile() {
   }
   return context
 }
+
 

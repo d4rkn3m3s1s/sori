@@ -284,7 +284,7 @@ function AIRecommendationsWidget() {
         </motion.div>
 
         {/* Stats */}
-        <div className="mt-4 grid grid-cols-3 gap-3">
+        <div className="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div className="text-center p-2 bg-gradient-to-br from-blue-50 to-cyan-50 dark:from-blue-900/20 dark:to-cyan-900/20 rounded-lg">
             <p className="text-lg font-bold text-blue-600 dark:text-blue-400">
               85%
@@ -316,6 +316,7 @@ function AIRecommendationsWidget() {
 }
 
 export default AIRecommendationsWidget
+
 
 
 

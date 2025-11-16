@@ -376,7 +376,7 @@ function AnalyticsPage() {
                         </div>
                       </div>
 
-                      <div className="grid grid-cols-3 gap-4">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
                         <motion.div
                           whileHover={{ scale: 1.05 }}
                           className="p-6 bg-green-50 dark:bg-green-900/20 rounded-xl border-2 border-green-200 dark:border-green-800"
@@ -481,7 +481,7 @@ function AnalyticsPage() {
                               <p className="text-xs text-gray-500">Kullanılan cihaz türleri</p>
                             </div>
                           </div>
-                          <div className="grid grid-cols-3 gap-3">
+                          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
                             {deviceData.map((device, i) => (
                               <motion.div
                                 key={device.device}
@@ -670,7 +670,7 @@ function AnalyticsPage() {
                                   </span>
                                 </div>
                               </div>
-                              <div className="grid grid-cols-3 gap-2">
+                              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2">
                                 <Progress 
                                   value={(data.feedback / 700) * 100}
                                   size="sm"
@@ -788,7 +788,7 @@ function AnalyticsPage() {
                               <h4 className="text-lg font-bold text-gray-900 dark:text-white">{location.city}</h4>
                               <Chip size="sm" color="success" variant="flat">{location.growth}</Chip>
                             </div>
-                            <div className="grid grid-cols-3 gap-2 mb-3">
+                            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 mb-3">
                               <div className="text-center">
                                 <p className="text-2xl font-bold text-green-600">{location.feedback}</p>
                                 <p className="text-xs text-gray-500">Geri Bildirim</p>

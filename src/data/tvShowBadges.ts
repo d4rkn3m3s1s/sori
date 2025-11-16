@@ -8,7 +8,7 @@ export const TV_SHOW_BADGES: Badge[] = [
     name: 'Barney Stinson',
     description: 'Hazır cevap ve eğlenceli, bazen düşünceleri kararsız. Sosyal enerjisiyle öne çıkan kullanıcılar.',
     icon: '🎩',
-    svgPath: '/images/badges/HIMYM.svg',
+    svgPath: '/images/badges/BLACK MİRROR KELLY AND YORKİE.svg', // HIMYM için geçici
     category: 'behavior',
     requirement: {
       type: 'behavior_pattern',
@@ -27,7 +27,7 @@ export const TV_SHOW_BADGES: Badge[] = [
     name: 'Sheldon Cooper',
     description: 'Analitik zeka ve her zaman farklı bakış açısı. Bilgiyi çok seven ve her daim kullanan kullanıcılar.',
     icon: '🧪',
-    svgPath: '/images/badges/TBTT.svg',
+    svgPath: '/images/badges/HOUSE MD.svg', // TBBT için geçici
     category: 'behavior',
     requirement: {
       type: 'behavior_pattern',
@@ -46,7 +46,7 @@ export const TV_SHOW_BADGES: Badge[] = [
     name: 'Chandler Bing',
     description: 'Keskin espri anlayışı olan. Mizahı üstün olan ve yorumlarını buna göre yapan kullanıcılar.',
     icon: '😄',
-    svgPath: '/images/badges/friends.svg',
+    svgPath: '/images/badges/JOKER.svg', // Friends için geçici
     category: 'behavior',
     requirement: {
       type: 'behavior_pattern',
@@ -65,7 +65,7 @@ export const TV_SHOW_BADGES: Badge[] = [
     name: 'Michael Scott',
     description: 'Fazla mizah ve samimiyet. Sürprizlerle dolu olan kullanıcılar için.',
     icon: '📋',
-    svgPath: '/images/badges/THE OFFİ E.svg',
+    svgPath: '/images/badges/HOUSE MD.svg', // The Office için geçici
     category: 'behavior',
     requirement: {
       type: 'behavior_pattern',
@@ -86,7 +86,7 @@ export const TV_SHOW_BADGES: Badge[] = [
     name: 'Eleven',
     description: 'Fedakar, gizemli. Arkadaşlarıyla vakit geçirmeyi çok seven ve yorumlarını buna göre yapan kullanıcıları temsil eder.',
     icon: '⚡',
-    svgPath: '/images/badges/Başlıksız-34 flash.svg',
+    svgPath: '/images/badges/ELEVEN.svg',
     category: 'behavior',
     requirement: {
       type: 'behavior_pattern',
@@ -101,11 +101,49 @@ export const TV_SHOW_BADGES: Badge[] = [
     genre: 'FANTASTİK'
   },
   {
+    id: 'st-flash',
+    name: 'Flash',
+    description: 'Hızlı ve enerjik. Anında tepki veren, hızlı düşünen kullanıcıları simgeler.',
+    icon: '⚡',
+    svgPath: '/images/badges/FLASH.svg',
+    category: 'behavior',
+    requirement: {
+      type: 'behavior_pattern',
+      value: 'fast_energetic'
+    },
+    rarity: 'rare',
+    points: 150,
+    unlocked: false,
+    color: '#FBBF24',
+    gradient: 'from-yellow-400 to-orange-500',
+    showName: 'Stranger Things',
+    genre: 'FANTASTİK'
+  },
+  {
+    id: 'st-alternative',
+    name: 'Stranger Things',
+    description: 'Gizemli ve sürükleyici. Merak uyandıran yorumlarıyla dikkat çeken kullanıcıları simgeler.',
+    icon: '🔮',
+    svgPath: '/images/badges/ELEVEN.svg', // Stranger Things alternative için
+    category: 'behavior',
+    requirement: {
+      type: 'behavior_pattern',
+      value: 'mysterious_engaging'
+    },
+    rarity: 'rare',
+    points: 150,
+    unlocked: false,
+    color: '#7C3AED',
+    gradient: 'from-purple-500 to-pink-500',
+    showName: 'Stranger Things',
+    genre: 'FANTASTİK'
+  },
+  {
     id: 'witcher-geralt',
     name: 'Geralt of Rivia',
     description: 'Sessiz ama güçlü. Kısa ama etkili yorumlarıyla dikkat çeken kullanıcıları temsil eder.',
     icon: '⚔️',
-    svgPath: '/images/badges/Başlıksız-27 maske.svg',
+    svgPath: '/images/badges/SHERLOCK.svg', // Witcher için geçici
     category: 'behavior',
     requirement: {
       type: 'behavior_pattern',
@@ -120,11 +158,30 @@ export const TV_SHOW_BADGES: Badge[] = [
     genre: 'FANTASTİK'
   },
   {
+    id: 'witcher-mask',
+    name: 'Maskeli Savaşçı',
+    description: 'Gizemli ve güçlü. Kimliğini gizleyerek güçlü yorumlar yapan kullanıcıları simgeler.',
+    icon: '🎭',
+    svgPath: '/images/badges/PROFESSOR.svg', // Maskeli Savaşçı için
+    category: 'behavior',
+    requirement: {
+      type: 'behavior_pattern',
+      value: 'masked_warrior'
+    },
+    rarity: 'rare',
+    points: 150,
+    unlocked: false,
+    color: '#4B5563',
+    gradient: 'from-gray-600 to-slate-700',
+    showName: 'The Witcher',
+    genre: 'FANTASTİK'
+  },
+  {
     id: 'got-jon',
     name: 'Jon Snow',
     description: 'Onurlu, sadık ve cesur. Topluluğun güvenini kazanan ve dürüstlüğüyle saygı uyandıran kullanıcıları simgeler.',
     icon: '🐺',
-    svgPath: '/images/badges/GOT JON SNOW.svg',
+    svgPath: '/images/badges/JON SNOW.svg',
     category: 'behavior',
     requirement: {
       type: 'behavior_pattern',
@@ -143,7 +200,7 @@ export const TV_SHOW_BADGES: Badge[] = [
     name: 'Tyrion Lannister',
     description: 'Zekâsı ve keskin diliyle öne çıkar. Akıllı tespitleriyle sohbetlere yön veren kullanıcıları simgeler.',
     icon: '🍷',
-    svgPath: '/images/badges/GOT.svg',
+    svgPath: '/images/badges/TYRİON LANNİSTER.svg',
     category: 'behavior',
     requirement: {
       type: 'behavior_pattern',
@@ -162,7 +219,7 @@ export const TV_SHOW_BADGES: Badge[] = [
     name: 'Daenerys Targaryen',
     description: 'Vizyoner, idealist ve güçlü. İlham verici fikirleriyle topluluğa yön katan kullanıcıları simgeler.',
     icon: '🐉',
-    svgPath: '/images/badges/TYRİON LANNİSTER.svg',
+    svgPath: '/images/badges/KHALESİ.svg',
     category: 'behavior',
     requirement: {
       type: 'behavior_pattern',
@@ -181,7 +238,7 @@ export const TV_SHOW_BADGES: Badge[] = [
     name: 'Ragnar Lothbrok',
     description: 'Cesur, yenilikçi ve lider ruhlu. Farklı deneyimleri cesurca paylaşarak diğerlerine yol gösteren kullanıcıları simgeler.',
     icon: '⚔️',
-    svgPath: '/images/badges/ragnar.svg',
+    svgPath: '/images/badges/RAGNAR LOTHBROK.svg',
     category: 'behavior',
     requirement: {
       type: 'behavior_pattern',
@@ -200,7 +257,7 @@ export const TV_SHOW_BADGES: Badge[] = [
     name: 'Dean Winchester',
     description: 'Cesur, eğlenceli, sadık ve koruyucu. Destekleyici yaklaşımıyla topluluğa güven veren kullanıcıları simgeler.',
     icon: '🔫',
-    svgPath: '/images/badges/SUPERNATURALL.svg',
+    svgPath: '/images/badges/DEAN WİNCHESTER.svg',
     category: 'behavior',
     requirement: {
       type: 'behavior_pattern',
@@ -219,7 +276,7 @@ export const TV_SHOW_BADGES: Badge[] = [
     name: 'Sam Winchester',
     description: 'Düşünceli, empatik ve araştırmacı. Bilgiye dayalı yorumlarıyla topluluğu zenginleştiren kullanıcıları simgeler.',
     icon: '📚',
-    svgPath: '/images/badges/SUPERNATURAL SAM.svg',
+    svgPath: '/images/badges/SAM WİNCHESTR.svg',
     category: 'behavior',
     requirement: {
       type: 'behavior_pattern',
@@ -240,7 +297,7 @@ export const TV_SHOW_BADGES: Badge[] = [
     name: 'Walter White',
     description: 'Stratejik, planlı. Kriz anında rahatça çözüm bulan kullanıcılar için.',
     icon: '🧪',
-    svgPath: '/images/badges/BREAKİNG BAD 1.svg',
+    svgPath: '/images/badges/WALTER WHİTE.svg',
     category: 'behavior',
     requirement: {
       type: 'behavior_pattern',
@@ -259,7 +316,7 @@ export const TV_SHOW_BADGES: Badge[] = [
     name: 'Jesse Pinkman',
     description: 'Duygusal, duygularını olduğu gibi paylaşan. Doğal tavırlarıyla öne çıkan kullanıcılar.',
     icon: '😎',
-    svgPath: '/images/badges/BREAKİNG BAD 1.svg',
+    svgPath: '/images/badges/JESSE PİNKMAN.svg',
     category: 'behavior',
     requirement: {
       type: 'behavior_pattern',
@@ -278,7 +335,7 @@ export const TV_SHOW_BADGES: Badge[] = [
     name: 'Tommy Shelby',
     description: 'Soğukkanlı ve planlı. Yorumlarına yön veren ve öne çıkan kullanıcıları temsil eder.',
     icon: '🎩',
-    svgPath: '/images/badges/thomas shelbey.svg',
+    svgPath: '/images/badges/TOMMY SHELBY.svg',
     category: 'behavior',
     requirement: {
       type: 'behavior_pattern',
@@ -297,7 +354,7 @@ export const TV_SHOW_BADGES: Badge[] = [
     name: 'Kraliçe Elizabeth',
     description: 'Ciddi, sorumluluk sahibi. Düzenli, istikrarlı kullanıcılar.',
     icon: '👑',
-    svgPath: '/images/badges/CROWN.svg',
+    svgPath: '/images/badges/ELİZABETH.svg',
     category: 'behavior',
     requirement: {
       type: 'behavior_pattern',
@@ -316,7 +373,7 @@ export const TV_SHOW_BADGES: Badge[] = [
     name: 'Jack Pearson',
     description: 'Aile odaklı, destekleyici. Samimi ve pozitif yorumlar yapan kullanıcılar.',
     icon: '❤️',
-    svgPath: '/images/badges/this is us.svg',
+    svgPath: '/images/badges/THİS İS US.svg',
     category: 'behavior',
     requirement: {
       type: 'behavior_pattern',
@@ -335,7 +392,7 @@ export const TV_SHOW_BADGES: Badge[] = [
     name: 'Sherlock Holmes',
     description: 'Analitik, gözlemci. Detaycı yorum yapan kullanıcılar.',
     icon: '🔍',
-    svgPath: '/images/badges/SHERLOCK3.svg',
+    svgPath: '/images/badges/SHERLOCK.svg',
     category: 'behavior',
     requirement: {
       type: 'behavior_pattern',
@@ -354,7 +411,7 @@ export const TV_SHOW_BADGES: Badge[] = [
     name: 'El Profesor',
     description: 'Planlı, stratejik ve soğukkanlı. Düşünülmüş ve faydalı yorumlarıyla herkesin işini kolaylaştıran kullanıcıları simgeler.',
     icon: '🎭',
-    svgPath: '/images/badges/LA CASA DE PAPEL.svg',
+    svgPath: '/images/badges/PROFESSOR.svg',
     category: 'behavior',
     requirement: {
       type: 'behavior_pattern',
@@ -373,7 +430,7 @@ export const TV_SHOW_BADGES: Badge[] = [
     name: 'Tokyo',
     description: 'Cesur, asi ve duygusal. Enerjisiyle yorumlara canlılık getiren kullanıcıları simgeler.',
     icon: '💥',
-    svgPath: '/images/badges/LA CASA DE PAPEL.svg',
+    svgPath: '/images/badges/TOKYO.svg',
     category: 'behavior',
     requirement: {
       type: 'behavior_pattern',
@@ -392,7 +449,7 @@ export const TV_SHOW_BADGES: Badge[] = [
     name: 'Michael Scofield',
     description: 'Stratejik Zeka. Her yorumunu planlı yapan, mantık zinciri kuran kullanıcılar.',
     icon: '🧩',
-    svgPath: '/images/badges/Başlıksız-30 mükemmeliyetçi.svg',
+    svgPath: '/images/badges/MİCHAEL SCOLFİELD.svg',
     category: 'behavior',
     requirement: {
       type: 'behavior_pattern',
@@ -406,6 +463,44 @@ export const TV_SHOW_BADGES: Badge[] = [
     showName: 'Prison Break',
     genre: 'DRAM/SUÇ'
   },
+  {
+    id: 'behzat-behzat',
+    name: 'Behzat Ç.',
+    description: 'Sert görünümlü ama adalet arayışında. Doğru bildiğini söyleyen, cesur kullanıcıları simgeler.',
+    icon: '🚔',
+    svgPath: '/images/badges/BEHZAT Ç.svg',
+    category: 'behavior',
+    requirement: {
+      type: 'behavior_pattern',
+      value: 'justice_seeker'
+    },
+    rarity: 'epic',
+    points: 400,
+    unlocked: false,
+    color: '#1F2937',
+    gradient: 'from-gray-800 to-gray-900',
+    showName: 'Behzat Ç.',
+    genre: 'DRAM/SUÇ'
+  },
+  {
+    id: 'ask-memnu-bihter',
+    name: 'Bihter',
+    description: 'Güçlü, tutkulu ve kararlı. İstediğini elde etmek için mücadele eden kullanıcıları simgeler.',
+    icon: '🌹',
+    svgPath: '/images/badges/ELİZABETH.svg', // Bihter için geçici
+    category: 'behavior',
+    requirement: {
+      type: 'behavior_pattern',
+      value: 'passionate_determined'
+    },
+    rarity: 'epic',
+    points: 400,
+    unlocked: false,
+    color: '#DC2626',
+    gradient: 'from-red-600 to-rose-600',
+    showName: 'Aşk-ı Memnu',
+    genre: 'DRAM/SUÇ'
+  },
 
   // GİZEM/GERİLİM
   {
@@ -413,7 +508,7 @@ export const TV_SHOW_BADGES: Badge[] = [
     name: 'Joe Goldberg',
     description: 'Takıntılı ama analitik ve gözlemci. En küçük detayları baya farklı yaklaşımlarla yakalayan ve dikkatli değerlendirmeleriyle fark yaratan kullanıcıları simgeler.',
     icon: '📖',
-    svgPath: '/images/badges/YOU.svg',
+    svgPath: '/images/badges/JOE.svg',
     category: 'behavior',
     requirement: {
       type: 'behavior_pattern',
@@ -432,7 +527,7 @@ export const TV_SHOW_BADGES: Badge[] = [
     name: 'Villanelle',
     description: 'Karizmatik, kurnaz ve sıra dışı. Kendine has tarzıyla topluluğa farklı bir enerji katan kullanıcıları simgeler.',
     icon: '💅',
-    svgPath: '/images/badges/KILLING EVE.svg',
+    svgPath: '/images/badges/VİLLANEVİLLE.svg',
     category: 'behavior',
     requirement: {
       type: 'behavior_pattern',
@@ -451,7 +546,7 @@ export const TV_SHOW_BADGES: Badge[] = [
     name: 'Pablo Escobar',
     description: 'Karizmatik, güçlü ve korkusuz. İddialı yorumlarıyla dikkatleri üzerine çeken kullanıcıları simgeler.',
     icon: '💰',
-    svgPath: '/images/badges/narcos.svg',
+    svgPath: '/images/badges/PABLO ESCOBAR.svg',
     category: 'behavior',
     requirement: {
       type: 'behavior_pattern',
@@ -470,7 +565,7 @@ export const TV_SHOW_BADGES: Badge[] = [
     name: 'Jonas Kahnwald',
     description: 'Derin düşünceli ve sorgulayıcı. Merak uyandıran yorumlarıyla tartışmalara yeni boyut katan kullanıcıları simgeler.',
     icon: '⏰',
-    svgPath: '/images/badges/DARK.svg',
+    svgPath: '/images/badges/DARK JONAS.svg',
     category: 'behavior',
     requirement: {
       type: 'behavior_pattern',
@@ -489,7 +584,7 @@ export const TV_SHOW_BADGES: Badge[] = [
     name: 'Martha Nielsen',
     description: 'Çelişkileriyle güçlü, bağımsız ve kararlı. Net duruşuyla toplulukta kendine özel bir yer edinen kullanıcıları simgeler.',
     icon: '🌓',
-    svgPath: '/images/badges/DARK.svg',
+    svgPath: '/images/badges/MARTHA.svg',
     category: 'behavior',
     requirement: {
       type: 'behavior_pattern',
@@ -508,7 +603,7 @@ export const TV_SHOW_BADGES: Badge[] = [
     name: 'Rick Sanchez',
     description: 'Çılgın, dahi ve kaotik. Sıra dışı çözümleriyle toplulukta farklılık yaratan kullanıcıları simgeler.',
     icon: '🧪',
-    svgPath: '/images/badges/rick and morty.svg',
+    svgPath: '/images/badges/RİCK AND MORTY.svg',
     category: 'behavior',
     requirement: {
       type: 'behavior_pattern',
@@ -527,7 +622,7 @@ export const TV_SHOW_BADGES: Badge[] = [
     name: 'Frank Underwood',
     description: 'Stratejik ve güçlü. İnce hesaplarıyla tartışmaları yönlendiren kullanıcıları simgeler.',
     icon: '🏛️',
-    svgPath: '/images/badges/HOUSE OF CARDS.svg',
+    svgPath: '/images/badges/FRANK UNDERWOOD.svg',
     category: 'behavior',
     requirement: {
       type: 'behavior_pattern',
@@ -546,7 +641,7 @@ export const TV_SHOW_BADGES: Badge[] = [
     name: 'Carrie Mathison',
     description: 'Sezgileri güçlü ve cesur. İçgüdüleriyle doğru noktaları yakalayan kullanıcıları simgeler.',
     icon: '🕵️',
-    svgPath: '/images/badges/HOMELAND.svg',
+    svgPath: '/images/badges/CARRİE MATHİNSON.svg',
     category: 'behavior',
     requirement: {
       type: 'behavior_pattern',
@@ -565,7 +660,7 @@ export const TV_SHOW_BADGES: Badge[] = [
     name: 'Kelly & Yorkie',
     description: 'Teknoloji ve yeniliğe meraklı. Dijital ortamda aktif kullanıcılar.',
     icon: '💻',
-    svgPath: '/images/badges/BLACK MİRROR.svg',
+    svgPath: '/images/badges/BLACK MİRROR KELLY AND YORKİE.svg',
     category: 'behavior',
     requirement: {
       type: 'behavior_pattern',
@@ -586,7 +681,7 @@ export const TV_SHOW_BADGES: Badge[] = [
     name: 'Spartacus',
     description: 'Mücadeleci, adalet arayışı. Eleştirilerinde net olan kullanıcılar.',
     icon: '⚔️',
-    svgPath: '/images/badges/SPARTAXUS.svg',
+    svgPath: '/images/badges/SPARTACUS.svg',
     category: 'behavior',
     requirement: {
       type: 'behavior_pattern',
@@ -605,7 +700,7 @@ export const TV_SHOW_BADGES: Badge[] = [
     name: 'Julius Caesar',
     description: 'Lider, stratejik. Topluluk içinde öne çıkan kullanıcılar.',
     icon: '🏛️',
-    svgPath: '/images/badges/ROME.svg',
+    svgPath: '/images/badges/ROME JULİUS.svg',
     category: 'behavior',
     requirement: {
       type: 'behavior_pattern',
@@ -626,7 +721,7 @@ export const TV_SHOW_BADGES: Badge[] = [
     name: 'Wednesday Addams',
     description: 'Karanlık, bağımsızlık. Alışılmışın dışında yorumlar yapan kullanıcıları temsil eder.',
     icon: '🖤',
-    svgPath: '/images/badges/wednesday.svg',
+    svgPath: '/images/badges/WEDNESDAY.svg',
     category: 'special',
     requirement: {
       type: 'special_action',
@@ -645,7 +740,7 @@ export const TV_SHOW_BADGES: Badge[] = [
     name: 'The Doctor',
     description: 'Zaman yolcusu, bilge ve maceraperest. Keşfetmeyi seven kullanıcıları simgeler.',
     icon: '⏳',
-    svgPath: '/images/badges/doctor who.svg',
+    svgPath: '/images/badges/THE DOCTOR.svg',
     category: 'special',
     requirement: {
       type: 'special_action',
@@ -664,7 +759,7 @@ export const TV_SHOW_BADGES: Badge[] = [
     name: 'Castiel',
     description: 'Gizemli, bilge ve koruyucu. Dinginliğiyle ortamı dengeleyen kullanıcıları simgeler.',
     icon: '😇',
-    svgPath: '/images/badges/castiel.svg',
+    svgPath: '/images/badges/CASTİEL.svg',
     category: 'special',
     requirement: {
       type: 'special_action',
@@ -721,7 +816,7 @@ export const TV_SHOW_BADGES: Badge[] = [
     name: 'John Locke',
     description: 'İnançlı, keşifçi. Yeni fikirler deneyen kullanıcılar.',
     icon: '🏝️',
-    svgPath: '/images/badges/LOST.svg',
+    svgPath: '/images/badges/JOHN LOCKE.svg',
     category: 'special',
     requirement: {
       type: 'special_action',
@@ -778,7 +873,7 @@ export const TV_SHOW_BADGES: Badge[] = [
     name: 'Dr. House',
     description: 'Alaycı, keskin zeka. Gerçekçi ve eleştirel yorum yapan kullanıcılar.',
     icon: '💊',
-    svgPath: '/images/badges/Başlıksız-16 hayalet yorumcu.svg',
+    svgPath: '/images/badges/HOUSE MD.svg',
     category: 'special',
     requirement: {
       type: 'special_action',
@@ -795,11 +890,26 @@ export const TV_SHOW_BADGES: Badge[] = [
 
   // GENEL EMOJİ ROZETLERİ
   {
+    id: 'joker',
+    name: 'Joker',
+    description: 'Kaotik, sürpriz dolu ve unutulmaz. Her yorumuyla dikkat çeken, sıra dışı kullanıcıları simgeler.',
+    icon: '🃏',
+    svgPath: '/images/badges/JOKER.svg',
+    category: 'special',
+    requirement: { type: 'special_action', value: 'chaotic_memorable' },
+    rarity: 'epic',
+    points: 400,
+    unlocked: false,
+    color: '#7C3AED',
+    gradient: 'from-purple-600 to-pink-500',
+    genre: 'GENEL'
+  },
+  {
     id: 'yeni-ses',
     name: 'Yeni Ses',
     description: 'Sisteme ilk adımını atmış, yeni sesiyle topluluğa merhaba demiştir.',
     icon: '🎤',
-    svgPath: '/images/badges/İLK SES.svg',
+    svgPath: '/images/badges/YENİ SES.svg',
     category: 'activity',
     requirement: { type: 'comment_count', value: 1 },
     rarity: 'common',
@@ -814,7 +924,7 @@ export const TV_SHOW_BADGES: Badge[] = [
     name: 'Kayıp Balık',
     description: 'Kısa süre görünüp kaybolur, izi kalır ama kendisi ortalarda olmaz.',
     icon: '🐟',
-    svgPath: '/images/badges/Başlıksız-26 leyla.svg',
+    svgPath: '/images/badges/YENİ SES.svg', // Kayıp Balık için geçici
     category: 'behavior',
     requirement: { type: 'behavior_pattern', value: 'disappearing' },
     rarity: 'common',
@@ -829,7 +939,7 @@ export const TV_SHOW_BADGES: Badge[] = [
     name: 'Konuk Oyuncu',
     description: 'Ayda yılda bir sahneye çıkar ama geldiğinde mutlaka fark edilir.',
     icon: '🎭',
-    svgPath: '/images/badges/Başlıksız-25 konuk oyuncu.svg',
+    svgPath: '/images/badges/KONUK OYUNCU.svg',
     category: 'behavior',
     requirement: { type: 'behavior_pattern', value: 'guest_player' },
     rarity: 'common',
@@ -844,7 +954,7 @@ export const TV_SHOW_BADGES: Badge[] = [
     name: 'Yorum Makinesi',
     description: 'Neredeyse tüm fişlere yorum bırakan, dur durak bilmeyen üyemizdir.',
     icon: '⚙️',
-    svgPath: '/images/badges/Başlıksız-36 yorum makinesi.svg',
+    svgPath: '/images/badges/YORUM MAKİNESİ.svg',
     category: 'activity',
     requirement: { type: 'comment_count', value: 30 },
     rarity: 'rare',
@@ -859,7 +969,7 @@ export const TV_SHOW_BADGES: Badge[] = [
     name: 'Nostalji Rüzgarı',
     description: 'Bir anda geri döner, eski günleri hatırlatır ve ortamı canlandırır.',
     icon: '🍂',
-    svgPath: '/images/badges/Başlıksız-31 neşeli günler.svg',
+    svgPath: '/images/badges/NOSTALJİ RÜZGARI.svg',
     category: 'behavior',
     requirement: { type: 'behavior_pattern', value: 'comeback' },
     rarity: 'common',
@@ -874,7 +984,7 @@ export const TV_SHOW_BADGES: Badge[] = [
     name: 'Filozof',
     description: 'Yorumları adeta makale tadında; derin, uzun ve düşündürücü.',
     icon: '🧠',
-    svgPath: '/images/badges/Başlıksız-11 filozof.svg',
+    svgPath: '/images/badges/FİLOZOF.svg',
     category: 'behavior',
     requirement: { type: 'behavior_pattern', value: 'philosopher' },
     rarity: 'rare',
@@ -889,7 +999,7 @@ export const TV_SHOW_BADGES: Badge[] = [
     name: 'Usta Yorumcu',
     description: 'İşletmeler için güvenilir, topluluk için yol gösterici bir kullanıcı.',
     icon: '⭐',
-    svgPath: '/images/badges/Başlıksız-39 usta yorumcu.svg',
+    svgPath: '/images/badges/USTA YORUMCU.svg',
     category: 'activity',
     requirement: { type: 'comment_count', value: 20 },
     rarity: 'rare',
@@ -904,7 +1014,7 @@ export const TV_SHOW_BADGES: Badge[] = [
     name: 'Efsane',
     description: 'Hem kullanıcılar hem işletmeler için vazgeçilmez, sistemin yıldızı.',
     icon: '👑',
-    svgPath: '/images/badges/Başlıksız-8 efsane.svg',
+    svgPath: '/images/badges/EFSANE.svg',
     category: 'activity',
     requirement: { type: 'comment_count', value: 50 },
     rarity: 'epic',
@@ -919,7 +1029,7 @@ export const TV_SHOW_BADGES: Badge[] = [
     name: 'Taht Sahibi',
     description: 'Topluluğumuzun zirvesinde, en üst seviyede oturan gerçek lider.',
     icon: '🏆',
-    svgPath: '/images/badges/Başlıksız-35 taht sahibi.svg',
+    svgPath: '/images/badges/TAHT SAHİBİ.svg',
     category: 'activity',
     requirement: { type: 'comment_count', value: 100 },
     rarity: 'legendary',
@@ -934,7 +1044,7 @@ export const TV_SHOW_BADGES: Badge[] = [
     name: 'Şakamatik',
     description: 'Yorumlarıyla güldüren, ortamı neşelendiren üyemiz.',
     icon: '😄',
-    svgPath: '/images/badges/Başlıksız-44 şakamatik.svg',
+    svgPath: '/images/badges/JOKER.svg', // Şakamatik için geçici
     category: 'behavior',
     requirement: { type: 'behavior_pattern', value: 'funny' },
     rarity: 'common',
@@ -949,7 +1059,7 @@ export const TV_SHOW_BADGES: Badge[] = [
     name: 'Saatli Bomba',
     description: 'Her yorumu tartışma yaratır, gündemi belirler.',
     icon: '💣',
-    svgPath: '/images/badges/Başlıksız-32 saatli bomba.svg',
+    svgPath: '/images/badges/SAATLİ BOMBA.svg',
     category: 'behavior',
     requirement: { type: 'behavior_pattern', value: 'controversial' },
     rarity: 'common',
@@ -964,7 +1074,7 @@ export const TV_SHOW_BADGES: Badge[] = [
     name: 'Destekçi',
     description: 'Yorum yazmaz ama beğenileri ve emojileriyle destek olur.',
     icon: '👍',
-    svgPath: '/images/badges/Başlıksız-2 Beğeni Perisi.svg',
+    svgPath: '/images/badges/BEĞENİ PERİSİ.svg',
     category: 'behavior',
     requirement: { type: 'behavior_pattern', value: 'supporter' },
     rarity: 'common',
@@ -979,7 +1089,7 @@ export const TV_SHOW_BADGES: Badge[] = [
     name: 'Sessiz Sinema',
     description: 'Sessizce takip eder, yorum yazmaz ama hep izler.',
     icon: '👀',
-    svgPath: '/images/badges/Başlıksız-33 sessiz sinema.svg',
+    svgPath: '/images/badges/SESSİZ SİNEMA.svg',
     category: 'behavior',
     requirement: { type: 'behavior_pattern', value: 'lurker' },
     rarity: 'common',
@@ -994,7 +1104,7 @@ export const TV_SHOW_BADGES: Badge[] = [
     name: 'Tetikçi',
     description: 'Konu açılır açılmaz ilk hamleyi yapan hızlı oyuncu.',
     icon: '⚡',
-    svgPath: '/images/badges/Başlıksız-41 tetikçi.svg',
+    svgPath: '/images/badges/TETİKÇİ.svg',
     category: 'behavior',
     requirement: { type: 'behavior_pattern', value: 'first_responder' },
     rarity: 'common',
@@ -1009,7 +1119,7 @@ export const TV_SHOW_BADGES: Badge[] = [
     name: '7/24',
     description: 'Anında cevap verir, her zaman aktif ve tetiktedir.',
     icon: '🔥',
-    svgPath: '/images/badges/Başlıksız-17 hızlı ve öfkeli.svg',
+    svgPath: '/images/badges/HIZLI VE ÖFKELİ.svg',
     category: 'behavior',
     requirement: { type: 'behavior_pattern', value: 'always_active' },
     rarity: 'common',
@@ -1024,7 +1134,7 @@ export const TV_SHOW_BADGES: Badge[] = [
     name: 'Fırtına',
     description: 'Birden gelir, yorumlarıyla ortalığı doldurur ve hızla kaybolur.',
     icon: '🌪️',
-    svgPath: '/images/badges/Başlıksız-12 fırtına.svg',
+    svgPath: '/images/badges/FIRTINA.svg',
     category: 'behavior',
     requirement: { type: 'behavior_pattern', value: 'storm' },
     rarity: 'common',
@@ -1039,7 +1149,7 @@ export const TV_SHOW_BADGES: Badge[] = [
     name: 'Katalizör',
     description: 'Her hareketiyle değişimi hızlandırır, gelişime yön verir.',
     icon: '⚗️',
-    svgPath: '/images/badges/Başlıksız-22 katalizör.svg',
+    svgPath: '/images/badges/KATALİZÇR.svg',
     category: 'special',
     requirement: { type: 'special_action', value: 'catalyst' },
     rarity: 'common',
@@ -1054,7 +1164,7 @@ export const TV_SHOW_BADGES: Badge[] = [
     name: 'Tur Rehberi',
     description: 'Yeni başlayanlara ışık tutar, sistemi tanıtır ve destek olur.',
     icon: '🧭',
-    svgPath: '/images/badges/Başlıksız-40 tur rehberi.svg',
+    svgPath: '/images/badges/TUR REHBERİ.svg',
     category: 'behavior',
     requirement: { type: 'behavior_pattern', value: 'guide' },
     rarity: 'common',
@@ -1069,7 +1179,7 @@ export const TV_SHOW_BADGES: Badge[] = [
     name: 'X-Ray',
     description: 'Detayları görür, kimsenin fark etmediğini fark eder.',
     icon: '🔬',
-    svgPath: '/images/badges/Başlıksız-38 x ray.svg',
+    svgPath: '/images/badges/XRAY.svg',
     category: 'behavior',
     requirement: { type: 'behavior_pattern', value: 'detail_spotter' },
     rarity: 'rare',
@@ -1084,7 +1194,7 @@ export const TV_SHOW_BADGES: Badge[] = [
     name: 'Mücevher',
     description: 'Az görünür ama geldiğinde çok büyük değer katar.',
     icon: '💎',
-    svgPath: '/images/badges/Başlıksız-29 mücevher.svg',
+    svgPath: '/images/badges/MÜCEVHER.svg',
     category: 'special',
     requirement: { type: 'special_action', value: 'rare_valuable' },
     rarity: 'common',
@@ -1099,7 +1209,7 @@ export const TV_SHOW_BADGES: Badge[] = [
     name: 'Sürpriz Kutusu',
     description: 'Ne zaman ne yapacağı belli olmaz, sürprizlerle doludur.',
     icon: '🎁',
-    svgPath: '/images/badges/Başlıksız-43 sürpriz misafir.svg',
+    svgPath: '/images/badges/sürpriz kutusu.svg',
     category: 'behavior',
     requirement: { type: 'behavior_pattern', value: 'unpredictable' },
     rarity: 'common',
@@ -1114,7 +1224,7 @@ export const TV_SHOW_BADGES: Badge[] = [
     name: 'Volkan',
     description: 'Sessizdir ama patladığında ortamı aydınlatır ve coşturur.',
     icon: '🌋',
-    svgPath: '/images/badges/Başlıksız-14 havai fişel.svg',
+    svgPath: '/images/badges/FIRTINA.svg', // Volkan için geçici
     category: 'behavior',
     requirement: { type: 'behavior_pattern', value: 'explosive' },
     rarity: 'common',
@@ -1129,7 +1239,7 @@ export const TV_SHOW_BADGES: Badge[] = [
     name: 'Filiz',
     description: 'Kısa sürede kök salar, hızla gelişir ve toplulukta yer edinir.',
     icon: '🌱',
-    svgPath: '/images/badges/Başlıksız-10 filiz.svg',
+    svgPath: '/images/badges/filiz.svg',
     category: 'behavior',
     requirement: { type: 'behavior_pattern', value: 'fast_growing' },
     rarity: 'common',
@@ -1144,7 +1254,7 @@ export const TV_SHOW_BADGES: Badge[] = [
     name: 'İlham Kaynağı',
     description: 'Her hareketi yeni bir fikre dönüşür, topluluğa ilham olur.',
     icon: '💡',
-    svgPath: '/images/badges/Başlıksız-19 ilham kaynağı.svg',
+    svgPath: '/images/badges/İLHAM KAYNAĞI.svg',
     category: 'behavior',
     requirement: { type: 'behavior_pattern', value: 'inspiring' },
     rarity: 'common',
@@ -1159,7 +1269,7 @@ export const TV_SHOW_BADGES: Badge[] = [
     name: 'Huysuz Şirin',
     description: 'Serttir ama samimidir; eleştirileriyle farklı bir renk katar.',
     icon: '😠',
-    svgPath: '/images/badges/Başlıksız-18 huysuz.svg',
+    svgPath: '/images/badges/huysuz.svg',
     category: 'behavior',
     requirement: { type: 'behavior_pattern', value: 'grumpy' },
     rarity: 'common',
@@ -1174,7 +1284,7 @@ export const TV_SHOW_BADGES: Badge[] = [
     name: 'Copy-Paste',
     description: 'Hazır kalıpları kullanır ama katkısı hep süreklidir.',
     icon: '📋',
-    svgPath: '/images/badges/Başlıksız-5 copy cv.svg',
+    svgPath: '/images/badges/copy cv.svg',
     category: 'behavior',
     requirement: { type: 'behavior_pattern', value: 'repetitive' },
     rarity: 'common',
@@ -1189,7 +1299,7 @@ export const TV_SHOW_BADGES: Badge[] = [
     name: 'Emoji Ustası',
     description: 'Kelimeler yerine simgelerle kendini ifade eder.',
     icon: '😎',
-    svgPath: '/images/badges/Başlıksız-9 emoji ustası.svg',
+    svgPath: '/images/badges/EMOJİ USTASI.svg',
     category: 'behavior',
     requirement: { type: 'behavior_pattern', value: 'emoji_user' },
     rarity: 'common',
@@ -1204,7 +1314,7 @@ export const TV_SHOW_BADGES: Badge[] = [
     name: 'Drama Queen',
     description: 'Küçük şeylerden büyük gündemler yaratır, renk katar.',
     icon: '👑',
-    svgPath: '/images/badges/Başlıksız-7 drama queen.svg',
+    svgPath: '/images/badges/drama queen.svg',
     category: 'behavior',
     requirement: { type: 'behavior_pattern', value: 'dramatic' },
     rarity: 'common',
@@ -1219,7 +1329,7 @@ export const TV_SHOW_BADGES: Badge[] = [
     name: 'Yankı',
     description: 'Her sözü yankılanır, toplulukta uzun süre etkisini gösterir.',
     icon: '📢',
-    svgPath: '/images/badges/Başlıksız-37 yankı.svg',
+    svgPath: '/images/badges/YANKI.svg',
     category: 'behavior',
     requirement: { type: 'behavior_pattern', value: 'echo' },
     rarity: 'rare',
@@ -1234,7 +1344,7 @@ export const TV_SHOW_BADGES: Badge[] = [
     name: 'Sitemkar',
     description: 'Her fırsatta içini döker, dertlerini paylaşır.',
     icon: '😔',
-    svgPath: '/images/badges/Başlıksız-6 depresif.svg',
+    svgPath: '/images/badges/DEPRESİF.svg', // Sitemkar için geçici
     category: 'behavior',
     requirement: { type: 'behavior_pattern', value: 'complainer' },
     rarity: 'common',
@@ -1249,7 +1359,7 @@ export const TV_SHOW_BADGES: Badge[] = [
     name: 'Ters Köşe',
     description: 'Yorumları zekice, ince mizahlarla dolu; anlamak için dikkat ister.',
     icon: '🎯',
-    svgPath: '/images/badges/Başlıksız-42 ters köşe.svg',
+    svgPath: '/images/badges/TERS KÖŞE.svg',
     category: 'behavior',
     requirement: { type: 'behavior_pattern', value: 'subtle_humor' },
     rarity: 'rare',
@@ -1264,7 +1374,7 @@ export const TV_SHOW_BADGES: Badge[] = [
     name: 'Kelime Büyücüsü',
     description: 'Kısa yazar ama en önemli noktayı söyler.',
     icon: '✨',
-    svgPath: '/images/badges/Başlıksız-23 kelime büyücüsü.svg',
+    svgPath: '/images/badges/KELİME BÜYÜCÜSÜ.svg',
     category: 'behavior',
     requirement: { type: 'behavior_pattern', value: 'concise' },
     rarity: 'common',
@@ -1279,7 +1389,7 @@ export const TV_SHOW_BADGES: Badge[] = [
     name: 'Jet',
     description: 'Anında düşüncesini paylaşır, hiç vakit kaybetmez.',
     icon: '✈️',
-    svgPath: '/images/badges/Başlıksız-20 jet.svg',
+    svgPath: '/images/badges/jet.svg',
     category: 'behavior',
     requirement: { type: 'behavior_pattern', value: 'instant' },
     rarity: 'rare',
@@ -1294,7 +1404,7 @@ export const TV_SHOW_BADGES: Badge[] = [
     name: 'Beyin Patlatan',
     description: 'Her yorumunda yeni bir öneri, yeni bir fikir vardır.',
     icon: '🧩',
-    svgPath: '/images/badges/Başlıksız-15 hayal mühendisi.svg',
+    svgPath: '/images/badges/İLHAM KAYNAĞI.svg', // Beyin Patlatan için geçici
     category: 'behavior',
     requirement: { type: 'behavior_pattern', value: 'innovative' },
     rarity: 'common',
@@ -1309,7 +1419,7 @@ export const TV_SHOW_BADGES: Badge[] = [
     name: 'Keskin Nişancı',
     description: 'Az konuşur, öz konuşur. Yorumu bir bırakır, herkesin kalbine saplanır.',
     icon: '🎯',
-    svgPath: '/images/badges/Başlıksız-24 keskin nişancı.svg',
+    svgPath: '/images/badges/KESKİN NİŞANCI.svg',
     category: 'behavior',
     requirement: { type: 'behavior_pattern', value: 'precise' },
     rarity: 'rare',
@@ -1324,7 +1434,7 @@ export const TV_SHOW_BADGES: Badge[] = [
     name: 'Muhabbet Kuşu',
     description: 'Sessizlik mi? Onun olduğu yerde imkânsız. Her konuya bir çift sözü mutlaka vardır.',
     icon: '🦜',
-    svgPath: '/images/badges/Başlıksız-28 muhabbet kuşu.svg',
+    svgPath: '/images/badges/YORUM MAKİNESİ.svg', // Muhabbet Kuşu için geçici
     category: 'behavior',
     requirement: { type: 'behavior_pattern', value: 'talkative' },
     rarity: 'common',
@@ -1339,7 +1449,7 @@ export const TV_SHOW_BADGES: Badge[] = [
     name: 'Kafein Bağımlısı',
     description: 'Kahve olmadan asla! En çok kahve çeşitlerini konuşur, her yudumda yeni bir yorum yapar.',
     icon: '☕',
-    svgPath: '/images/badges/Başlıksız-21 kafein bağımlısı.svg',
+    svgPath: '/images/badges/MÜCEVHER.svg', // Kafein Bağımlısı için geçici
     category: 'behavior',
     requirement: { type: 'behavior_pattern', value: 'coffee_lover' },
     rarity: 'common',
@@ -1354,7 +1464,7 @@ export const TV_SHOW_BADGES: Badge[] = [
     name: 'Gurme',
     description: 'Tat duyusu radar gibi çalışır. Nerede yeni bir tat varsa, onu ilk yorumlayan odur.',
     icon: '🍽️',
-    svgPath: '/images/badges/Başlıksız-13 gurme.svg',
+    svgPath: '/images/badges/MÜCEVHER.svg', // Gurme için geçici
     category: 'behavior',
     requirement: { type: 'behavior_pattern', value: 'food_critic' },
     rarity: 'common',
@@ -1362,6 +1472,36 @@ export const TV_SHOW_BADGES: Badge[] = [
     unlocked: false,
     color: '#DC2626',
     gradient: 'from-red-500 to-orange-600',
+    genre: 'GENEL'
+  },
+  {
+    id: 'hayalet-yorumcu',
+    name: 'Hayalet Yorumcu',
+    description: 'Görünmez ama her yerde. Yorumları derin ve etkili, iz bırakan kullanıcıları simgeler.',
+    icon: '👻',
+    svgPath: '/images/badges/HAYALET YORUMCU.svg',
+    category: 'behavior',
+    requirement: { type: 'behavior_pattern', value: 'ghost_commenter' },
+    rarity: 'rare',
+    points: 150,
+    unlocked: false,
+    color: '#6B7280',
+    gradient: 'from-gray-500 to-slate-600',
+    genre: 'GENEL'
+  },
+  {
+    id: 'mukemmeliyetci',
+    name: 'Mükemmeliyetçi',
+    description: 'Her detayı düşünür, her yorumu özenle hazırlar. Kaliteyi ön planda tutan kullanıcıları simgeler.',
+    icon: '✨',
+    svgPath: '/images/badges/MÜKEMMELLİYETÇİ.svg',
+    category: 'behavior',
+    requirement: { type: 'behavior_pattern', value: 'perfectionist' },
+    rarity: 'rare',
+    points: 150,
+    unlocked: false,
+    color: '#8B5CF6',
+    gradient: 'from-purple-500 to-indigo-600',
     genre: 'GENEL'
   }
 ]

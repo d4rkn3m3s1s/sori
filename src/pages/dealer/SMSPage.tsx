@@ -75,7 +75,7 @@ function SMSPage() {
                         <Chip color={campaign.status === 'active' ? 'success' : 'default'}>{campaign.status}</Chip>
                       </div>
 
-                      <div className="grid grid-cols-3 gap-6 mt-4">
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mt-4">
                         <div className="text-center p-4 bg-blue-50 dark:bg-blue-900/20 rounded-xl">
                           <Send className="w-6 h-6 text-blue-500 mx-auto mb-2" />
                           <p className="text-2xl font-bold text-blue-600">{campaign.sent}</p>
@@ -115,4 +115,5 @@ function SMSPage() {
 }
 
 export default SMSPage
+
 

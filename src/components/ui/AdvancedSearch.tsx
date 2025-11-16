@@ -60,67 +60,301 @@ interface AdvancedSearchProps {
   placeholder?: string
 }
 
-// Mock search data
+// Mock search data - Comprehensive Pages
 const mockSearchData: SearchResult[] = [
+  // Dashboard & Main Pages
   {
-    id: '1',
-    title: 'McDonald\'s Feedback',
-    description: 'Recent customer feedback about service quality',
-    type: 'feedback',
-    category: 'Restaurant',
-    date: new Date('2024-01-15'),
-    rating: 4.5,
-    url: '/customer/feedback/1',
-    icon: MessageSquare
+    id: 'dash1',
+    title: 'Dashboard',
+    description: 'Ana kontrol paneli - İstatistikler ve özet',
+    type: 'analytics',
+    category: 'Main',
+    url: '/customer/dashboard',
+    icon: BarChart3
   },
   {
-    id: '2',
-    title: 'Big Mac Badge',
-    description: 'Achievement badge for 20+ comments',
+    id: 'dash2',
+    title: 'İstatistik Dashboard',
+    description: 'Detaylı analitik ve performans metrikleri',
+    type: 'analytics',
+    category: 'Analytics',
+    url: '/customer/stats-dashboard',
+    icon: BarChart3
+  },
+  
+  // Badges & Achievements
+  {
+    id: 'badge1',
+    title: 'Rozetler',
+    description: 'Tüm rozet koleksiyonunuz',
     type: 'badge',
-    category: 'Activity',
-    date: new Date('2024-01-10'),
+    category: 'Achievements',
     url: '/customer/badges',
     icon: Award
   },
   {
-    id: '3',
-    title: 'Monthly Analytics',
-    description: 'Customer satisfaction trends and insights',
+    id: 'badge2',
+    title: 'Liderlik Tablosu',
+    description: 'Sıralamalar ve lider kullanıcılar',
+    type: 'badge',
+    category: 'Social',
+    url: '/customer/leaderboard',
+    icon: Award
+  },
+  {
+    id: 'badge3',
+    title: 'Canlı Liderlik',
+    description: 'Gerçek zamanlı sıralama takibi',
+    type: 'badge',
+    category: 'Social',
+    url: '/customer/live-leaderboard',
+    icon: TrendingUp
+  },
+  {
+    id: 'badge4',
+    title: 'Lig Sistemi',
+    description: 'Seviye ve lig tablosu',
+    type: 'badge',
+    category: 'Achievements',
+    url: '/customer/league-system',
+    icon: Award
+  },
+  {
+    id: 'badge5',
+    title: 'TV Show Rozetleri',
+    description: 'Özel dizi ve film rozetleri',
+    type: 'badge',
+    category: 'Entertainment',
+    url: '/customer/tv-badges',
+    icon: Award
+  },
+  
+  // Feedback & Reviews
+  {
+    id: 'feed1',
+    title: 'Geri Bildirimlerim',
+    description: 'Tüm yorum ve değerlendirmeleriniz',
+    type: 'feedback',
+    category: 'Review',
+    url: '/customer/feedback',
+    icon: MessageSquare
+  },
+  {
+    id: 'feed2',
+    title: 'Gelişmiş Geri Bildirim',
+    description: 'Detaylı yorum sistemi',
+    type: 'feedback',
+    category: 'Review',
+    url: '/customer/enhanced-feedback',
+    icon: MessageSquare
+  },
+  
+  // Analytics
+  {
+    id: 'ana1',
+    title: 'Analytics',
+    description: 'Aktivite analizi ve raporlar',
     type: 'analytics',
     category: 'Reports',
-    date: new Date('2024-01-01'),
     url: '/customer/analytics',
     icon: BarChart3
   },
   {
-    id: '4',
-    title: 'Starbucks Review',
-    description: 'Coffee quality feedback from last visit',
-    type: 'feedback',
-    category: 'Restaurant',
-    date: new Date('2024-01-12'),
-    rating: 5.0,
-    url: '/customer/feedback/4',
+    id: 'ana2',
+    title: 'Gelişmiş Analitik',
+    description: 'Detaylı veri analizi',
+    type: 'analytics',
+    category: 'Reports',
+    url: '/customer/enhanced-analytics',
+    icon: BarChart3
+  },
+  {
+    id: 'ana3',
+    title: 'Fiş Analitiği',
+    description: 'Alışveriş fişi analizi',
+    type: 'analytics',
+    category: 'Reports',
+    url: '/customer/receipt-analytics',
+    icon: BarChart3
+  },
+  
+  // Rewards & Store
+  {
+    id: 'rew1',
+    title: 'Ödül Havuzu',
+    description: 'Toplam ödül kazançlarınız',
+    type: 'badge',
+    category: 'Rewards',
+    url: '/customer/reward-pool',
+    icon: Star
+  },
+  {
+    id: 'rew2',
+    title: 'Ödül Dükkanı',
+    description: 'Puanlarınızla ödül alın',
+    type: 'badge',
+    category: 'Rewards',
+    url: '/customer/reward-store',
+    icon: Star
+  },
+  {
+    id: 'rew3',
+    title: 'Sürpriz Kutular',
+    description: 'Günlük sürpriz hediyeler',
+    type: 'badge',
+    category: 'Rewards',
+    url: '/customer/surprise-gifts',
+    icon: Award
+  },
+  
+  // Quests & Goals
+  {
+    id: 'que1',
+    title: 'Günlük Görevler',
+    description: 'Tamamlanacak görevler ve ödüller',
+    type: 'badge',
+    category: 'Tasks',
+    url: '/customer/quests',
+    icon: Star
+  },
+  {
+    id: 'que2',
+    title: 'Hedeflerim',
+    description: 'Kişisel hedefler ve ilerleme',
+    type: 'badge',
+    category: 'Tasks',
+    url: '/customer/goals',
+    icon: TrendingUp
+  },
+  
+  // AI Features
+  {
+    id: 'ai1',
+    title: 'AI Asistan',
+    description: 'Yapay zeka destekli yardımcı',
+    type: 'user',
+    category: 'AI',
+    url: '/customer/ai-assistant',
     icon: MessageSquare
   },
   {
-    id: '5',
-    title: 'Filozof Badge',
-    description: 'Badge for detailed and thoughtful comments',
-    type: 'badge',
-    category: 'Behavior',
-    date: new Date('2024-01-08'),
-    url: '/customer/badges',
+    id: 'ai2',
+    title: 'AI Trainer',
+    description: 'Kişiselleştirilmiş öneriler',
+    type: 'user',
+    category: 'AI',
+    url: '/customer/ai-trainer',
+    icon: BarChart3
+  },
+  
+  // Other Features
+  {
+    id: 'oth1',
+    title: 'Sosyal Sorumluluk',
+    description: 'Bağış ve fidanlık projesi',
+    type: 'user',
+    category: 'Social',
+    url: '/customer/donations',
     icon: Award
+  },
+  {
+    id: 'oth2',
+    title: 'Harita & Keşif',
+    description: 'İşletmeleri haritada keşfedin',
+    type: 'user',
+    category: 'Explore',
+    url: '/customer/map-explorer',
+    icon: Star
+  },
+  {
+    id: 'oth3',
+    title: 'AR Tarayıcı',
+    description: 'Artırılmış gerçeklik rozet tarama',
+    type: 'badge',
+    category: 'AR',
+    url: '/customer/ar-scanner',
+    icon: Award
+  },
+  {
+    id: 'oth4',
+    title: 'QR Scanner',
+    description: 'QR kod okuma',
+    type: 'user',
+    category: 'Tools',
+    url: '/customer/scanner',
+    icon: MessageSquare
+  },
+  {
+    id: 'oth5',
+    title: 'Fişlerim',
+    description: 'Alışveriş fişleriniz',
+    type: 'report',
+    category: 'Documents',
+    url: '/customer/receipts',
+    icon: BarChart3
+  },
+  {
+    id: 'oth6',
+    title: 'VIP Club',
+    description: 'Premium üyelik avantajları',
+    type: 'badge',
+    category: 'Premium',
+    url: '/customer/vip-club',
+    icon: Award
+  },
+  {
+    id: 'oth7',
+    title: 'Mini Oyunlar',
+    description: 'Eğlenceli mini oyunlar',
+    type: 'badge',
+    category: 'Games',
+    url: '/customer/mini-games',
+    icon: Star
+  },
+  {
+    id: 'oth8',
+    title: 'Etkinlik Geçmişi',
+    description: 'Aktivite kayıtlarınız',
+    type: 'report',
+    category: 'History',
+    url: '/customer/activity-log',
+    icon: BarChart3
+  },
+  {
+    id: 'oth9',
+    title: 'Bildirimler',
+    description: 'Gelişmiş bildirim merkezi',
+    type: 'user',
+    category: 'Settings',
+    url: '/customer/enhanced-notifications',
+    icon: MessageSquare
+  },
+  {
+    id: 'oth10',
+    title: 'Profil Özelleştir',
+    description: 'Avatar, tema ve kişiselleştirme',
+    type: 'user',
+    category: 'Settings',
+    url: '/customer/profile-customization',
+    icon: Star
+  },
+  {
+    id: 'oth11',
+    title: 'Ayarlar',
+    description: 'Hesap ve uygulama ayarları',
+    type: 'user',
+    category: 'Settings',
+    url: '/customer/settings',
+    icon: BarChart3
   }
 ]
 
 const searchHistory = [
-  'McDonald\'s feedback',
-  'badge collection',
-  'analytics report',
-  'Starbucks review'
+  'Rozetler',
+  'Dashboard',
+  'Ödül Havuzu',
+  'Liderlik Tablosu',
+  'AI Asistan'
 ]
 
 export function AdvancedSearch({ 
@@ -147,6 +381,26 @@ export function AdvancedSearch({
       setTimeout(() => inputRef.current?.focus(), 100)
     }
   }, [isOpen])
+
+  // Keyboard shortcut (Ctrl+K) - Global
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      // Ctrl+K or Cmd+K
+      if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+        e.preventDefault()
+        if (!isOpen) {
+          // This will be handled by Header component
+        }
+      }
+      // ESC to close
+      if (e.key === 'Escape' && isOpen) {
+        onClose()
+      }
+    }
+
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [isOpen, onClose])
 
   // Search function
   const performSearch = async (query: string) => {
@@ -538,10 +792,10 @@ export function AdvancedSearch({
                   </div>
                   <div className="grid grid-cols-2 gap-2">
                     {[
-                      { label: 'View All Feedback', icon: MessageSquare, action: () => {} },
-                      { label: 'Badge Collection', icon: Award, action: () => {} },
-                      { label: 'Analytics Report', icon: BarChart3, action: () => {} },
-                      { label: 'Recent Activity', icon: Clock, action: () => {} }
+                      { label: 'Geri Bildirimler', icon: MessageSquare, url: '/customer/feedback' },
+                      { label: 'Rozet Koleksiyonu', icon: Award, url: '/customer/badges' },
+                      { label: 'Analitik Rapor', icon: BarChart3, url: '/customer/analytics' },
+                      { label: 'Son Aktiviteler', icon: Clock, url: '/customer/activity-log' }
                     ].map((action, index) => (
                       <Button
                         key={index}
@@ -549,7 +803,19 @@ export function AdvancedSearch({
                         size="sm"
                         startContent={<action.icon className="w-4 h-4" />}
                         className="justify-start"
-                        onClick={action.action}
+                        onClick={() => {
+                          if (onResultClick) {
+                            onResultClick({ 
+                              id: `quick-${index}`, 
+                              title: action.label, 
+                              description: '', 
+                              type: 'user', 
+                              url: action.url,
+                              icon: action.icon
+                            })
+                          }
+                          onClose()
+                        }}
                       >
                         {action.label}
                       </Button>
@@ -564,4 +830,5 @@ export function AdvancedSearch({
     </Modal>
   )
 }
+
 

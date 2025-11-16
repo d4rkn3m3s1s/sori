@@ -430,7 +430,7 @@ function MiniGamesPage() {
                       Aynı emojileri eşleştirin!
                     </p>
 
-                    <div className="grid grid-cols-4 gap-4 max-w-2xl mx-auto">
+                    <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 max-w-2xl mx-auto">
                       {memoryCards.map((card) => (
                         <motion.div
                           key={card.id}

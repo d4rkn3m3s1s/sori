@@ -265,7 +265,7 @@ function ActivityTimeline() {
           transition={{ delay: 0.4 }}
           className="mt-6 p-4 bg-gradient-to-r from-purple-50 to-pink-50 dark:from-purple-900/20 dark:to-pink-900/20 rounded-xl border border-purple-200 dark:border-purple-800"
         >
-          <div className="grid grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div className="text-center">
               <p className="text-2xl font-bold text-purple-600 dark:text-purple-400">
                 {activities.filter(a => a.type === 'comment').length}
@@ -298,6 +298,7 @@ function ActivityTimeline() {
 }
 
 export default ActivityTimeline
+
 
 
 

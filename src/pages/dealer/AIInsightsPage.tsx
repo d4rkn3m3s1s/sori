@@ -686,7 +686,7 @@ function AIInsightsPage() {
                         </ul>
                       </div>
 
-                      <div className="grid grid-cols-3 gap-4">
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                         <div className="p-3 bg-blue-50 dark:bg-blue-900/20 rounded-lg text-center">
                           <p className="text-sm text-gray-500 mb-1">Etki</p>
                           <p className="font-bold text-blue-600">{selectedInsight.impact}</p>

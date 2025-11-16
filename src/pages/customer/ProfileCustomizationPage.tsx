@@ -48,20 +48,37 @@ function ProfileCustomizationPage() {
   // Avatar kategorileri
   const avatarCategories = {
     premium: {
-      name: '3D Avatarlar Premium ✨',
-      icon: '🎨',
+      name: '👩 Kadın Avatarlar',
+      icon: '👩',
       items: [
         { type: 'image', src: '/images/avatar-girl-braids.png', alt: 'Saç Örgülü Kız' },
-        { type: 'image', src: '/images/avatar/AVATAR 1 KADIN.svg', alt: 'Avatar 1 Kadın' },
-        { type: 'image', src: '/images/avatar/AVATAR 1 ERKEK.svg', alt: 'Avatar 1 Erkek' },
-        { type: 'image', src: '/images/avatar/AVATAR 2KADIN.svg', alt: 'Avatar 2 Kadın' },
-        { type: 'image', src: '/images/avatar/AVATAR 2 ERKEK.svg', alt: 'Avatar 2 Erkek' },
-        { type: 'image', src: '/images/avatar/AVATAR 3 KADIN.svg', alt: 'Avatar 3 Kadın' },
-        { type: 'image', src: '/images/avatar/AVATAR 3 ERKEK.svg', alt: 'Avatar 3 Erkek' },
-        { type: 'image', src: '/images/avatar/AVATAR 4 KADIN.svg', alt: 'Avatar 4 Kadın' },
-        { type: 'image', src: '/images/avatar/AVATAR 4 ERKEK.svg', alt: 'Avatar 4 Erkek' },
-        { type: 'image', src: '/images/avatar/AVATAR 5 KADIN.svg', alt: 'Avatar 5 Kadın' },
-        { type: 'image', src: '/images/avatar/AVATAR 5 ERKEK.svg', alt: 'Avatar 5 Erkek' },
+        { type: 'image', src: '/images/avatar/AVATAR KADIN 1.svg', alt: 'Avatar Kadın 1' },
+        { type: 'image', src: '/images/avatar/AVATAR KADIN 2.svg', alt: 'Avatar Kadın 2' },
+        { type: 'image', src: '/images/avatar/AVATAR KADIN 3.svg', alt: 'Avatar Kadın 3' },
+        { type: 'image', src: '/images/avatar/AVATAR KADIN 4.svg', alt: 'Avatar Kadın 4' },
+        { type: 'image', src: '/images/avatar/AVATAR KADIN 5.svg', alt: 'Avatar Kadın 5' },
+        { type: 'image', src: '/images/avatar/AVATAR KADIN 6.svg', alt: 'Avatar Kadın 6' },
+        { type: 'image', src: '/images/avatar/AVATAR KADIN 7.svg', alt: 'Avatar Kadın 7' },
+        { type: 'image', src: '/images/avatar/AVATAR KADIN 8.svg', alt: 'Avatar Kadın 8' },
+        { type: 'image', src: '/images/avatar/AVATAR KADIN 9.svg', alt: 'Avatar Kadın 9' },
+        { type: 'image', src: '/images/avatar/AVATAR KADIN 10.svg', alt: 'Avatar Kadın 10' },
+      ]
+    },
+    male: {
+      name: '👨 Erkek Avatarlar',
+      icon: '👨',
+      items: [
+        { type: 'image', src: '/images/avatar/AVATAR ERKEK 1.svg', alt: 'Avatar Erkek 1' },
+        { type: 'image', src: '/images/avatar/AVATAR ERKEK 2.svg', alt: 'Avatar Erkek 2' },
+        { type: 'image', src: '/images/avatar/AVATAR ERKEK 3.svg', alt: 'Avatar Erkek 3' },
+        { type: 'image', src: '/images/avatar/AVATAR ERKEK 4.svg', alt: 'Avatar Erkek 4' },
+        { type: 'image', src: '/images/avatar/AVATAR ERKEK 5.svg', alt: 'Avatar Erkek 5' },
+        { type: 'image', src: '/images/avatar/AVATAR ERKEK 6.svg', alt: 'Avatar Erkek 6' },
+        { type: 'image', src: '/images/avatar/AVATAR ERKEK 8.svg', alt: 'Avatar Erkek 8' },
+        { type: 'image', src: '/images/avatar/AVATAR ERKEK 9.svg', alt: 'Avatar Erkek 9' },
+        { type: 'image', src: '/images/avatar/AVATAR ERKEK 10.svg', alt: 'Avatar Erkek 10' },
+        { type: 'image', src: '/images/avatar/AVATAR ERKEK 11.svg', alt: 'Avatar Erkek 11' },
+        { type: 'image', src: '/images/avatar/AVATAR ERKEK 12.svg', alt: 'Avatar Erkek 12' },
       ]
     },
     '3d': {
@@ -81,11 +98,7 @@ function ProfileCustomizationPage() {
         { type: 'image', src: '/images/avatar/ANİMAL 1.svg', alt: 'Hayvan 1' },
         { type: 'image', src: '/images/avatar/ANİMAL 2.svg', alt: 'Hayvan 2' },
         { type: 'image', src: '/images/avatar/ANİMAL 3.svg', alt: 'Hayvan 3' },
-        { type: 'image', src: '/images/avatar/ANİMAL 4.svg', alt: 'Hayvan 4' },
-        { type: 'image', src: '/images/avatar/ANİMAL 5.svg', alt: 'Hayvan 5' },
-        { type: 'image', src: '/images/avatar/ANİMAL 6.svg', alt: 'Hayvan 6' },
-        { type: 'image', src: '/images/avatar/ANİMAL 7.svg', alt: 'Hayvan 7' },
-        { type: 'image', src: '/images/avatar/ANİMAL 8.svg', alt: 'Hayvan 8' },
+        { type: 'image', src: '/images/avatar/ANİMAL 9.svg', alt: 'Hayvan 9' },
         ...['🐱', '🐶', '🐭', '🐹', '🐰', '🦊', '🐻', '🐼', '🐨', '🐯', '🦁', '🐮', '🐷', '🐸', '🐵', '🐔'].map(emoji => ({ type: 'emoji', value: emoji }))
       ]
     },
@@ -108,17 +121,14 @@ function ProfileCustomizationPage() {
       name: 'Objeler',
       icon: '⭐',
       items: [
-        { type: 'image', src: '/images/avatar/DÜF 1.svg', alt: 'Dif 1' },
-        { type: 'image', src: '/images/avatar/DÜF 2.svg', alt: 'Dif 2' },
-        { type: 'image', src: '/images/avatar/DÜF 3.svg', alt: 'Dif 3' },
-        { type: 'image', src: '/images/avatar/DÜF 4.svg', alt: 'Dif 4' },
-        { type: 'image', src: '/images/avatar/DÜF 5.svg', alt: 'Dif 5' },
-        { type: 'image', src: '/images/avatar/DÜF 6.svg', alt: 'Dif 6' },
-        { type: 'image', src: '/images/avatar/INST 1.svg', alt: 'Enstrüman 1' },
-        { type: 'image', src: '/images/avatar/INST 2.svg', alt: 'Enstrüman 2' },
-        { type: 'image', src: '/images/avatar/INST 3.svg', alt: 'Enstrüman 3' },
-        { type: 'image', src: '/images/avatar/INST 4.svg', alt: 'Enstrüman 4' },
-        { type: 'image', src: '/images/avatar/INST 5.svg', alt: 'Enstrüman 5' },
+        { type: 'image', src: '/images/avatar/df1.svg', alt: 'Dif 1' },
+        { type: 'image', src: '/images/avatar/df2.svg', alt: 'Dif 2' },
+        { type: 'image', src: '/images/avatar/df3.svg', alt: 'Dif 3' },
+        { type: 'image', src: '/images/avatar/df4.svg', alt: 'Dif 4' },
+        { type: 'image', src: '/images/avatar/df5.svg', alt: 'Dif 5' },
+        { type: 'image', src: '/images/avatar/df6.svg', alt: 'Dif 6' },
+        { type: 'image', src: '/images/avatar/df7.svg', alt: 'Dif 7' },
+        { type: 'image', src: '/images/avatar/df8.svg', alt: 'Dif 8' },
         ...['⭐', '🌟', '✨', '💫', '🔥', '💧', '⚡', '☄️', '💎', '👑', '🎭', '🎨', '🎮', '🎯', '🎪', '🎬'].map(emoji => ({ type: 'emoji', value: emoji }))
       ]
     },
@@ -126,15 +136,14 @@ function ProfileCustomizationPage() {
       name: 'Yiyecekler 🍕',
       icon: '🍕',
       items: [
-        { type: 'image', src: '/images/avatar/FOOD 1.svg', alt: 'Yiyecek 1' },
-        { type: 'image', src: '/images/avatar/FOOD 2.svg', alt: 'Yiyecek 2' },
-        { type: 'image', src: '/images/avatar/FOOD 3.svg', alt: 'Yiyecek 3' },
-        { type: 'image', src: '/images/avatar/FOOD 4.svg', alt: 'Yiyecek 4' },
-        { type: 'image', src: '/images/avatar/FOOD5.svg', alt: 'Yiyecek 5' },
-        { type: 'image', src: '/images/avatar/FOOD 6.svg', alt: 'Yiyecek 6' },
-        { type: 'image', src: '/images/avatar/FOOD 7.svg', alt: 'Yiyecek 7' },
-        { type: 'image', src: '/images/avatar/FOOD 8.svg', alt: 'Yiyecek 8' },
-        { type: 'image', src: '/images/avatar/FOOD 9.svg', alt: 'Yiyecek 9' },
+        { type: 'image', src: '/images/avatar/food 1.svg', alt: 'Yiyecek 1' },
+        { type: 'image', src: '/images/avatar/food 2.svg', alt: 'Yiyecek 2' },
+        { type: 'image', src: '/images/avatar/food 3.svg', alt: 'Yiyecek 3' },
+        { type: 'image', src: '/images/avatar/food 4.svg', alt: 'Yiyecek 4' },
+        { type: 'image', src: '/images/avatar/food 5.svg', alt: 'Yiyecek 5' },
+        { type: 'image', src: '/images/avatar/food 6.svg', alt: 'Yiyecek 6' },
+        { type: 'image', src: '/images/avatar/food 7.svg', alt: 'Yiyecek 7' },
+        { type: 'image', src: '/images/avatar/food 8.svg', alt: 'Yiyecek 8' },
         ...['🍕', '🍔', '🌮', '🍟', '🍿', '🧋', '🍩', '🍪', '🎂', '🍰', '🧁', '🍓', '🍉', '🍊', '🍌', '🥑'].map(emoji => ({ type: 'emoji', value: emoji }))
       ]
     },
@@ -142,18 +151,17 @@ function ProfileCustomizationPage() {
       name: 'Meyveler 🍓',
       icon: '🍓',
       items: [
-        { type: 'image', src: '/images/avatar/FRUİT 1.svg', alt: 'Meyve 1' },
-        { type: 'image', src: '/images/avatar/FRUİT 2.svg', alt: 'Meyve 2' },
-        { type: 'image', src: '/images/avatar/FRUİT 3.svg', alt: 'Meyve 3' },
-        { type: 'image', src: '/images/avatar/FRUİT 4.svg', alt: 'Meyve 4' },
-        { type: 'image', src: '/images/avatar/FRUİT 5.svg', alt: 'Meyve 5' },
-        { type: 'image', src: '/images/avatar/FRUİT 6.svg', alt: 'Meyve 6' },
-        { type: 'image', src: '/images/avatar/FRUİT 7.svg', alt: 'Meyve 7' },
-        { type: 'image', src: '/images/avatar/FRUİT 8.svg', alt: 'Meyve 8' },
-        { type: 'image', src: '/images/avatar/FRUİT 9.svg', alt: 'Meyve 9' },
-        { type: 'image', src: '/images/avatar/FRUİT 10.svg', alt: 'Meyve 10' },
-        { type: 'image', src: '/images/avatar/FRUİT 11.svg', alt: 'Meyve 11' },
-        { type: 'image', src: '/images/avatar/FRUİT 12.svg', alt: 'Meyve 12' },
+        { type: 'image', src: '/images/avatar/MEYVE 1.svg', alt: 'Meyve 1' },
+        { type: 'image', src: '/images/avatar/MEYVE 2.svg', alt: 'Meyve 2' },
+        { type: 'image', src: '/images/avatar/MEYVE 3.svg', alt: 'Meyve 3' },
+        { type: 'image', src: '/images/avatar/MEYVE 4.svg', alt: 'Meyve 4' },
+        { type: 'image', src: '/images/avatar/MEYVE 5.svg', alt: 'Meyve 5' },
+        { type: 'image', src: '/images/avatar/MEYVE 6.svg', alt: 'Meyve 6' },
+        { type: 'image', src: '/images/avatar/MEYVE 7.svg', alt: 'Meyve 7' },
+        { type: 'image', src: '/images/avatar/MEYVE 8.svg', alt: 'Meyve 8' },
+        { type: 'image', src: '/images/avatar/MEYVE 9.svg', alt: 'Meyve 9' },
+        { type: 'image', src: '/images/avatar/MEYVE 10.svg', alt: 'Meyve 10' },
+        { type: 'image', src: '/images/avatar/MEYVE 11.svg', alt: 'Meyve 11' },
         ...['🍎', '🍏', '🍊', '🍋', '🍌', '🍉', '🍇', '🍓', '🫐', '🍈', '🍒', '🍑', '🥭', '🍍', '🥥', '🥝'].map(emoji => ({ type: 'emoji', value: emoji }))
       ]
     },
@@ -712,7 +720,7 @@ function ProfileCustomizationPage() {
                         </div>
 
                         {/* Emoji & Image Grid */}
-                        <div className="grid grid-cols-8 gap-2">
+                        <div className="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 gap-2">
                           {avatarCategories[selectedAvatarCategory as keyof typeof avatarCategories].items.map((item, index) => {
                             const isImage = typeof item === 'object' && 'type' in item && item.type === 'image'
                             const isEmoji = typeof item === 'object' && 'type' in item && item.type === 'emoji'
