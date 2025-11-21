@@ -6,6 +6,7 @@ import Sidebar from '../../components/dashboard/Sidebar'
 import Header from '../../components/dashboard/Header'
 import { MOCK_NOTIFICATIONS, DEFAULT_NOTIFICATION_SETTINGS, Notification, NotificationSettings } from '../../data/notifications'
 import { useNavigate } from 'react-router-dom'
+import { NeoCharityWrapper, AuroraScene } from '../../components/ui/NeoCharityWrapper'
 
 function EnhancedNotificationsPage() {
   const navigate = useNavigate()
@@ -112,10 +113,11 @@ function EnhancedNotificationsPage() {
   }
 
   return (
-    <div className="flex h-screen bg-gray-50 dark:bg-gray-900">
+    <NeoCharityWrapper>
+      <AuroraScene />
       <Sidebar userType="customer" />
       
-      <div className="flex-1 flex flex-col overflow-hidden">
+      <div className="flex-1 flex flex-col overflow-hidden relative z-10">
         <Header 
           title="🔔 Bildirimler" 
           subtitle="Tüm bildirimlerini yönet"
@@ -450,7 +452,7 @@ function EnhancedNotificationsPage() {
           </div>
         </main>
       </div>
-    </div>
+    </NeoCharityWrapper>
   )
 }
 

@@ -4,6 +4,7 @@ import { Card, CardBody, Chip, Progress, Button } from '@nextui-org/react'
 import { Calendar, Gift, Zap, Clock, Trophy, Sparkles, Flame, Coffee } from 'lucide-react'
 import Sidebar from '../../components/dashboard/Sidebar'
 import Header from '../../components/dashboard/Header'
+import { NeoCharityWrapper, AuroraScene } from '../../components/ui/NeoCharityWrapper'
 
 interface Event {
   id: string
@@ -173,10 +174,11 @@ function EventsPage() {
   }
 
   return (
-    <div className="flex h-screen bg-gray-50 dark:bg-gray-900">
+    <NeoCharityWrapper>
+      <AuroraScene />
       <Sidebar userType="customer" />
       
-      <div className="flex-1 flex flex-col overflow-hidden">
+      <div className="flex-1 flex flex-col overflow-hidden relative z-10">
         <Header 
           title="🎊 Özel Günler & Etkinlikler" 
           subtitle="Özel etkinliklere katıl, ödüller kazan!"
@@ -367,7 +369,7 @@ function EventsPage() {
           </div>
         </main>
       </div>
-    </div>
+    </NeoCharityWrapper>
   )
 }
 

@@ -215,28 +215,24 @@ function SocialActivityFeed() {
                       </div>
                     )}
 
-                    {/* Review Content */}
-                    {activity.type === 'review' && activity.image && (
-                      <div className="mb-3 rounded-lg overflow-hidden">
-                        <img
-                          src={activity.image}
-                          alt="Review"
-                          className="w-full h-48 object-cover"
-                        />
-                        {activity.rating && (
-                          <div className="absolute top-2 right-2 bg-black/50 backdrop-blur-sm px-2 py-1 rounded-full flex items-center space-x-1">
-                            {[...Array(5)].map((_, i) => (
-                              <Star
-                                key={i}
-                                className={`w-4 h-4 ${
-                                  i < activity.rating!
-                                    ? 'text-yellow-400 fill-yellow-400'
-                                    : 'text-gray-400'
-                                }`}
-                              />
-                            ))}
-                          </div>
-                        )}
+                    {/* Review Content - Rating only, no images */}
+                    {activity.type === 'review' && activity.rating && (
+                      <div className="mb-3 flex items-center gap-2">
+                        <div className="flex items-center space-x-1">
+                          {[...Array(5)].map((_, i) => (
+                            <Star
+                              key={i}
+                              className={`w-4 h-4 ${
+                                i < activity.rating!
+                                  ? 'text-yellow-400 fill-yellow-400'
+                                  : 'text-gray-400'
+                              }`}
+                            />
+                          ))}
+                        </div>
+                        <span className="text-sm text-gray-600 dark:text-gray-400">
+                          {activity.rating}/5 puan
+                        </span>
                       </div>
                     )}
 

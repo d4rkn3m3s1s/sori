@@ -441,7 +441,7 @@ function TestLandingPage() {
                         key={day}
                         variant={selectedDeliveryTime === day ? "solid" : "flat"}
                         color={selectedDeliveryTime === day ? "primary" : "default"}
-                        onPress={() => setSelectedDeliveryTime(selectedDeliveryTime === day ? null : day)}
+                        onClick={() => setSelectedDeliveryTime(selectedDeliveryTime === day ? null : day)}
                         className="cursor-pointer"
                       >
                         {day} Day{day > 1 ? 's' : ''}

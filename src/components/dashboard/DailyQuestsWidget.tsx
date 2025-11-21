@@ -133,6 +133,8 @@ function DailyQuestsWidget({ onQuestComplete }: DailyQuestsWidgetProps) {
             classNames={{
               indicator: "bg-gradient-to-r from-indigo-500 to-purple-500"
             }}
+            label={`Toplam ilerleme: ${completedCount} / ${quests.length} görev tamamlandı`}
+            aria-label={`Toplam ilerleme: ${completedCount} / ${quests.length} görev tamamlandı (%${Math.round((completedCount / quests.length) * 100)})`}
           />
         </div>
 
@@ -215,6 +217,8 @@ function DailyQuestsWidget({ onQuestComplete }: DailyQuestsWidgetProps) {
                           classNames={{
                             indicator: `bg-gradient-to-r ${quest.color}`
                           }}
+                          label={`${quest.title} ilerlemesi`}
+                          aria-label={`${quest.title} ilerlemesi: ${quest.progress} / ${quest.target}`}
                         />
                         <span className={`text-xs font-bold ${quest.completed ? 'text-green-600' : 'text-gray-700 dark:text-gray-300'}`}>
                           {quest.progress}/{quest.target}

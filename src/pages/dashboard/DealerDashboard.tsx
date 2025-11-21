@@ -274,7 +274,7 @@ function DealerDashboard() {
       points: '+50 puan',
       status: 'completed',
       icon: MessageSquare,
-      avatar: '/images/avatar/AVATAR 2KADIN.svg',
+      avatar: '/images/avatar/AVATAR KADIN 2.svg',
       sentiment: 'positive',
       comment: 'Ürün harika, çok memnun kaldım!'
     },
@@ -286,7 +286,7 @@ function DealerDashboard() {
       points: '+75 puan',
       status: 'completed',
       icon: UserCheck,
-      avatar: '/images/avatar/AVATAR 3 ERKEK.svg',
+      avatar: '/images/avatar/AVATAR ERKEK 3.svg',
       sentiment: 'positive',
       comment: 'Hizmet çok hızlı, teşekkürler.'
     },
@@ -298,7 +298,7 @@ function DealerDashboard() {
       points: '+25 puan',
       status: 'completed',
       icon: Star,
-      avatar: '/images/avatar/AVATAR 1 KADIN.svg',
+      avatar: '/images/avatar/AVATAR KADIN 1.svg',
       sentiment: 'neutral',
       comment: 'Normal, beklediğim gibi.'
     },
@@ -310,7 +310,7 @@ function DealerDashboard() {
       points: '',
       status: 'pending',
       icon: AlertTriangle,
-      avatar: '/images/avatar/AVATAR 4 ERKEK.svg',
+      avatar: '/images/avatar/AVATAR ERKEK 4.svg',
       sentiment: 'negative',
       comment: 'Teslimat geç geldi, sorun yaşadım.'
     },
@@ -322,7 +322,7 @@ function DealerDashboard() {
       points: '+10 puan',
       status: 'completed',
       icon: QrCode,
-      avatar: '/images/avatar/AVATAR 5 KADIN.svg',
+      avatar: '/images/avatar/AVATAR KADIN 6.svg',
       sentiment: 'positive',
       comment: 'QR kod sistemi çok pratik!'
     }
@@ -369,11 +369,11 @@ function DealerDashboard() {
 
   // Top Customers
   const topCustomers = [
-    { id: 1, name: 'Didar Mıhçı', avatar: '/images/avatar/AVATAR 1 KADIN.svg', points: 2450, rank: 1, badge: '🏆' },
-    { id: 2, name: 'Ahmet Yılmaz', avatar: '/images/avatar/AVATAR 2 ERKEK.svg', points: 2100, rank: 2, badge: '🥈' },
-    { id: 3, name: 'Ayşe Demir', avatar: '/images/avatar/AVATAR 3 KADIN.svg', points: 1890, rank: 3, badge: '🥉' },
-    { id: 4, name: 'Mehmet Kaya', avatar: '/images/avatar/AVATAR 4 ERKEK.svg', points: 1650, rank: 4, badge: '⭐' },
-    { id: 5, name: 'Zeynep Öz', avatar: '/images/avatar/AVATAR 5 KADIN.svg', points: 1420, rank: 5, badge: '⭐' }
+    { id: 1, name: 'Didar Mıhçı', avatar: '/images/avatar/AVATAR KADIN 1.svg', points: 2450, rank: 1, badge: '🏆' },
+    { id: 2, name: 'Ahmet Yılmaz', avatar: '/images/avatar/AVATAR ERKEK 2.svg', points: 2100, rank: 2, badge: '🥈' },
+    { id: 3, name: 'Ayşe Demir', avatar: '/images/avatar/AVATAR KADIN 3.svg', points: 1890, rank: 3, badge: '🥉' },
+    { id: 4, name: 'Mehmet Kaya', avatar: '/images/avatar/AVATAR ERKEK 4.svg', points: 1650, rank: 4, badge: '⭐' },
+    { id: 5, name: 'Zeynep Öz', avatar: '/images/avatar/AVATAR KADIN 6.svg', points: 1420, rank: 5, badge: '⭐' }
   ]
 
   // Gelişmiş performans verileri (30 günlük)

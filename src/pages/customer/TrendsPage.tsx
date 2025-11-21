@@ -1,7 +1,29 @@
-import { useState } from 'react'
+import { useMemo, useState, useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
-import { Card, CardBody, Chip, Tabs, Tab, Progress, Button } from '@nextui-org/react'
-import { TrendingUp, MapPin, Star, Users, Flame, Sparkles, Coffee, ShoppingBag, Heart, Bell, BellOff, Eye, Navigation } from 'lucide-react'
+import { Card, CardBody, Chip, Button, Progress } from '@nextui-org/react'
+import {
+  Sparkles,
+  TrendingUp,
+  Shield,
+  Activity,
+  Flame,
+  Star,
+  MapPin,
+  Bell,
+  BellOff,
+  Heart,
+  Navigation,
+  Wifi,
+  Satellite,
+  Triangle,
+  Coffee,
+  ShoppingBag,
+  UtensilsCrossed,
+  Sun,
+  Moon,
+  ArrowRight
+} from 'lucide-react'
+import * as THREE from 'three'
 import Sidebar from '../../components/dashboard/Sidebar'
 import Header from '../../components/dashboard/Header'
 
@@ -9,13 +31,12 @@ interface TrendItem {
   id: string
   name: string
   category: string
-  trend: 'up' | 'down' | 'stable'
+  segment: string
   trendValue: number
   rating: number
   commentCount: number
   visitors: number
   icon: any
-  image?: string
 }
 
 interface TrackedBusiness {
@@ -33,10 +54,160 @@ interface TrackedBusiness {
   checkIns: number
 }
 
+interface CategoryTrend {
+  name: string
+  count: number
+  growth: number
+  color: string
+  gradient: string
+  icon: string
+}
+
+interface CityTrend {
+  city: string
+  count: number
+  percentage: number
+}
+
+const heroStats = [
+  { label: 'Canlı Trend Hızı', value: '+324%', caption: 'Son 24s momentum', gradient: 'from-emerald-400 via-cyan-400 to-sky-500', icon: Activity },
+  { label: 'Kozmik Bağış Hacmi', value: '2.8M₺', caption: 'Blok zincir doğrulandı', gradient: 'from-amber-300 via-orange-400 to-rose-500', icon: Flame },
+  { label: 'Veri Güven Skoru', value: '99.2', caption: 'SOC2 • L2 ZK Rollup', gradient: 'from-purple-400 via-fuchsia-500 to-pink-500', icon: Shield }
+]
+
+const trustBadges = [
+  { label: 'Zincir doğrulandı', value: '55,120 işlem', icon: Wifi },
+  { label: 'Hiper İzleme', value: '12 canlı anomali', icon: Satellite },
+  { label: 'Neo Insight', value: '6 yeni fırsat', icon: Triangle }
+]
+
+const signalFilters = [
+  { id: 'all', label: 'Tüm sinyaller', aura: 'from-emerald-400 to-sky-400' },
+  { id: 'coffee', label: 'Kafe Orbit', aura: 'from-orange-400 to-pink-500' },
+  { id: 'restaurant', label: 'Gastro Nebula', aura: 'from-purple-500 to-indigo-500' },
+  { id: 'market', label: 'Perakende Akışı', aura: 'from-cyan-400 to-blue-500' }
+]
+
+const blockchainBeacons = [
+  { title: 'Zero-Drift Ledger', desc: 'Her işlem L2 rollup zincirine 2.4sn’de işleniyor.', value: '0.002s jitter' },
+  { title: 'Aurora Shield', desc: 'Kara liste & riskli lokasyonlar otomatik izolasyonda.', value: '42 uyarı / gün' },
+  { title: 'Genesis Mirror', desc: 'Toplam bağışın %68’i gerçek zamanlı aynalanıyor.', value: '68% mirrored' }
+]
+
+const trendingCategories: CategoryTrend[] = [
+  { name: 'Kahve & Kafe', count: 456, growth: 32, color: '#f97316', gradient: 'from-white to-[#f97316]', icon: '☕' },
+  { name: 'Restoran', count: 389, growth: 28, color: '#a855f7', gradient: 'from-white to-[#a855f7]', icon: '🍽️' },
+  { name: 'Fast Food', count: 234, growth: 15, color: '#facc15', gradient: 'from-white to-[#facc15]', icon: '🍔' },
+  { name: 'Market', count: 178, growth: 12, color: '#34d399', gradient: 'from-white to-[#34d399]', icon: '🛒' },
+  { name: 'Pastane', count: 145, growth: 8, color: '#fb7185', gradient: 'from-white to-[#fb7185]', icon: '🍰' }
+]
+
+const hotTopics = [
+  { tag: '#KahveSevgisi', count: 234, growth: 45 },
+  { tag: '#YeniMekan', count: 189, growth: 38 },
+  { tag: '#LezzetDolu', count: 156, growth: 25 },
+  { tag: '#HizmetMükemmel', count: 134, growth: 18 }
+]
+
+const cityTrends: CityTrend[] = [
+  { city: 'İstanbul', count: 1250, percentage: 45 },
+  { city: 'Ankara', count: 680, percentage: 24 },
+  { city: 'İzmir', count: 520, percentage: 19 },
+  { city: 'Bursa', count: 340, percentage: 12 }
+]
+
+function NebulaCanvas({ isLight }: { isLight: boolean }) {
+  const mountRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const mount = mountRef.current
+    if (!mount) return
+
+    const scene = new THREE.Scene()
+    const camera = new THREE.PerspectiveCamera(55, mount.clientWidth / mount.clientHeight, 0.1, 100)
+    camera.position.z = 6
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true })
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
+    renderer.setSize(mount.clientWidth, mount.clientHeight)
+    mount.appendChild(renderer.domElement)
+
+    const crystal = new THREE.Mesh(
+      new THREE.IcosahedronGeometry(2.2, 2),
+      new THREE.MeshStandardMaterial({
+        color: isLight ? 0x38bdf8 : 0x7c3aed,
+        wireframe: true,
+        emissive: isLight ? 0x14b8a6 : 0x4338ca,
+        emissiveIntensity: 0.6
+      })
+    )
+    scene.add(crystal)
+
+    const ring = new THREE.Mesh(
+      new THREE.RingGeometry(2.3, 3.3, 64),
+      new THREE.MeshBasicMaterial({
+        color: isLight ? 0x22d3ee : 0xa855f7,
+        transparent: true,
+        opacity: 0.15,
+        side: THREE.DoubleSide
+      })
+    )
+    ring.rotation.x = Math.PI / 2.4
+    scene.add(ring)
+
+    const starsGeometry = new THREE.BufferGeometry()
+    const starCount = 700
+    const positions = new Float32Array(starCount * 3)
+    for (let i = 0; i < starCount * 3; i++) {
+      positions[i] = (Math.random() - 0.5) * 20
+    }
+    starsGeometry.setAttribute('position', new THREE.BufferAttribute(positions, 3))
+    const stars = new THREE.Points(
+      starsGeometry,
+      new THREE.PointsMaterial({ color: isLight ? 0x0f172a : 0xffffff, size: 0.02 })
+    )
+    scene.add(stars)
+
+    const ambient = new THREE.AmbientLight(0xffffff, isLight ? 0.8 : 0.5)
+    const keyLight = new THREE.PointLight(isLight ? 0x7dd3fc : 0x22d3ee, 1.5, 30)
+    keyLight.position.set(4, 4, 6)
+    scene.add(ambient, keyLight)
+
+    let frameId: number
+    const animate = () => {
+      frameId = requestAnimationFrame(animate)
+      crystal.rotation.x += 0.002
+      crystal.rotation.y += 0.003
+      ring.rotation.z += 0.0006
+      stars.rotation.y += 0.0004
+      renderer.render(scene, camera)
+    }
+    animate()
+
+    const handleResize = () => {
+      if (!mount) return
+      camera.aspect = mount.clientWidth / mount.clientHeight
+      camera.updateProjectionMatrix()
+      renderer.setSize(mount.clientWidth, mount.clientHeight)
+    }
+
+    window.addEventListener('resize', handleResize)
+
+    return () => {
+      cancelAnimationFrame(frameId)
+      window.removeEventListener('resize', handleResize)
+      renderer.dispose()
+      mount.removeChild(renderer.domElement)
+    }
+  }, [isLight])
+
+  return <div ref={mountRef} className="absolute inset-0 opacity-90" />
+}
+
 function TrendsPage() {
-  const [selectedTab, setSelectedTab] = useState('trends')
-  
-  // Takip edilen işletmeler
+  const [isLightTheme, setIsLightTheme] = useState(false)
+  const [activeFilter, setActiveFilter] = useState('all')
+
   const [trackedBusinesses, setTrackedBusinesses] = useState<TrackedBusiness[]>([
     {
       id: '1',
@@ -80,24 +251,19 @@ function TrendsPage() {
   ])
 
   const toggleNotifications = (id: string) => {
-    setTrackedBusinesses(prev => prev.map(b => 
-      b.id === id ? { ...b, notifications: !b.notifications } : b
-    ))
+    setTrackedBusinesses(prev => prev.map(item => (item.id === id ? { ...item, notifications: !item.notifications } : item)))
   }
 
   const toggleFollow = (id: string) => {
-    setTrackedBusinesses(prev => prev.map(b => 
-      b.id === id ? { ...b, following: !b.following } : b
-    ))
+    setTrackedBusinesses(prev => prev.map(item => (item.id === id ? { ...item, following: !item.following } : item)))
   }
 
-  // Mock data
   const trendingBusinesses: TrendItem[] = [
     {
       id: '1',
       name: 'Starbucks Kadıköy',
       category: 'Kafe',
-      trend: 'up',
+      segment: 'coffee',
       trendValue: 45,
       rating: 4.8,
       commentCount: 234,
@@ -108,467 +274,397 @@ function TrendsPage() {
       id: '2',
       name: 'Mado Beyoğlu',
       category: 'Restoran',
-      trend: 'up',
+      segment: 'restaurant',
       trendValue: 38,
       rating: 4.6,
       commentCount: 189,
       visitors: 980,
-      icon: Coffee
+      icon: UtensilsCrossed
     },
     {
       id: '3',
       name: 'CarrefourSA Nişantaşı',
       category: 'Market',
-      trend: 'up',
+      segment: 'market',
       trendValue: 25,
       rating: 4.5,
       commentCount: 156,
       visitors: 750,
       icon: ShoppingBag
+    },
+    {
+      id: '4',
+      name: 'Espressolab Moda',
+      category: 'Kafe',
+      segment: 'coffee',
+      trendValue: 29,
+      rating: 4.7,
+      commentCount: 168,
+      visitors: 910,
+      icon: Coffee
+    },
+    {
+      id: '5',
+      name: 'Numnum Kanyon',
+      category: 'Restoran',
+      segment: 'restaurant',
+      trendValue: 33,
+      rating: 4.6,
+      commentCount: 142,
+      visitors: 830,
+      icon: UtensilsCrossed
+    },
+    {
+      id: '6',
+      name: 'MacroCenter Etiler',
+      category: 'Market',
+      segment: 'market',
+      trendValue: 22,
+      rating: 4.4,
+      commentCount: 121,
+      visitors: 702,
+      icon: ShoppingBag
     }
   ]
 
-  const trendingCategories = [
-    { name: 'Kahve & Kafe', count: 456, growth: 32, color: '#92400E', icon: '☕' },
-    { name: 'Restoran', count: 389, growth: 28, color: '#DC2626', icon: '🍽️' },
-    { name: 'Fast Food', count: 234, growth: 15, color: '#F59E0B', icon: '🍔' },
-    { name: 'Market', count: 178, growth: 12, color: '#10B981', icon: '🛒' },
-    { name: 'Pastane', count: 145, growth: 8, color: '#EC4899', icon: '🍰' }
-  ]
-
-  const risingStars = [
-    { name: 'Ali Yılmaz', avatar: '👨', points: 2450, growth: 156, badge: 'Ahenk' },
-    { name: 'Ayşe Demir', avatar: '👩', points: 2180, growth: 142, badge: 'Parıltı' },
-    { name: 'Mehmet Kaya', avatar: '👨', points: 1950, growth: 128, badge: 'Parıltı' }
-  ]
-
-  const hotTopics = [
-    { tag: '#KahveSevgisi', count: 234, growth: 45 },
-    { tag: '#YeniMekan', count: 189, growth: 38 },
-    { tag: '#LezzetDolu', count: 156, growth: 25 },
-    { tag: '#HizmetMükemmel', count: 134, growth: 18 }
-  ]
-
-  const cityTrends = [
-    { city: 'İstanbul', count: 1250, percentage: 45 },
-    { city: 'Ankara', count: 680, percentage: 24 },
-    { city: 'İzmir', count: 520, percentage: 19 },
-    { city: 'Bursa', count: 340, percentage: 12 }
-  ]
+  const filteredSignals = useMemo(() => {
+    if (activeFilter === 'all') return trendingBusinesses
+    return trendingBusinesses.filter(item => item.segment === activeFilter)
+  }, [activeFilter, trendingBusinesses])
 
   return (
-    <div className="flex h-screen bg-gray-50 dark:bg-gray-900">
+    <div className={`neo-theme ${isLightTheme ? 'neo-light' : 'neo-dark'} flex min-h-screen ${isLightTheme ? 'bg-slate-50 text-slate-900' : 'bg-[#03040c] text-white'}`}>
       <Sidebar userType="customer" />
-      
       <div className="flex-1 flex flex-col overflow-hidden">
-        <Header 
-          title="📈 Analiz & Takip" 
-          subtitle="Trendleri keşfet, favori işletmelerini takip et"
-          userType="customer" 
+        <Header
+          title="🌌 Trend Nebulası"
+          subtitle="NeoCharity Engine, bağış zincirindeki en parlak momentumları izliyor."
+          userType="customer"
         />
-        
-        <main className="flex-1 overflow-y-auto p-6">
-          <div className="max-w-7xl mx-auto space-y-6">
-            
-            {/* Stats */}
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-              <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-                <Card className="bg-gradient-to-br from-orange-500 to-red-500">
-                  <CardBody className="p-6">
-                    <div className="flex items-center justify-between text-white">
-                      <div>
-                        <p className="text-sm opacity-90">Trend İşletme</p>
-                        <p className="text-4xl font-bold">256</p>
-                        <p className="text-sm">Aktif</p>
-                      </div>
-                      <Flame className="w-16 h-16 opacity-20" />
-                    </div>
-                  </CardBody>
-                </Card>
-              </motion.div>
 
-              <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}>
-                <Card className="bg-gradient-to-br from-purple-500 to-pink-500">
-                  <CardBody className="p-6">
-                    <div className="flex items-center justify-between text-white">
-                      <div>
-                        <p className="text-sm opacity-90">Popüler Kategori</p>
-                        <p className="text-4xl font-bold">5</p>
-                        <p className="text-sm">Kategori</p>
-                      </div>
-                      <TrendingUp className="w-16 h-16 opacity-20" />
-                    </div>
-                  </CardBody>
-                </Card>
-              </motion.div>
-
-              <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
-                <Card className="bg-gradient-to-br from-blue-500 to-cyan-500">
-                  <CardBody className="p-6">
-                    <div className="flex items-center justify-between text-white">
-                      <div>
-                        <p className="text-sm opacity-90">Yükselen</p>
-                        <p className="text-4xl font-bold">12</p>
-                        <p className="text-sm">Kullanıcı</p>
-                      </div>
-                      <Users className="w-16 h-16 opacity-20" />
-                    </div>
-                  </CardBody>
-                </Card>
-              </motion.div>
-
-              <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}>
-                <Card className="bg-gradient-to-br from-green-500 to-emerald-500">
-                  <CardBody className="p-6">
-                    <div className="flex items-center justify-between text-white">
-                      <div>
-                        <p className="text-sm opacity-90">Hot Topic</p>
-                        <p className="text-4xl font-bold">18</p>
-                        <p className="text-sm">Etiket</p>
-                      </div>
-                      <Sparkles className="w-16 h-16 opacity-20" />
-                    </div>
-                  </CardBody>
-                </Card>
-              </motion.div>
+        <main className="relative flex-1 overflow-y-auto">
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(56,189,248,0.12),transparent_60%)]" />
+          <NebulaCanvas isLight={isLightTheme} />
+          <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <p className="text-sm uppercase tracking-[0.4em] text-white/60">NeoCharity Engine</p>
+                <h1 className="text-4xl md:text-5xl font-black bg-gradient-to-r from-amber-200 via-white to-emerald-200 text-transparent bg-clip-text drop-shadow-[0_15px_35px_rgba(250,204,21,0.25)]">
+                  Galaktik Trend Radar
+                </h1>
+              </div>
+              <div className="flex items-center gap-3">
+                <Button
+                  variant="bordered"
+                  className="border-white/20 text-white backdrop-blur-md"
+                  onPress={() => setIsLightTheme(prev => !prev)}
+                  startContent={isLightTheme ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+                >
+                  {isLightTheme ? 'Aydınlık Rejim' : 'Karanlık Kozmos'}
+                </Button>
+                <Button className="bg-gradient-to-r from-yellow-400 via-orange-400 to-pink-500 text-black font-semibold shadow-[0_15px_60px_rgba(251,191,36,0.35)]">
+                  NeoTrend raporunu indir
+                </Button>
+              </div>
             </div>
 
-            {/* Tabs */}
-            <Card>
-              <CardBody className="p-4">
-                <Tabs
-                  selectedKey={selectedTab}
-                  onSelectionChange={(key) => setSelectedTab(key as string)}
-                  variant="underlined"
-                  classNames={{
-                    tabList: "gap-6",
-                    cursor: "bg-gradient-to-r from-purple-500 to-pink-500"
-                  }}
-                >
-                  <Tab key="trends" title="🔥 Trendler" />
-                  <Tab key="tracking" title="💝 Takip Ettiklerim" />
-                  <Tab key="categories" title="📊 Kategoriler" />
-                  <Tab key="cities" title="🌍 Şehirler" />
-                </Tabs>
-              </CardBody>
-            </Card>
+            <section className="relative overflow-hidden rounded-[36px] border border-white/10 bg-gradient-to-br from-slate-900/70 via-slate-950/70 to-indigo-950/60 shadow-[0_35px_120px_rgba(2,6,23,0.65)]">
+              <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(248,250,252,0.08),transparent_60%)] pointer-events-none" />
+              <div className="relative z-10 grid gap-10 lg:grid-cols-[1.2fr_0.8fr] p-8 md:p-12">
+                <div className="space-y-6">
+                  <p className="text-lg text-white/70 max-w-2xl">
+                    Karanlık temalı panomuz; bağış istatistikleri, zincir onayları ve şehir bazlı mikrodalgaları bir arada sunar.
+                    Her kart cam yüzeyde süzülür, hover olduğunda hafifçe yükselir.
+                  </p>
+                  <div className="grid gap-4 md:grid-cols-3">
+                    {heroStats.map(stat => {
+                      const Icon = stat.icon
+                      return (
+                        <motion.div key={stat.label} whileHover={{ y: -6 }} transition={{ type: 'spring', stiffness: 200 }}>
+                          <Card className="bg-white/5 border border-white/10 backdrop-blur-2xl">
+                            <CardBody className="p-5 space-y-2">
+                              <div className={`w-10 h-10 rounded-2xl bg-gradient-to-br ${stat.gradient} flex items-center justify-center text-slate-900`}>
+                                <Icon className="w-4 h-4" />
+                              </div>
+                              <p className="text-sm text-white/70">{stat.label}</p>
+                              <p className="text-3xl font-black">{stat.value}</p>
+                              <p className="text-xs text-white/50">{stat.caption}</p>
+                            </CardBody>
+                          </Card>
+                        </motion.div>
+                      )
+                    })}
+                  </div>
+                </div>
 
-            {/* Content */}
-            {selectedTab === 'trends' && (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {trendingBusinesses.map((business, index) => (
-                  <motion.div
-                    key={business.id}
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ delay: index * 0.1 }}
-                  >
-                    <Card className="hover:shadow-xl transition-all">
-                      <CardBody className="p-6">
-                        <div className="flex items-start justify-between mb-4">
-                          <div className="w-16 h-16 bg-gradient-to-br from-orange-500 to-red-500 rounded-full flex items-center justify-center">
-                            <business.icon className="w-8 h-8 text-white" />
-                          </div>
-                          <Chip
-                            size="sm"
-                            className="bg-gradient-to-r from-red-500 to-orange-500 text-white font-bold"
-                            startContent={<TrendingUp className="w-3 h-3" />}
-                          >
-                            +{business.trendValue}%
-                          </Chip>
-                        </div>
-
-                        <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-2">
-                          {business.name}
-                        </h3>
-                        
-                        <Chip size="sm" variant="flat" className="mb-4">
-                          {business.category}
-                        </Chip>
-
-                        <div className="space-y-2">
-                          <div className="flex items-center justify-between text-sm">
-                            <span className="text-gray-600 dark:text-gray-400">Puan</span>
-                            <div className="flex items-center space-x-1">
-                              <Star className="w-4 h-4 text-yellow-500 fill-yellow-500" />
-                              <span className="font-bold">{business.rating}</span>
+                <div className="relative rounded-3xl border border-white/10 bg-black/40 p-6 backdrop-blur-3xl space-y-5">
+                  <p className="text-sm uppercase tracking-[0.3em] text-white/60">Blockchain güven beacons</p>
+                  <div className="space-y-4">
+                    {trustBadges.map(item => {
+                      const Icon = item.icon
+                      return (
+                        <div key={item.label} className="flex items-center justify-between border border-white/10 rounded-2xl px-4 py-3 bg-white/5">
+                          <div className="flex items-center gap-3">
+                            <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center">
+                              <Icon className="w-4 h-4 text-emerald-300" />
+                            </div>
+                            <div>
+                              <p className="text-sm text-white/70">{item.label}</p>
+                              <p className="text-lg font-semibold text-white">{item.value}</p>
                             </div>
                           </div>
-                          <div className="flex items-center justify-between text-sm">
-                            <span className="text-gray-600 dark:text-gray-400">Yorum</span>
-                            <span className="font-bold">{business.commentCount}</span>
-                          </div>
-                          <div className="flex items-center justify-between text-sm">
-                            <span className="text-gray-600 dark:text-gray-400">Ziyaretçi</span>
-                            <span className="font-bold">{business.visitors}</span>
-                          </div>
+                          <ArrowRight className="w-4 h-4 text-white/60" />
                         </div>
-                      </CardBody>
-                    </Card>
-                  </motion.div>
-                ))}
+                      )
+                    })}
+                  </div>
+                </div>
               </div>
-            )}
+            </section>
 
-            {selectedTab === 'tracking' && (
-              <div className="space-y-4">
-                {trackedBusinesses.map((business, index) => (
-                  <motion.div
-                    key={business.id}
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: index * 0.1 }}
-                  >
-                    <Card className="hover:shadow-lg transition-all">
-                      <CardBody className="p-6">
-                        <div className="flex items-center justify-between">
-                          <div className="flex items-center gap-4 flex-1">
-                            <div className="w-16 h-16 bg-gradient-to-br from-blue-500 to-purple-500 rounded-xl flex items-center justify-center text-3xl">
+            <section className="space-y-6">
+              <div className="flex flex-wrap items-center justify-between gap-4">
+                <div>
+                  <p className="text-sm text-white/60">Kozmik filtreler</p>
+                  <h2 className="text-2xl font-semibold">Gerçek zamanlı trend sinyalleri</h2>
+                </div>
+                <div className="flex flex-wrap gap-3">
+                  {signalFilters.map(filter => (
+                    <Chip
+                      key={filter.id}
+                      variant="flat"
+                      className={`px-4 py-1 text-sm cursor-pointer border border-white/10 transition-all backdrop-blur-md ${
+                        activeFilter === filter.id ? 'text-black bg-gradient-to-r ' + filter.aura : 'text-white/70 bg-white/5'
+                      }`}
+                      onClick={() => setActiveFilter(filter.id)}
+                    >
+                      {filter.label}
+                    </Chip>
+                  ))}
+                </div>
+              </div>
+
+              <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+                {filteredSignals.map((business, index) => {
+                  const Icon = business.icon
+                  return (
+                    <motion.div
+                      key={business.id}
+                      initial={{ opacity: 0, y: 20 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: index * 0.08 }}
+                      whileHover={{ y: -8, scale: 1.01 }}
+                      className="group"
+                    >
+                      <Card className="h-full bg-black/40 border border-white/10 backdrop-blur-2xl shadow-[0_25px_80px_rgba(2,6,23,0.55)]">
+                        <CardBody className="p-6 space-y-5">
+                          <div className="flex items-start justify-between">
+                            <div className="w-14 h-14 rounded-2xl bg-white/10 flex items-center justify-center text-xl group-hover:shadow-[0_10px_40px_rgba(248,250,252,0.15)] transition">
+                              <Icon className="w-6 h-6 text-white" />
+                            </div>
+                            <Chip
+                              size="sm"
+                              className="bg-gradient-to-r from-green-400 to-emerald-500 text-black font-semibold"
+                              startContent={<TrendingUp className="w-3 h-3" />}
+                            >
+                              +{business.trendValue}%
+                            </Chip>
+                          </div>
+                          <div>
+                            <h3 className="text-xl font-bold">{business.name}</h3>
+                            <p className="text-sm text-white/60">{business.category}</p>
+                          </div>
+                          <div className="space-y-3 text-sm">
+                            <div className="flex items-center justify-between text-white/70">
+                              <span>Puan</span>
+                              <span className="font-semibold flex items-center gap-1">
+                                <Star className="w-4 h-4 text-yellow-400 fill-yellow-400" />
+                                {business.rating}
+                              </span>
+                            </div>
+                            <div className="flex items-center justify-between text-white/70">
+                              <span>Yorum</span>
+                              <span className="font-semibold">{business.commentCount}</span>
+                            </div>
+                            <div className="flex items-center justify-between text-white/70">
+                              <span>Ziyaretçi</span>
+                              <span className="font-semibold">{business.visitors}</span>
+                            </div>
+                          </div>
+                        </CardBody>
+                      </Card>
+                    </motion.div>
+                  )
+                })}
+              </div>
+            </section>
+
+            <section className="grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
+              <Card className="bg-black/40 border border-white/10 backdrop-blur-2xl">
+                <CardBody className="p-6 space-y-6">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <p className="text-sm text-white/60">Watchlist</p>
+                      <h3 className="text-2xl font-semibold">Takip ettiğin işletmeler</h3>
+                    </div>
+                    <Button variant="bordered" className="border-white/15 text-white/80">Yeni işletme ekle</Button>
+                  </div>
+
+                  <div className="space-y-4">
+                    {trackedBusinesses.map((business, index) => (
+                      <motion.div key={business.id} initial={{ opacity: 0, x: -15 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: index * 0.08 }}>
+                        <div className="rounded-3xl border border-white/10 p-4 bg-white/5 flex flex-wrap items-center gap-4">
+                          <div className="flex items-center gap-4 flex-1 min-w-[220px]">
+                            <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-violet-500/40 to-sky-500/40 flex items-center justify-center text-2xl">
                               {business.category === 'Kafe' ? '☕' : business.category === 'Restoran' ? '🍽️' : '🛒'}
                             </div>
-                            
-                            <div className="flex-1">
-                              <div className="flex items-center gap-2 mb-1">
-                                <h3 className="text-lg font-bold text-gray-900 dark:text-white">
-                                  {business.name}
-                                </h3>
+                            <div>
+                              <div className="flex items-center gap-2">
+                                <h4 className="font-semibold">{business.name}</h4>
                                 {business.hasNewUpdate && (
-                                  <Chip size="sm" className="bg-gradient-to-r from-red-500 to-orange-500 text-white">
+                                  <Chip size="sm" className="bg-gradient-to-r from-yellow-400 to-rose-500 text-black font-semibold">
                                     YENİ
                                   </Chip>
                                 )}
                               </div>
-                              
-                              <div className="flex items-center gap-3 text-sm text-gray-600 dark:text-gray-400">
-                                <div className="flex items-center gap-1">
-                                  <MapPin className="w-4 h-4" />
-                                  {business.distance}
-                                </div>
-                                <div className="flex items-center gap-1">
-                                  <Star className="w-4 h-4 text-yellow-500 fill-yellow-500" />
-                                  {business.rating}
-                                </div>
-                                <div className="flex items-center gap-1">
-                                  <Eye className="w-4 h-4" />
-                                  {business.checkIns} check-in
-                                </div>
-                              </div>
-                              
-                              {business.campaign && (
-                                <div className="mt-2">
-                                  <Chip size="sm" variant="flat" color="success" startContent={<Sparkles className="w-3 h-3" />}>
-                                    {business.campaign}
-                                  </Chip>
-                                </div>
-                              )}
-                              
-                              {business.discount && (
-                                <div className="mt-2">
-                                  <Chip size="sm" className="bg-gradient-to-r from-orange-500 to-red-500 text-white">
-                                    %{business.discount} İndirim
-                                  </Chip>
-                                </div>
-                              )}
+                              <p className="text-sm text-white/60 flex items-center gap-2">
+                                <MapPin className="w-4 h-4" />
+                                {business.location} · {business.distance}
+                              </p>
                             </div>
                           </div>
-                          
-                          <div className="flex flex-col gap-2">
+                          <div className="flex items-center gap-3 text-sm text-white/70">
+                            <span className="flex items-center gap-1">
+                              <Star className="w-4 h-4 text-yellow-400 fill-yellow-400" />
+                              {business.rating}
+                            </span>
+                            <span>{business.checkIns} check-in</span>
+                          </div>
+                          <div className="flex items-center gap-2">
                             <Button
                               isIconOnly
-                              variant={business.notifications ? "solid" : "flat"}
-                              color={business.notifications ? "warning" : "default"}
+                              variant={business.notifications ? 'solid' : 'bordered'}
+                              color={business.notifications ? 'warning' : 'default'}
                               onClick={() => toggleNotifications(business.id)}
                             >
                               {business.notifications ? <Bell className="w-4 h-4" /> : <BellOff className="w-4 h-4" />}
                             </Button>
                             <Button
                               isIconOnly
-                              variant={business.following ? "solid" : "flat"}
-                              color={business.following ? "danger" : "default"}
+                              variant={business.following ? 'solid' : 'bordered'}
+                              color={business.following ? 'danger' : 'default'}
                               onClick={() => toggleFollow(business.id)}
                             >
                               <Heart className={`w-4 h-4 ${business.following ? 'fill-current' : ''}`} />
                             </Button>
-                            <Button
-                              isIconOnly
-                              variant="flat"
-                              color="primary"
-                            >
+                            <Button isIconOnly variant="bordered" className="border-white/20 text-white">
                               <Navigation className="w-4 h-4" />
                             </Button>
                           </div>
                         </div>
-                      </CardBody>
-                    </Card>
-                  </motion.div>
-                ))}
-              </div>
-            )}
+                      </motion.div>
+                    ))}
+                  </div>
+                </CardBody>
+              </Card>
 
-            {selectedTab === 'categories' && (
-              <div className="space-y-4">
-                {trendingCategories.map((cat, index) => (
-                  <motion.div
-                    key={cat.name}
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: index * 0.1 }}
-                  >
-                    <Card>
-                      <CardBody className="p-6">
-                        <div className="flex items-center space-x-4">
-                          <div 
-                            className="w-16 h-16 rounded-full flex items-center justify-center text-3xl"
-                            style={{ backgroundColor: cat.color + '20' }}
-                          >
-                            {cat.icon}
-                          </div>
-                          <div className="flex-1">
-                            <div className="flex items-center justify-between mb-2">
-                              <h3 className="text-lg font-bold text-gray-900 dark:text-white">
-                                {cat.name}
-                              </h3>
-                              <Chip
-                                size="sm"
-                                color="success"
-                                variant="flat"
-                                startContent={<TrendingUp className="w-3 h-3" />}
-                              >
-                                +{cat.growth}%
-                              </Chip>
-                            </div>
-                            <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">
-                              {cat.count} yorum yapıldı
-                            </p>
-                            <Progress
-                              value={(cat.count / 500) * 100}
-                              className="h-2"
-                              classNames={{
-                                indicator: `bg-gradient-to-r from-purple-500 to-pink-500`
-                              }}
-                            />
-                          </div>
-                        </div>
-                      </CardBody>
-                    </Card>
-                  </motion.div>
-                ))}
-              </div>
-            )}
-
-            {selectedTab === 'users' && (
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                {risingStars.map((user, index) => (
-                  <motion.div
-                    key={user.name}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: index * 0.1 }}
-                  >
-                    <Card className="hover:shadow-xl transition-all">
-                      <CardBody className="p-6 text-center">
-                        <div className="w-20 h-20 mx-auto bg-gradient-to-br from-purple-500 to-pink-500 rounded-full flex items-center justify-center text-5xl mb-4">
-                          {user.avatar}
-                        </div>
-                        <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-2">
-                          {user.name}
-                        </h3>
-                        <Chip size="sm" color="secondary" variant="flat" className="mb-4">
-                          {user.badge} Ligi
-                        </Chip>
-                        <div className="space-y-2">
-                          <div className="flex items-center justify-between">
-                            <span className="text-sm text-gray-600 dark:text-gray-400">Puan</span>
-                            <span className="font-bold">{user.points}</span>
-                          </div>
-                          <div className="flex items-center justify-between">
-                            <span className="text-sm text-gray-600 dark:text-gray-400">Artış</span>
-                            <Chip size="sm" color="success" variant="flat">
-                              +{user.growth}
-                            </Chip>
-                          </div>
-                        </div>
-                      </CardBody>
-                    </Card>
-                  </motion.div>
-                ))}
-              </div>
-            )}
-
-            {selectedTab === 'topics' && (
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {hotTopics.map((topic, index) => (
-                  <motion.div
-                    key={topic.tag}
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ delay: index * 0.1 }}
-                  >
-                    <Card className="hover:shadow-lg transition-all">
-                      <CardBody className="p-6">
+              <Card className="bg-black/40 border border-white/10 backdrop-blur-2xl">
+                <CardBody className="p-6 space-y-5">
+                  <p className="text-sm text-white/60">Kozmik kategori dalgaları</p>
+                  <div className="space-y-4">
+                    {trendingCategories.map(cat => (
+                      <div key={cat.name} className="rounded-2xl border border-white/10 p-4 bg-white/5 space-y-3">
                         <div className="flex items-center justify-between">
-                          <div>
-                            <h3 className="text-xl font-bold text-purple-600 dark:text-purple-400 mb-2">
-                              {topic.tag}
-                            </h3>
-                            <p className="text-sm text-gray-600 dark:text-gray-400">
-                              {topic.count} yorumda kullanıldı
-                            </p>
+                          <div className="flex items-center gap-3">
+                            <div className="w-12 h-12 rounded-full flex items-center justify-center text-2xl" style={{ backgroundColor: `${cat.color}22` }}>
+                              {cat.icon}
+                            </div>
+                            <div>
+                              <p className="font-semibold">{cat.name}</p>
+                              <p className="text-xs text-white/60">{cat.count} yorum</p>
+                            </div>
                           </div>
-                          <Chip
-                            size="lg"
-                            className="bg-gradient-to-r from-green-500 to-emerald-500 text-white font-bold"
-                            startContent={<Flame className="w-4 h-4" />}
-                          >
-                            +{topic.growth}%
-                          </Chip>
+                          <Chip size="sm" className="bg-gradient-to-r from-green-400 to-emerald-500 text-black font-semibold">+{cat.growth}%</Chip>
                         </div>
-                      </CardBody>
-                    </Card>
-                  </motion.div>
-                ))}
-              </div>
-            )}
+                        <Progress
+                          value={(cat.count / 500) * 100}
+                          classNames={{
+                            indicator: `bg-gradient-to-r ${cat.gradient}`
+                          }}
+                        />
+                      </div>
+                    ))}
+                  </div>
+                </CardBody>
+              </Card>
+            </section>
 
-            {selectedTab === 'cities' && (
-              <div className="space-y-4">
-                {cityTrends.map((city, index) => (
-                  <motion.div
-                    key={city.city}
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: index * 0.1 }}
-                  >
-                    <Card>
-                      <CardBody className="p-6">
-                        <div className="flex items-center justify-between mb-3">
-                          <div className="flex items-center space-x-3">
-                            <MapPin className="w-6 h-6 text-red-500" />
-                            <h3 className="text-lg font-bold text-gray-900 dark:text-white">
-                              {city.city}
-                            </h3>
+            <section className="grid gap-6 lg:grid-cols-2">
+              <Card className="bg-black/40 border border-white/10 backdrop-blur-2xl">
+                <CardBody className="p-6 space-y-4">
+                  <div className="flex items-center justify-between">
+                    <h3 className="text-xl font-semibold">Şehir Nabızları</h3>
+                    <Button variant="bordered" className="border-white/20 text-white/80" size="sm">
+                      Şehir arşivini aç
+                    </Button>
+                  </div>
+                  <div className="space-y-4">
+                    {cityTrends.map((city, index) => (
+                      <motion.div key={city.city} initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: index * 0.05 }}>
+                        <div className="flex items-center justify-between mb-2">
+                          <div className="flex items-center gap-3">
+                            <MapPin className="w-5 h-5 text-emerald-300" />
+                            <p className="font-semibold">{city.city}</p>
                           </div>
-                          <div className="text-right">
-                            <p className="text-2xl font-bold text-purple-600">{city.count}</p>
-                            <p className="text-xs text-gray-600 dark:text-gray-400">yorum</p>
-                          </div>
+                          <p className="text-sm text-white/60">{city.count} yorum</p>
                         </div>
                         <Progress
                           value={city.percentage}
-                          className="h-3"
+                          className="h-2"
                           classNames={{
-                            indicator: "bg-gradient-to-r from-blue-500 to-purple-500"
+                            indicator: 'bg-gradient-to-r from-emerald-400 via-cyan-400 to-blue-500'
                           }}
                         />
-                        <p className="text-sm text-gray-600 dark:text-gray-400 mt-2">
-                          Toplam yorumların %{city.percentage}'i
-                        </p>
-                      </CardBody>
-                    </Card>
-                  </motion.div>
-                ))}
-              </div>
-            )}
+                        <p className="text-xs text-white/50 mt-1">Toplam yorumların %{city.percentage}'i</p>
+                      </motion.div>
+                    ))}
+                  </div>
+                </CardBody>
+              </Card>
+
+              <Card className="bg-black/40 border border-white/10 backdrop-blur-2xl">
+                <CardBody className="p-6 space-y-4">
+                  <div className="flex items-center justify-between">
+                    <h3 className="text-xl font-semibold">Blokzincir güven akışı</h3>
+                    <Button variant="bordered" className="border-white/20 text-white/80" size="sm">
+                      Manifesto
+                    </Button>
+                  </div>
+                  <div className="space-y-4">
+                    {blockchainBeacons.map(item => (
+                      <div key={item.title} className="rounded-2xl border border-white/10 p-4 bg-white/5">
+                        <div className="flex items-center justify-between">
+                          <p className="text-lg font-semibold">{item.title}</p>
+                          <Chip size="sm" className="bg-white/10 text-white/70">{item.value}</Chip>
+                        </div>
+                        <p className="text-sm text-white/60 mt-1">{item.desc}</p>
+                      </div>
+                    ))}
+                  </div>
+                  <div className="flex flex-wrap gap-3">
+                    {hotTopics.map(topic => (
+                      <Chip
+                        key={topic.tag}
+                        className="bg-gradient-to-r from-emerald-400/20 to-blue-500/20 border border-white/10 text-white flex items-center gap-2"
+                      >
+                        {topic.tag}
+                        <span className="text-xs text-emerald-300 font-semibold">+{topic.growth}%</span>
+                      </Chip>
+                    ))}
+                  </div>
+                </CardBody>
+              </Card>
+            </section>
           </div>
         </main>
       </div>
@@ -577,4 +673,3 @@ function TrendsPage() {
 }
 
 export default TrendsPage
-

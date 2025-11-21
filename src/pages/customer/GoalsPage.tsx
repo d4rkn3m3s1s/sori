@@ -4,6 +4,7 @@ import { Card, CardBody, Progress, Button, Chip, Modal, ModalContent, ModalHeade
 import { Target, TrendingUp, Calendar, Award, CheckCircle, Plus, Edit2, Trash2, Star, Flame, MessageSquare, Trophy } from 'lucide-react'
 import Sidebar from '../../components/dashboard/Sidebar'
 import Header from '../../components/dashboard/Header'
+import { NeoCharityWrapper, AuroraScene } from '../../components/ui/NeoCharityWrapper'
 
 interface Goal {
   id: string
@@ -146,10 +147,11 @@ function GoalsPage() {
   }
 
   return (
-    <div className="flex h-screen bg-gray-50 dark:bg-gray-900">
+    <NeoCharityWrapper>
+      <AuroraScene />
       <Sidebar userType="customer" />
       
-      <div className="flex-1 flex flex-col overflow-hidden">
+      <div className="flex-1 flex flex-col overflow-hidden relative z-10">
         <Header 
           title="🎯 Hedeflerim" 
           subtitle="Hedeflerini belirle, ilerlemeni takip et, ödüllerini kazan"
@@ -475,7 +477,7 @@ function GoalsPage() {
           </ModalFooter>
         </ModalContent>
       </Modal>
-    </div>
+    </NeoCharityWrapper>
   )
 }
 

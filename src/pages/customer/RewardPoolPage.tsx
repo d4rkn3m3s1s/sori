@@ -17,6 +17,7 @@ import {
 } from 'lucide-react'
 import Sidebar from '../../components/dashboard/Sidebar'
 import Header from '../../components/dashboard/Header'
+import { NeoCharityWrapper, AuroraScene } from '../../components/ui/NeoCharityWrapper'
 
 interface Prize {
   id: string
@@ -81,7 +82,7 @@ function RewardPoolPage() {
   const [isDrawing, setIsDrawing] = useState(false)
   const [drawProgress, setDrawProgress] = useState(0)
   const [wonPrize, setWonPrize] = useState<Prize | null>(null)
-  const [activeTab, setActiveTab] = useState('prizes')
+  const [activeTab, setActiveTab] = useState('surprise-boxes')
   const [selectedCategory, setSelectedCategory] = useState<string>('all')
 
   // User stats
@@ -178,7 +179,7 @@ function RewardPoolPage() {
       maxPoints: 999,
       tickets: 0,
       tierName: 'Başlangıç',
-      color: 'from-gray-400 to-gray-600',
+      color: 'from-gray-600 to-gray-700',
       icon: Star,
       benefits: ['Henüz çekiliş hakkın yok'],
       winBonus: 0
@@ -188,7 +189,7 @@ function RewardPoolPage() {
       maxPoints: 2499,
       tickets: 5,
       tierName: 'Bronz',
-      color: 'from-orange-400 to-orange-600',
+      color: 'from-slate-700 to-slate-800',
       icon: Award,
       benefits: ['5 Çekiliş Bileti', 'Aylık Çekiliş Hakkı'],
       winBonus: 10
@@ -198,7 +199,7 @@ function RewardPoolPage() {
       maxPoints: 4999,
       tickets: 12,
       tierName: 'Gümüş',
-      color: 'from-gray-300 to-gray-500',
+      color: 'from-blue-800 to-indigo-900',
       icon: Trophy,
       benefits: ['12 Çekiliş Bileti', '+%20 Kazanma Şansı'],
       winBonus: 20
@@ -208,7 +209,7 @@ function RewardPoolPage() {
       maxPoints: 9999,
       tickets: 25,
       tierName: 'Altın',
-      color: 'from-yellow-400 to-yellow-600',
+      color: 'from-indigo-700 to-indigo-800',
       icon: Crown,
       benefits: ['25 Çekiliş Bileti', '+%50 Kazanma Şansı', 'Öncelikli Ödüller'],
       winBonus: 50
@@ -218,7 +219,7 @@ function RewardPoolPage() {
       maxPoints: null,
       tickets: 50,
       tierName: 'Elmas',
-      color: 'from-cyan-400 via-blue-500 to-purple-600',
+      color: 'from-slate-700 to-slate-800',
       icon: Sparkles,
       benefits: ['50 Çekiliş Bileti', '+%100 Kazanma Şansı', 'Özel Ödüller', 'VIP İlk Hak'],
       winBonus: 100
@@ -367,7 +368,7 @@ function RewardPoolPage() {
   const getRarityColor = (rarity: string) => {
     switch (rarity) {
       case 'legendary': return 'from-yellow-400 via-orange-500 to-red-600'
-      case 'epic': return 'from-purple-400 via-pink-500 to-purple-600'
+      case 'epic': return 'from-indigo-400 via-blue-500 to-indigo-600'
       case 'rare': return 'from-blue-400 to-cyan-500'
       default: return 'from-gray-400 to-gray-600'
     }
@@ -477,18 +478,19 @@ function RewardPoolPage() {
   ]
 
   return (
-    <div className="flex h-screen bg-gradient-to-br from-slate-50 to-slate-100 dark:from-slate-900 dark:to-slate-800">
+    <NeoCharityWrapper>
+      <AuroraScene />
       <Sidebar userType="customer" />
       
-      <div className="flex-1 flex flex-col overflow-hidden">
+      <div className="flex-1 flex flex-col overflow-hidden relative z-10">
         <Header 
           title="🎁 Ödül Havuzu" 
           subtitle="Puanlarını kullan, büyük ödüller kazan!"
           userType="customer" 
         />
         
-        <main className="flex-1 overflow-y-auto p-3 sm:p-4 md:p-6">
-          <div className="max-w-7xl mx-auto space-y-6">
+        <main className="flex-1 overflow-y-auto p-3 sm:p-4 md:p-6 relative">
+          <div className="max-w-7xl mx-auto space-y-6 relative z-10">
             {/* Back Button */}
             <motion.div
               initial={{ opacity: 0, x: -20 }}
@@ -508,7 +510,7 @@ function RewardPoolPage() {
               initial={{ opacity: 0, y: -20 }}
               animate={{ opacity: 1, y: 0 }}
             >
-              <Card className="bg-gradient-to-r from-orange-500 via-red-500 to-pink-500">
+              <Card className="bg-gradient-to-r from-gray-800 via-slate-800 to-gray-900 border border-white/10">
                 <CardBody className="p-4">
                   <div className="flex items-center justify-between flex-wrap gap-4">
                     <div className="flex items-center gap-3">
@@ -548,7 +550,7 @@ function RewardPoolPage() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
             >
-              <Card className="bg-gradient-to-r from-purple-500 via-pink-500 to-orange-500 overflow-hidden relative">
+              <Card className="bg-gradient-to-r from-slate-800 via-slate-700 to-indigo-900 overflow-hidden relative border border-white/10 shadow-2xl">
                 <div className="absolute inset-0 opacity-10" style={{
                   backgroundImage: `repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(255,255,255,0.1) 10px, rgba(255,255,255,0.1) 20px)`
                 }}></div>
@@ -613,12 +615,12 @@ function RewardPoolPage() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.1 }}
               >
-                <Card className="bg-gradient-to-br from-blue-500 to-cyan-500">
+                <Card className="bg-gradient-to-br from-slate-800 to-gray-900 border border-white/10">
                   <CardBody className="p-4 md:p-6">
                     <div className="flex flex-col space-y-2">
-                      <Zap className="w-8 h-8 md:w-10 md:h-10 text-white opacity-90" />
+                      <Zap className="w-8 h-8 md:w-10 md:h-10 text-blue-400 opacity-90" />
                       <div>
-                        <p className="text-xs md:text-sm text-white opacity-90 mb-1">Bu Ay Puanın</p>
+                        <p className="text-xs md:text-sm text-gray-400 mb-1">Bu Ay Puanın</p>
                         <h3 className="text-2xl md:text-3xl font-bold text-white">{userStats.currentMonthPoints.toLocaleString()}</h3>
                       </div>
                     </div>
@@ -631,14 +633,14 @@ function RewardPoolPage() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.2 }}
               >
-                <Card className="bg-gradient-to-br from-green-500 to-emerald-500">
+                <Card className="bg-gradient-to-br from-slate-800 to-gray-900 border border-white/10">
                   <CardBody className="p-4 md:p-6">
                     <div className="flex flex-col space-y-2">
-                      <Ticket className="w-8 h-8 md:w-10 md:h-10 text-white opacity-90" />
+                      <Ticket className="w-8 h-8 md:w-10 md:h-10 text-indigo-400 opacity-90" />
                       <div>
-                        <p className="text-xs md:text-sm text-white opacity-90 mb-1">Biletlerin</p>
+                        <p className="text-xs md:text-sm text-gray-400 mb-1">Biletlerin</p>
                         <h3 className="text-2xl md:text-3xl font-bold text-white">{userStats.remainingTickets}</h3>
-                        <p className="text-xs text-white opacity-75">/{userStats.totalTickets} toplam</p>
+                        <p className="text-xs text-gray-500 opacity-75">/{userStats.totalTickets} toplam</p>
                       </div>
                     </div>
                   </CardBody>
@@ -650,14 +652,14 @@ function RewardPoolPage() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.3 }}
               >
-                <Card className="bg-gradient-to-br from-purple-500 to-pink-500">
+                <Card className="bg-gradient-to-br from-slate-800 to-gray-900 border border-white/10">
                   <CardBody className="p-4 md:p-6">
                     <div className="flex flex-col space-y-2">
-                      <Trophy className="w-8 h-8 md:w-10 md:h-10 text-white opacity-90" />
+                      <Trophy className="w-8 h-8 md:w-10 md:h-10 text-indigo-400 opacity-90" />
                       <div>
-                        <p className="text-xs md:text-sm text-white opacity-90 mb-1">Kazandığın Ödül</p>
+                        <p className="text-xs md:text-sm text-gray-400 mb-1">Kazandığın Ödül</p>
                         <h3 className="text-2xl md:text-3xl font-bold text-white">{userStats.winHistory}</h3>
-                        <p className="text-xs text-white opacity-75">Bu yıl</p>
+                        <p className="text-xs text-gray-500 opacity-75">Bu yıl</p>
                       </div>
                     </div>
                   </CardBody>
@@ -698,20 +700,11 @@ function RewardPoolPage() {
                     onSelectionChange={(key) => setActiveTab(key as string)}
                     classNames={{
                       tabList: "w-full p-2",
-                      cursor: "bg-gradient-to-r from-purple-500 to-pink-500",
+                      cursor: "bg-gradient-to-r from-slate-500 to-indigo-500",
                       tab: "px-6",
                       tabContent: "group-data-[selected=true]:text-white"
                     }}
                   >
-                    <Tab 
-                      key="prizes" 
-                      title={
-                        <div className="flex items-center gap-2">
-                          <Gift className="w-4 h-4" />
-                          <span>Ödüller</span>
-                        </div>
-                      }
-                    />
                     <Tab 
                       key="history" 
                       title={
@@ -731,6 +724,15 @@ function RewardPoolPage() {
                         </div>
                       }
                     />
+                    <Tab 
+                      key="surprise-boxes" 
+                      title={
+                        <div className="flex items-center gap-2">
+                          <Package className="w-4 h-4" />
+                          <span>Sürpriz Kutular</span>
+                        </div>
+                      }
+                    />
                   </Tabs>
                 </CardBody>
               </Card>
@@ -738,6 +740,26 @@ function RewardPoolPage() {
 
             {/* Tab Content */}
             {activeTab === 'prizes' && (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+              >
+                <Card>
+                  <CardBody className="p-12 text-center">
+                    <Gift className="w-24 h-24 mx-auto mb-4 text-gray-400" />
+                    <h3 className="text-xl font-semibold text-gray-600 dark:text-gray-400 mb-2">
+                      Ödüller yakında eklenecek
+                    </h3>
+                    <p className="text-sm text-gray-500 dark:text-gray-500">
+                      Yeni ödüller eklendiğinde burada görünecek
+                    </p>
+                  </CardBody>
+                </Card>
+              </motion.div>
+            )}
+
+            {/* OLD PRIZES CONTENT - REMOVED */}
+            {false && activeTab === 'prizes-old' && (
               <>
                 {/* Category Filter */}
                 <motion.div
@@ -865,7 +887,7 @@ function RewardPoolPage() {
                                   <p className="text-xs text-gray-500 dark:text-gray-400">
                                     {prize.isAccessory ? 'Birikimli' : 'Gerekli Bilet'}
                                   </p>
-                                  <p className="text-xl font-bold text-purple-600">
+                                  <p className="text-xl font-bold text-indigo-600">
                                     {prize.isAccessory ? '🎁' : `${prize.requiredTickets} 🎫`}
                                   </p>
                                 </div>
@@ -886,7 +908,7 @@ function RewardPoolPage() {
                               </Button>
                               <Button
                                 color="primary"
-                                className={`flex-1 ${!canDraw ? 'opacity-50' : 'bg-gradient-to-r from-purple-500 to-pink-500'}`}
+                                className={`flex-1 ${!canDraw ? 'opacity-50' : 'bg-gradient-to-r from-slate-500 to-indigo-500'}`}
                                 onClick={() => handleDraw(prize)}
                                 isDisabled={!canDraw}
                                 endContent={!canDraw ? <Lock className="w-4 h-4" /> : <Sparkles className="w-4 h-4" />}
@@ -993,6 +1015,36 @@ function RewardPoolPage() {
                         ))}
                       </div>
                     )}
+                  </CardBody>
+                </Card>
+              </motion.div>
+            )}
+
+            {/* Surprise Boxes Tab */}
+            {activeTab === 'surprise-boxes' && (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+              >
+                <Card>
+                  <CardBody className="p-6">
+                    <div className="text-center mb-6">
+                      <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">
+                        Sürpriz Kutular
+                      </h3>
+                      <p className="text-sm text-gray-600 dark:text-gray-400">
+                        Sistem tarafından gönderilen özel hediyeler. Kutular otomatik olarak hesabınıza eklenecektir.
+                      </p>
+                    </div>
+                    <div className="text-center py-12">
+                      <Package className="w-24 h-24 mx-auto mb-4 text-gray-400" />
+                      <p className="text-lg font-semibold text-gray-600 dark:text-gray-400 mb-2">
+                        Henüz sürpriz kutunuz yok
+                      </p>
+                      <p className="text-sm text-gray-500 dark:text-gray-500">
+                        Yeni kutular geldiğinde burada görünecek
+                      </p>
+                    </div>
                   </CardBody>
                 </Card>
               </motion.div>
@@ -1117,7 +1169,7 @@ function RewardPoolPage() {
 
       {/* Modals - Prize Detail, Draw etc. */}
       {/* ... (Previous modals remain the same) ... */}
-    </div>
+    </NeoCharityWrapper>
   )
 }
 

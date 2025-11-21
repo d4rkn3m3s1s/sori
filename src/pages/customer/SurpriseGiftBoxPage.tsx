@@ -105,7 +105,7 @@ function SurpriseGiftBoxPage() {
       requiredLevel: 4,
       possibleRewards: ['200-800 Puan', '💫 Eteron Rozeti', '%20 İndirim', 'Gizemli Tema', 'Premium Avatar', 'VIP 3 Gün', 'Özel Unvan'],
       color: '#8B5CF6',
-      gradient: 'from-purple-400 via-violet-500 to-purple-600',
+      gradient: 'from-indigo-400 via-blue-500 to-indigo-600',
       available: true,
       description: 'Sonsuz ve gizemli! Eteron\'un sırları burada gizli.',
       specialEffect: 'Gizemli ödüller ve %30 bonus şansı'
@@ -133,7 +133,7 @@ function SurpriseGiftBoxPage() {
       requiredLevel: 6,
       possibleRewards: ['800-2500 Puan', '🔱 Zenor Rozeti', '%50 Mega İndirim', 'Kozmik Tema', 'Efsanevi Avatar', 'VIP 30 Gün', 'Topluluk Lideri Unvanı', 'Özel Güçler'],
       color: '#EC4899',
-      gradient: 'from-pink-400 via-rose-500 to-pink-600',
+      gradient: 'from-slate-400 via-gray-500 to-slate-600',
       available: true,
       description: 'Tüm liglerin efendisi! Kozmik yükseliş burada başlıyor.',
       specialEffect: 'Tüm ödüllerin en iyisi! Garantili efsanevi rozet'
@@ -222,7 +222,7 @@ function SurpriseGiftBoxPage() {
   }
 
   return (
-    <div className="flex h-screen bg-gradient-to-br from-gray-50 via-purple-50/30 to-pink-50/30 dark:from-gray-900 dark:via-purple-900/20 dark:to-pink-900/20">
+    <div className="flex h-screen bg-gradient-to-br from-gray-50 via-slate-50/30 to-indigo-50/30 dark:from-gray-900 dark:via-slate-900/20 dark:to-indigo-900/20">
       <Sidebar userType="customer" />
       
       <div className="flex-1 flex flex-col overflow-hidden">
@@ -255,7 +255,7 @@ function SurpriseGiftBoxPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
             >
-              <Card className="bg-gradient-to-r from-purple-600 via-pink-600 to-rose-600 border-none shadow-2xl">
+              <Card className="bg-gradient-to-r from-slate-600 via-indigo-600 to-blue-600 border-none shadow-2xl">
                 <CardBody className="p-8">
                   <div className="text-center text-white">
                     <motion.div
@@ -640,7 +640,7 @@ function SurpriseGiftBoxPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.5 as number }}
             >
-              <Card className="bg-gradient-to-br from-blue-500 via-purple-500 to-pink-500 border-none">
+              <Card className="bg-gradient-to-br from-slate-500 via-indigo-500 to-blue-500 border-none">
                 <CardBody className="p-6 text-white text-center">
                   <Sparkles className="w-12 h-12 mx-auto mb-4" />
                   <h3 className="text-2xl font-bold mb-2">Nasıl Çalışır?</h3>
@@ -957,7 +957,7 @@ function SurpriseGiftBoxPage() {
                 >
                   🎉
                 </motion.div>
-                <h3 className="text-3xl font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
+                <h3 className="text-3xl font-bold bg-gradient-to-r from-slate-600 to-indigo-600 bg-clip-text text-transparent">
                   Tebrikler!
                 </h3>
               </ModalHeader>

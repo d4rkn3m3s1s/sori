@@ -17,7 +17,6 @@ import FeedbackPage from './pages/dealer/FeedbackPage'
 import AnalyticsPage from './pages/dealer/AnalyticsPage'
 import AIInsightsPage from './pages/dealer/AIInsightsPage'
 import BadgesPage from './pages/badges/BadgesPage'
-import LeaderboardPage from './pages/badges/LeaderboardPage'
 import TVShowBadgesPage from './pages/badges/TVShowBadgesPage'
 import LeagueSystemPage from './pages/badges/LeagueSystemPage'
 import LiveLeaderboardPage from './pages/customer/LiveLeaderboardPage'
@@ -45,7 +44,6 @@ import SurpriseGiftBoxPage from './pages/customer/SurpriseGiftBoxPage'
 import AIAssistantPage from './pages/customer/AIAssistantPage'
 import ARBadgeScannerPage from './pages/customer/ARBadgeScannerPage'
 import MapExplorerPage from './pages/customer/MapExplorerPage'
-import AITrainerPage from './pages/customer/AITrainerPage'
 import DracarysTestPage from './pages/customer/DracarysTestPage'
 import UsersPage from './pages/dealer/UsersPage'
 import QRCodesPage from './pages/dealer/QRCodesPage'
@@ -137,11 +135,12 @@ function AppInner() {
         <Route path="/customer/dashboard" element={<CustomerDashboard />} />
         <Route path="/customer/dashboard-v2" element={<AdvancedCustomerDashboard />} />
         <Route path="/customer/feedback" element={<EnhancedCustomerFeedbackPage />} />
-        <Route path="/customer/analytics" element={<CustomerAnalyticsPage />} />
+        <Route path="/customer/analytics" element={<EnhancedAnalyticsPage />} />
         <Route path="/customer/enhanced-analytics" element={<EnhancedAnalyticsPage />} />
+        <Route path="/customer/receipt-analytics" element={<EnhancedAnalyticsPage />} />
         <Route path="/customer/goals" element={<GoalsPage />} />
         <Route path="/customer/profile-customization" element={<ProfileCustomizationPage />} />
-        <Route path="/customer/reward-store" element={<RewardStorePage />} />
+        <Route path="/customer/reward-store" element={<RewardPoolPage />} />
         <Route path="/customer/quests" element={<QuestsPage />} />
         <Route path="/quests" element={<QuestsPage />} />
         <Route path="/customer/activity-log" element={<ActivityLogPage />} />
@@ -157,10 +156,9 @@ function AppInner() {
         <Route path="/customer/ai-assistant" element={<AIAssistantPage />} />
         <Route path="/customer/ar-scanner" element={<ARBadgeScannerPage />} />
         <Route path="/customer/map-explorer" element={<MapExplorerPage />} />
-        <Route path="/customer/ai-trainer" element={<AITrainerPage />} />
         <Route path="/customer/dracarys-test" element={<DracarysTestPage />} />
         <Route path="/customer/badges" element={<BadgesPage />} />
-        <Route path="/customer/leaderboard" element={<LeaderboardPage />} />
+        <Route path="/customer/leaderboard" element={<LiveLeaderboardPage />} />
         <Route path="/customer/live-leaderboard" element={<LiveLeaderboardPage />} />
         <Route path="/customer/stats-dashboard" element={<StatsDashboardPage />} />
         <Route path="/customer/donations" element={<DonationPage />} />

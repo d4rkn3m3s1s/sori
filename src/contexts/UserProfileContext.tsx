@@ -32,7 +32,7 @@ export function UserProfileProvider({ children }: { children: ReactNode }) {
   const [profile, setProfile] = useState<UserProfile>({
     displayName: 'Didar Mıhçı',
     bio: 'QR-tex topluluğunun aktif üyesi 🌟 Her yorumla fark yaratıyorum!',
-    avatar: '/images/avatar/AVATAR KADIN 5.svg',
+    avatar: '/images/avatar/AVATAR KADIN 10.svg',
     showcaseBadges: ['barney-stinson', 'sherlock-holmes', 'joker'],
     theme: 'purple',
     accentColor: '#8B5CF6',

@@ -2,8 +2,9 @@ import { motion } from 'framer-motion'
 import { Button, Card, CardBody, Input, Chip, Modal, ModalContent, ModalHeader, ModalBody } from '@nextui-org/react'
 import { useNavigate } from 'react-router-dom'
 import { useAnimationLevel } from '../contexts/AnimationContext'
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { ThemeToggle } from '../components/ui/ThemeToggle'
+import * as THREE from 'three'
 import { 
   QrCode, 
   Brain, 
@@ -40,6 +41,253 @@ import {
 import ParticleBackground from '../components/ui/ParticleBackground'
 import GradientCard from '../components/ui/GradientCard'
 import Logo from '../components/ui/Logo'
+
+// Dither Shader WebGL Scene Component
+function DitherShaderScene() {
+  const mountRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const mount = mountRef.current
+    if (!mount) return
+
+    // WebGL capability check
+    const canUseWebGL = () => {
+      if (typeof window === 'undefined') return false
+      try {
+        const canvas = document.createElement('canvas')
+        return !!(
+          window.WebGLRenderingContext &&
+          (canvas.getContext('webgl2') || canvas.getContext('webgl'))
+        )
+      } catch {
+        return false
+      }
+    }
+
+    if (!canUseWebGL()) {
+      mount.dataset.webgl = 'fallback'
+      return
+    }
+
+    let renderer: THREE.WebGLRenderer | null = null
+    let frameId: number | null = null
+
+    try {
+      const scene = new THREE.Scene()
+      const camera = new THREE.PerspectiveCamera(75, mount.clientWidth / mount.clientHeight, 0.1, 1000)
+      camera.position.z = 5
+
+      renderer = new THREE.WebGLRenderer({ 
+        antialias: true, 
+        alpha: true,
+        powerPreference: 'high-performance'
+      })
+      
+      if (!renderer) {
+        mount.dataset.webgl = 'fallback'
+        return
+      }
+
+      renderer.setSize(mount.clientWidth, mount.clientHeight)
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio ?? 1, 2))
+      mount.appendChild(renderer.domElement)
+      mount.dataset.webgl = 'active'
+
+      // Dither Shader Material
+      const ditherVertexShader = `
+        varying vec2 vUv;
+        void main() {
+          vUv = uv;
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        }
+      `
+
+      const ditherFragmentShader = `
+        uniform float time;
+        uniform vec2 resolution;
+        varying vec2 vUv;
+        
+        // Dither matrix for ordered dithering
+        float ditherMatrix[16] = float[](
+          0.0,  8.0,  2.0,  10.0,
+          12.0, 4.0,  14.0, 6.0,
+          3.0,  11.0, 1.0,  9.0,
+          15.0, 7.0,  13.0, 5.0
+        );
+        
+        float dither(vec2 uv) {
+          int x = int(mod(uv.x * resolution.x, 4.0));
+          int y = int(mod(uv.y * resolution.y, 4.0));
+          return ditherMatrix[y * 4 + x] / 16.0;
+        }
+        
+        vec3 rgb2hsv(vec3 c) {
+          vec4 K = vec4(0.0, -1.0 / 3.0, 2.0 / 3.0, -1.0);
+          vec4 p = mix(vec4(c.bg, K.wz), vec4(c.gb, K.xy), step(c.b, c.g));
+          vec4 q = mix(vec4(p.xyw, c.r), vec4(c.r, p.yzx), step(p.x, c.r));
+          float d = q.x - min(q.w, q.y);
+          float e = 1.0e-10;
+          return vec3(abs(q.z + (q.w - q.y) / (6.0 * d + e)), d / (q.x + e), q.x);
+        }
+        
+        vec3 hsv2rgb(vec3 c) {
+          vec4 K = vec4(1.0, 2.0 / 3.0, 1.0 / 3.0, 3.0);
+          vec3 p = abs(fract(c.xxx + K.xyz) * 6.0 - K.www);
+          return c.z * mix(K.xxx, clamp(p - K.xxx, 0.0, 1.0), c.y);
+        }
+        
+        void main() {
+          vec2 uv = vUv;
+          
+          // Create animated gradient background
+          vec3 color1 = vec3(0.545, 0.361, 0.965); // Purple
+          vec3 color2 = vec3(0.925, 0.282, 0.565); // Pink
+          vec3 color3 = vec3(0.373, 0.710, 0.984); // Blue
+          
+          // Animated gradient
+          float t = time * 0.3;
+          vec2 p = uv * 2.0 - 1.0;
+          float angle = atan(p.y, p.x) + t;
+          float dist = length(p);
+          
+          vec3 color = mix(
+            mix(color1, color2, sin(angle + dist * 2.0) * 0.5 + 0.5),
+            color3,
+            sin(angle * 0.7 + dist * 3.0) * 0.5 + 0.5
+          );
+          
+          // Add noise for texture
+          float noise = fract(sin(dot(uv * 100.0, vec2(12.9898, 78.233))) * 43758.5453);
+          color += noise * 0.1;
+          
+          // Apply dithering
+          float ditherValue = dither(uv);
+          float threshold = 0.5;
+          color = step(ditherValue, color);
+          
+          // Add scanline effect
+          float scanline = sin(uv.y * resolution.y * 0.7) * 0.02 + 0.98;
+          color *= scanline;
+          
+          // Vignette effect
+          float vignette = 1.0 - smoothstep(0.3, 1.0, dist);
+          color *= vignette;
+          
+          gl_FragColor = vec4(color, 0.15);
+        }
+      `
+
+      const ditherMaterial = new THREE.ShaderMaterial({
+        uniforms: {
+          time: { value: 0 },
+          resolution: { value: new THREE.Vector2(mount.clientWidth, mount.clientHeight) }
+        },
+        vertexShader: ditherVertexShader,
+        fragmentShader: ditherFragmentShader,
+        transparent: true
+      })
+
+      const plane = new THREE.PlaneGeometry(10, 10)
+      const mesh = new THREE.Mesh(plane, ditherMaterial)
+      scene.add(mesh)
+
+      // Add geometric shapes for depth
+      const geometry = new THREE.IcosahedronGeometry(1.5, 2)
+      const material = new THREE.MeshStandardMaterial({
+        color: 0x8b5cf6,
+        wireframe: true,
+        emissive: 0x6366f1,
+        emissiveIntensity: 0.4,
+        transparent: true,
+        opacity: 0.3
+      })
+      const crystal = new THREE.Mesh(geometry, material)
+      scene.add(crystal)
+
+      // Add particles
+      const particleGeometry = new THREE.BufferGeometry()
+      const particleCount = 500
+      const positions = new Float32Array(particleCount * 3)
+      for (let i = 0; i < particleCount * 3; i++) {
+        positions[i] = (Math.random() - 0.5) * 10
+      }
+      particleGeometry.setAttribute('position', new THREE.BufferAttribute(positions, 3))
+      const particleMaterial = new THREE.PointsMaterial({ 
+        color: 0xffffff, 
+        size: 0.02,
+        transparent: true,
+        opacity: 0.6
+      })
+      const particles = new THREE.Points(particleGeometry, particleMaterial)
+      scene.add(particles)
+
+      const ambient = new THREE.AmbientLight(0xffffff, 0.5)
+      const point = new THREE.PointLight(0x9333ea, 1.5, 50)
+      point.position.set(2, 4, 4)
+      scene.add(ambient, point)
+
+      let time = 0
+      const animate = () => {
+        if (!renderer) return
+        frameId = requestAnimationFrame(animate)
+        time += 0.01
+        
+        ditherMaterial.uniforms.time.value = time
+        crystal.rotation.x += 0.002
+        crystal.rotation.y += 0.003
+        particles.rotation.y += 0.001
+
+        renderer.render(scene, camera)
+      }
+      animate()
+
+      const handleResize = () => {
+        if (!mount || !renderer) return
+        camera.aspect = mount.clientWidth / mount.clientHeight
+        camera.updateProjectionMatrix()
+        renderer.setSize(mount.clientWidth, mount.clientHeight)
+        ditherMaterial.uniforms.resolution.value.set(mount.clientWidth, mount.clientHeight)
+      }
+
+      window.addEventListener('resize', handleResize)
+
+      return () => {
+        if (frameId) cancelAnimationFrame(frameId)
+        window.removeEventListener('resize', handleResize)
+        geometry.dispose()
+        material.dispose()
+        plane.dispose()
+        ditherMaterial.dispose()
+        particleGeometry.dispose()
+        particleMaterial.dispose()
+        renderer?.dispose()
+        if (renderer?.domElement.parentNode === mount) {
+          mount.removeChild(renderer.domElement)
+        }
+      }
+    } catch (error) {
+      console.warn('[DitherShaderScene] WebGL renderer oluşturulamadı:', error)
+      mount.dataset.webgl = 'fallback'
+      return () => {}
+    }
+  }, [])
+
+  return (
+    <div 
+      ref={mountRef} 
+      className="absolute inset-0 pointer-events-none z-0" 
+      data-webgl="pending"
+      aria-hidden="true"
+    >
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_rgba(139,92,246,0.1),_transparent_70%)] pointer-events-none" />
+      <style>{`
+        [data-webgl="fallback"] {
+          background: radial-gradient(circle at center, rgba(139,92,246,0.1), transparent 70%);
+        }
+      `}</style>
+    </div>
+  )
+}
 
 // Counter Animation Component
 function CounterAnimation({ value, suffix }: { value: number; suffix: string }) {
@@ -393,8 +641,9 @@ function LandingPage() {
       )}
 
       {/* Hero Section */}
-      <section className="relative z-10 px-4 sm:px-6 py-12 sm:py-16 md:py-20">
-        <div className="max-w-7xl mx-auto">
+      <section className="relative z-10 px-4 sm:px-6 py-12 sm:py-16 md:py-20 overflow-hidden">
+        <DitherShaderScene />
+        <div className="max-w-7xl mx-auto relative z-10">
           <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
             <motion.div
               initial={{ opacity: 0, x: -50 }}

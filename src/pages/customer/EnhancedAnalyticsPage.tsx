@@ -5,11 +5,13 @@ import {
   TrendingUp, Calendar, Target, Award, BarChart3, 
   PieChart, Clock, MessageSquare, Star, Flame,
   Activity, Eye, Heart, ThumbsUp, Share2,
-  CheckCircle, XCircle, Users, Globe
+  CheckCircle, XCircle, Users, Globe, Receipt,
+  DollarSign, Tag, Store
 } from 'lucide-react'
 import Sidebar from '../../components/dashboard/Sidebar'
 import Header from '../../components/dashboard/Header'
 import { BADGE_LEVELS } from '../../data/badges'
+import { NeoCharityWrapper, AuroraScene } from '../../components/ui/NeoCharityWrapper'
 
 interface DailyActivity {
   date: string
@@ -68,22 +70,24 @@ function EnhancedAnalyticsPage() {
   const maxComments = Math.max(...weeklyData.map(d => d.comments))
 
   return (
-    <div className="flex h-screen bg-gray-50 dark:bg-gray-900">
+    <NeoCharityWrapper>
+      <AuroraScene />
       <Sidebar userType="customer" />
       
-      <div className="flex-1 flex flex-col overflow-hidden">
+      <div className="flex-1 flex flex-col overflow-hidden relative z-10">
         <Header 
           title="📊 Gelişmiş Analitik" 
           subtitle="Detaylı aktivite ve performans analizin"
           userType="customer" 
         />
         
-        <main className="flex-1 overflow-y-auto p-6">
-          <div className="max-w-7xl mx-auto space-y-6">
+        <main className="flex-1 overflow-y-auto p-6 relative">
+          <div className="max-w-7xl mx-auto space-y-6 relative z-10">
             
             {/* Tabs */}
-            <Card>
-              <CardBody className="p-4">
+            <Card className="relative bg-black/40 border border-white/10 backdrop-blur-2xl shadow-[0_8px_32px_rgba(139,92,246,0.3)]">
+              <div className="absolute inset-0 bg-gradient-to-br from-purple-500/10 via-pink-500/10 to-blue-500/10" />
+              <CardBody className="p-4 relative z-10">
                 <Tabs
                   selectedKey={activeTab}
                   onSelectionChange={(key) => setActiveTab(key as string)}
@@ -98,6 +102,8 @@ function EnhancedAnalyticsPage() {
                   <Tab key="overview" title="Genel Bakış" />
                   <Tab key="activity" title="Aktivite" />
                   <Tab key="categories" title="Kategoriler" />
+                  <Tab key="feedback" title="Geri Bildirim Analizi" />
+                  <Tab key="receipts" title="Fiş Analitiği" />
                   <Tab key="insights" title="İçgörüler" />
                 </Tabs>
               </CardBody>
@@ -112,7 +118,8 @@ function EnhancedAnalyticsPage() {
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                   >
-                    <Card className="bg-gradient-to-br from-blue-500 to-cyan-500">
+                    <Card className="relative bg-black/40 border border-white/10 backdrop-blur-2xl shadow-[0_8px_32px_rgba(59,130,246,0.3)] hover:shadow-[0_12px_48px_rgba(59,130,246,0.5)] transition-all duration-300 hover:scale-[1.02]">
+                      <div className="absolute inset-0 bg-gradient-to-br from-blue-500/30 to-cyan-500/30" />
                       <CardBody className="p-6">
                         <div className="flex items-center justify-between text-white">
                           <div>
@@ -131,7 +138,8 @@ function EnhancedAnalyticsPage() {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.1 }}
                   >
-                    <Card className="bg-gradient-to-br from-purple-500 to-pink-500">
+                    <Card className="relative bg-black/40 border border-white/10 backdrop-blur-2xl shadow-[0_8px_32px_rgba(139,92,246,0.3)] hover:shadow-[0_12px_48px_rgba(139,92,246,0.5)] transition-all duration-300 hover:scale-[1.02]">
+                      <div className="absolute inset-0 bg-gradient-to-br from-purple-500/30 to-pink-500/30" />
                       <CardBody className="p-6">
                         <div className="flex items-center justify-between text-white">
                           <div>
@@ -150,7 +158,8 @@ function EnhancedAnalyticsPage() {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.2 }}
                   >
-                    <Card className="bg-gradient-to-br from-orange-500 to-red-500">
+                    <Card className="relative bg-black/40 border border-white/10 backdrop-blur-2xl shadow-[0_8px_32px_rgba(245,101,101,0.3)] hover:shadow-[0_12px_48px_rgba(245,101,101,0.5)] transition-all duration-300 hover:scale-[1.02]">
+                      <div className="absolute inset-0 bg-gradient-to-br from-orange-500/30 to-red-500/30" />
                       <CardBody className="p-6">
                         <div className="flex items-center justify-between text-white">
                           <div>
@@ -169,7 +178,8 @@ function EnhancedAnalyticsPage() {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.3 }}
                   >
-                    <Card className="bg-gradient-to-br from-green-500 to-emerald-500">
+                    <Card className="relative bg-black/40 border border-white/10 backdrop-blur-2xl shadow-[0_8px_32px_rgba(34,197,94,0.3)] hover:shadow-[0_12px_48px_rgba(34,197,94,0.5)] transition-all duration-300 hover:scale-[1.02]">
+                      <div className="absolute inset-0 bg-gradient-to-br from-green-500/30 to-emerald-500/30" />
                       <CardBody className="p-6">
                         <div className="flex items-center justify-between text-white">
                           <div>
@@ -525,10 +535,358 @@ function EnhancedAnalyticsPage() {
                 </Card>
               </div>
             )}
+
+            {/* Feedback Analytics Tab */}
+            {activeTab === 'feedback' && (
+              <>
+                {/* Overview Stats */}
+                <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+                  <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
+                    <Card>
+                      <CardBody className="p-6">
+                        <div className="flex items-center justify-between">
+                          <div>
+                            <p className="text-sm text-gray-600 dark:text-gray-400">Bu Ay</p>
+                            <p className="text-2xl font-bold text-gray-900 dark:text-white">22</p>
+                            <p className="text-xs text-green-600 dark:text-green-400">+18% artış</p>
+                          </div>
+                          <MessageSquare className="w-8 h-8 text-blue-500" />
+                        </div>
+                      </CardBody>
+                    </Card>
+                  </motion.div>
+                  <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}>
+                    <Card>
+                      <CardBody className="p-6">
+                        <div className="flex items-center justify-between">
+                          <div>
+                            <p className="text-sm text-gray-600 dark:text-gray-400">Ortalama Puan</p>
+                            <p className="text-2xl font-bold text-gray-900 dark:text-white">4.6</p>
+                            <p className="text-xs text-green-600 dark:text-green-400">+0.3 artış</p>
+                          </div>
+                          <Star className="w-8 h-8 text-yellow-500" />
+                        </div>
+                      </CardBody>
+                    </Card>
+                  </motion.div>
+                  <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
+                    <Card>
+                      <CardBody className="p-6">
+                        <div className="flex items-center justify-between">
+                          <div>
+                            <p className="text-sm text-gray-600 dark:text-gray-400">Etki Puanı</p>
+                            <p className="text-2xl font-bold text-gray-900 dark:text-white">1,247</p>
+                            <p className="text-xs text-green-600 dark:text-green-400">+156 artış</p>
+                          </div>
+                          <TrendingUp className="w-8 h-8 text-green-500" />
+                        </div>
+                      </CardBody>
+                    </Card>
+                  </motion.div>
+                  <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}>
+                    <Card>
+                      <CardBody className="p-6">
+                        <div className="flex items-center justify-between">
+                          <div>
+                            <p className="text-sm text-gray-600 dark:text-gray-400">Kazanılan Rozet</p>
+                            <p className="text-2xl font-bold text-gray-900 dark:text-white">12</p>
+                            <p className="text-xs text-green-600 dark:text-green-400">+3 yeni</p>
+                          </div>
+                          <Award className="w-8 h-8 text-purple-500" />
+                        </div>
+                      </CardBody>
+                    </Card>
+                  </motion.div>
+                </div>
+
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                  {/* Monthly Trend */}
+                  <Card>
+                    <CardBody className="p-6">
+                      <h2 className="text-xl font-semibold text-gray-900 dark:text-white mb-6 flex items-center gap-2">
+                        <BarChart3 className="w-5 h-5" />
+                        Aylık Aktivite Trendi
+                      </h2>
+                      <div className="space-y-4">
+                        {[
+                          { month: 'Ocak', feedbacks: 8, avgRating: 4.2 },
+                          { month: 'Şubat', feedbacks: 12, avgRating: 4.5 },
+                          { month: 'Mart', feedbacks: 15, avgRating: 4.1 },
+                          { month: 'Nisan', feedbacks: 10, avgRating: 4.7 },
+                          { month: 'Mayıs', feedbacks: 18, avgRating: 4.3 },
+                          { month: 'Haziran', feedbacks: 22, avgRating: 4.6 }
+                        ].map((data) => (
+                          <div key={data.month} className="flex items-center justify-between">
+                            <div className="flex items-center gap-3">
+                              <Calendar className="w-4 h-4 text-gray-400" />
+                              <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
+                                {data.month}
+                              </span>
+                            </div>
+                            <div className="flex items-center gap-4">
+                              <div className="text-right">
+                                <p className="text-sm font-semibold text-gray-900 dark:text-white">
+                                  {data.feedbacks} geri bildirim
+                                </p>
+                                <p className="text-xs text-gray-600 dark:text-gray-400">
+                                  Ort: {data.avgRating} ⭐
+                                </p>
+                              </div>
+                              <div className="w-20 bg-gray-200 dark:bg-gray-700 rounded-full h-2">
+                                <div
+                                  className="bg-blue-500 h-2 rounded-full transition-all duration-500"
+                                  style={{ width: `${(data.feedbacks / 25) * 100}%` }}
+                                />
+                              </div>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </CardBody>
+                  </Card>
+
+                  {/* Category Distribution */}
+                  <Card>
+                    <CardBody className="p-6">
+                      <h2 className="text-xl font-semibold text-gray-900 dark:text-white mb-6">
+                        Kategori Dağılımı
+                      </h2>
+                      <div className="space-y-4">
+                        {[
+                          { category: 'Hizmet Kalitesi', count: 25, percentage: 35 },
+                          { category: 'Ürün Kalitesi', count: 18, percentage: 25 },
+                          { category: 'Fiyat', count: 15, percentage: 21 },
+                          { category: 'Ortam', count: 10, percentage: 14 },
+                          { category: 'Diğer', count: 4, percentage: 5 }
+                        ].map((category) => (
+                          <div key={category.category} className="space-y-2">
+                            <div className="flex items-center justify-between">
+                              <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
+                                {category.category}
+                              </span>
+                              <span className="text-sm text-gray-600 dark:text-gray-400">
+                                {category.count} ({category.percentage}%)
+                              </span>
+                            </div>
+                            <Progress
+                              value={category.percentage}
+                              className="h-2"
+                              classNames={{
+                                indicator: "bg-gradient-to-r from-blue-500 to-purple-500"
+                              }}
+                            />
+                          </div>
+                        ))}
+                      </div>
+                    </CardBody>
+                  </Card>
+                </div>
+
+                {/* Top Businesses */}
+                <Card>
+                  <CardBody className="p-6">
+                    <h2 className="text-xl font-semibold text-gray-900 dark:text-white mb-6">
+                      En Çok Geri Bildirim Verdiğim İşletmeler
+                    </h2>
+                    <div className="space-y-4">
+                      {[
+                        { name: 'McDonald\'s Kadıköy', feedbacks: 12, avgRating: 4.5 },
+                        { name: 'Starbucks Bağdat Caddesi', feedbacks: 8, avgRating: 4.7 },
+                        { name: 'Nike Store Zorlu', feedbacks: 6, avgRating: 4.2 },
+                        { name: 'Burger King Levent', feedbacks: 5, avgRating: 4.0 },
+                        { name: 'KFC Ataşehir', feedbacks: 4, avgRating: 3.8 }
+                      ].map((business, index) => (
+                        <motion.div
+                          key={business.name}
+                          initial={{ opacity: 0, x: -20 }}
+                          animate={{ opacity: 1, x: 0 }}
+                          transition={{ delay: index * 0.1 }}
+                          className="flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-800 rounded-lg"
+                        >
+                          <div className="flex items-center gap-3">
+                            <div className="w-8 h-8 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full flex items-center justify-center text-white font-bold text-sm">
+                              {index + 1}
+                            </div>
+                            <div>
+                              <p className="font-medium text-gray-900 dark:text-white">
+                                {business.name}
+                              </p>
+                              <p className="text-sm text-gray-600 dark:text-gray-400">
+                                {business.feedbacks} geri bildirim
+                              </p>
+                            </div>
+                          </div>
+                          <div className="flex items-center gap-1">
+                            <Star className="w-4 h-4 text-yellow-400 fill-current" />
+                            <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
+                              {business.avgRating}
+                            </span>
+                          </div>
+                        </motion.div>
+                      ))}
+                    </div>
+                  </CardBody>
+                </Card>
+              </>
+            )}
+
+            {/* Receipt Analytics Tab */}
+            {activeTab === 'receipts' && (
+              <>
+                {/* Key Metrics */}
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                  <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
+                    <Card>
+                      <CardBody className="p-6">
+                        <div className="flex items-center justify-between mb-2">
+                          <DollarSign className="w-10 h-10 text-green-500" />
+                          <Chip color="success" size="sm" variant="flat">+12.5%</Chip>
+                        </div>
+                        <p className="text-sm text-gray-600 dark:text-gray-400">Toplam Harcama</p>
+                        <p className="text-2xl font-bold text-gray-900 dark:text-white">₺8,750</p>
+                      </CardBody>
+                    </Card>
+                  </motion.div>
+                  <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}>
+                    <Card>
+                      <CardBody className="p-6">
+                        <Receipt className="w-10 h-10 text-purple-500 mb-2" />
+                        <p className="text-sm text-gray-600 dark:text-gray-400">Toplam Fiş</p>
+                        <p className="text-2xl font-bold text-gray-900 dark:text-white">121</p>
+                      </CardBody>
+                    </Card>
+                  </motion.div>
+                  <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
+                    <Card>
+                      <CardBody className="p-6">
+                        <Award className="w-10 h-10 text-blue-500 mb-2" />
+                        <p className="text-sm text-gray-600 dark:text-gray-400">Toplam Puan</p>
+                        <p className="text-2xl font-bold text-gray-900 dark:text-white">8,750</p>
+                      </CardBody>
+                    </Card>
+                  </motion.div>
+                  <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}>
+                    <Card>
+                      <CardBody className="p-6">
+                        <Target className="w-10 h-10 text-orange-500 mb-2" />
+                        <p className="text-sm text-gray-600 dark:text-gray-400">Ort. Fiş Tutarı</p>
+                        <p className="text-2xl font-bold text-gray-900 dark:text-white">₺72.31</p>
+                      </CardBody>
+                    </Card>
+                  </motion.div>
+                </div>
+
+                {/* Monthly Chart */}
+                <Card>
+                  <CardBody className="p-6">
+                    <div className="flex items-center justify-between mb-6">
+                      <div>
+                        <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
+                          Aylık Harcama Trendi
+                        </h3>
+                        <p className="text-sm text-gray-600 dark:text-gray-400">
+                          Son 6 aylık harcama detayları
+                        </p>
+                      </div>
+                      <BarChart3 className="w-6 h-6 text-purple-500" />
+                    </div>
+                    <div className="space-y-4">
+                      {[
+                        { month: 'Ocak', receipts: 18, amount: 1250 },
+                        { month: 'Şubat', receipts: 22, amount: 1450 },
+                        { month: 'Mart', receipts: 20, amount: 1380 },
+                        { month: 'Nisan', receipts: 25, amount: 1650 },
+                        { month: 'Mayıs', receipts: 19, amount: 1420 },
+                        { month: 'Haziran', receipts: 17, amount: 1600 }
+                      ].map((data, index) => {
+                        const maxAmount = 1650
+                        return (
+                          <div key={index} className="space-y-2">
+                            <div className="flex items-center justify-between text-sm">
+                              <span className="font-medium text-gray-900 dark:text-white">{data.month}</span>
+                              <div className="flex items-center gap-4">
+                                <span className="text-gray-600 dark:text-gray-400">{data.receipts} fiş</span>
+                                <span className="font-bold text-gray-900 dark:text-white">₺{data.amount.toLocaleString()}</span>
+                              </div>
+                            </div>
+                            <Progress
+                              value={(data.amount / maxAmount) * 100}
+                              className="h-3"
+                              classNames={{
+                                indicator: "bg-gradient-to-r from-purple-500 to-pink-500"
+                              }}
+                            />
+                          </div>
+                        )
+                      })}
+                    </div>
+                  </CardBody>
+                </Card>
+
+                {/* Quick Insights */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <Card>
+                    <CardBody className="p-6">
+                      <h3 className="text-lg font-semibold mb-4 text-gray-900 dark:text-white">
+                        Hızlı İçgörüler
+                      </h3>
+                      <div className="space-y-4">
+                        <div className="flex items-center gap-3 p-3 bg-purple-50 dark:bg-purple-900/20 rounded-lg">
+                          <Tag className="w-5 h-5 text-purple-500" />
+                          <div>
+                            <p className="text-sm text-gray-600 dark:text-gray-400">En Çok Harcama</p>
+                            <p className="font-semibold text-gray-900 dark:text-white">Market</p>
+                          </div>
+                        </div>
+                        <div className="flex items-center gap-3 p-3 bg-blue-50 dark:bg-blue-900/20 rounded-lg">
+                          <Store className="w-5 h-5 text-blue-500" />
+                          <div>
+                            <p className="text-sm text-gray-600 dark:text-gray-400">En Çok Ziyaret</p>
+                            <p className="font-semibold text-gray-900 dark:text-white">Starbucks</p>
+                          </div>
+                        </div>
+                      </div>
+                    </CardBody>
+                  </Card>
+                  <Card>
+                    <CardBody className="p-6">
+                      <h3 className="text-lg font-semibold mb-4 text-gray-900 dark:text-white">
+                        Ödeme Yöntemleri
+                      </h3>
+                      <div className="space-y-4">
+                        {[
+                          { method: 'Kredi Kartı', count: 85, percentage: 70 },
+                          { method: 'Nakit', count: 28, percentage: 23 },
+                          { method: 'Mobil Ödeme', count: 8, percentage: 7 }
+                        ].map((item) => (
+                          <div key={item.method} className="space-y-2">
+                            <div className="flex items-center justify-between">
+                              <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
+                                {item.method}
+                              </span>
+                              <span className="text-sm text-gray-600 dark:text-gray-400">
+                                {item.count} ({item.percentage}%)
+                              </span>
+                            </div>
+                            <Progress
+                              value={item.percentage}
+                              className="h-2"
+                              classNames={{
+                                indicator: "bg-gradient-to-r from-blue-500 to-cyan-500"
+                              }}
+                            />
+                          </div>
+                        ))}
+                      </div>
+                    </CardBody>
+                  </Card>
+                </div>
+              </>
+            )}
           </div>
         </main>
       </div>
-    </div>
+    </NeoCharityWrapper>
   )
 }
 

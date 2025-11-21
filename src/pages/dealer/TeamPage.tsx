@@ -6,10 +6,10 @@ import Header from '../../components/dashboard/Header'
 
 function TeamPage() {
   const teamMembers = [
-    { name: 'Ahmet Yılmaz', role: 'Admin', email: 'ahmet@company.com', avatar: '/images/avatar/AVATAR 1 ERKEK.svg', status: 'active' },
-    { name: 'Ayşe Demir', role: 'Manager', email: 'ayse@company.com', avatar: '/images/avatar/AVATAR 2KADIN.svg', status: 'active' },
-    { name: 'Mehmet Kaya', role: 'Support', email: 'mehmet@company.com', avatar: '/images/avatar/AVATAR 3 ERKEK.svg', status: 'active' },
-    { name: 'Fatma Öz', role: 'Analyst', email: 'fatma@company.com', avatar: '/images/avatar/AVATAR 4 KADIN.svg', status: 'away' }
+    { name: 'Ahmet Yılmaz', role: 'Admin', email: 'ahmet@company.com', avatar: '/images/avatar/AVATAR ERKEK 1.svg', status: 'active' },
+    { name: 'Ayşe Demir', role: 'Manager', email: 'ayse@company.com', avatar: '/images/avatar/AVATAR KADIN 2.svg', status: 'active' },
+    { name: 'Mehmet Kaya', role: 'Support', email: 'mehmet@company.com', avatar: '/images/avatar/AVATAR ERKEK 3.svg', status: 'active' },
+    { name: 'Fatma Öz', role: 'Analyst', email: 'fatma@company.com', avatar: '/images/avatar/AVATAR KADIN 4.svg', status: 'away' }
   ]
 
   return (

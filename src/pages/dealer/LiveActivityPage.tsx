@@ -7,9 +7,9 @@ import { useState, useEffect } from 'react'
 
 function LiveActivityPage() {
   const [activities, setActivities] = useState([
-    { user: 'Ahmet Y.', action: 'Yeni geri bildirim gönderdi', time: 'Az önce', type: 'feedback', avatar: '/images/avatar/AVATAR 1 ERKEK.svg' },
-    { user: 'Ayşe D.', action: 'Sipariş verdi (₺299)', time: '2 dk önce', type: 'order', avatar: '/images/avatar/AVATAR 2KADIN.svg' },
-    { user: 'Mehmet K.', action: 'Profil fotoğrafı güncelledi', time: '5 dk önce', type: 'profile', avatar: '/images/avatar/AVATAR 3 ERKEK.svg' }
+    { user: 'Ahmet Y.', action: 'Yeni geri bildirim gönderdi', time: 'Az önce', type: 'feedback', avatar: '/images/avatar/AVATAR ERKEK 1.svg' },
+    { user: 'Ayşe D.', action: 'Sipariş verdi (₺299)', time: '2 dk önce', type: 'order', avatar: '/images/avatar/AVATAR KADIN 2.svg' },
+    { user: 'Mehmet K.', action: 'Profil fotoğrafı güncelledi', time: '5 dk önce', type: 'profile', avatar: '/images/avatar/AVATAR ERKEK 3.svg' }
   ])
 
   const stats = [
@@ -27,7 +27,7 @@ function LiveActivityPage() {
         action: ['Yeni yorum yaptı', 'QR kod taradı', 'İnceleme ekledi', 'Sayfa ziyaret etti'][Math.floor(Math.random() * 4)],
         time: 'Az önce',
         type: ['feedback', 'qr', 'review', 'visit'][Math.floor(Math.random() * 4)],
-        avatar: ['/images/avatar/AVATAR 4 KADIN.svg', '/images/avatar/AVATAR 1 ERKEK.svg', '/images/avatar/AVATAR 2KADIN.svg', '/images/avatar/AVATAR 3 ERKEK.svg'][Math.floor(Math.random() * 4)]
+        avatar: ['/images/avatar/AVATAR KADIN 4.svg', '/images/avatar/AVATAR ERKEK 1.svg', '/images/avatar/AVATAR KADIN 2.svg', '/images/avatar/AVATAR ERKEK 3.svg'][Math.floor(Math.random() * 4)]
       }
       setActivities(prev => [newActivity, ...prev.slice(0, 19)])
     }, 5000)

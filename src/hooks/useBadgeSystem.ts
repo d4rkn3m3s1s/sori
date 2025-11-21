@@ -180,7 +180,7 @@ export function useBadgeSystem(userId: string) {
       {
         userId: '1',
         username: 'Didar Mıhçı',
-        avatar: '/images/avatar/AVATAR KADIN 5.svg',
+        avatar: '/images/avatar/AVATAR KADIN 10.svg',
         totalBadges: 15,
         totalPoints: 1250,
         rank: 1,
@@ -334,7 +334,7 @@ export function useBadgeSystem(userId: string) {
       {
         userId: '15',
         username: 'Berk Doğan',
-        avatar: '/images/avatar/AVATAR ERKEK 7.svg',
+        avatar: '/images/avatar/AVATAR ERKEK 8.svg',
         totalBadges: 4,
         totalPoints: 300,
         rank: 15,
@@ -367,7 +367,7 @@ export function useBadgeSystem(userId: string) {
       {
         userId: '18',
         username: 'Beyza Turan',
-        avatar: '/images/avatar/AVATAR KADIN1.svg',
+        avatar: '/images/avatar/AVATAR KADIN 1.svg',
         totalBadges: 3,
         totalPoints: 220,
         rank: 18,
@@ -389,7 +389,7 @@ export function useBadgeSystem(userId: string) {
       {
         userId: '20',
         username: 'Nil Özdemir',
-        avatar: '/images/avatar/AVATAR 11.svg',
+        avatar: '/images/avatar/AVATAR ERKEK 11.svg',
         totalBadges: 2,
         totalPoints: 160,
         rank: 20,
@@ -400,7 +400,7 @@ export function useBadgeSystem(userId: string) {
       {
         userId: userId,
         username: 'Sen',
-        avatar: '/images/avatar/AVATAR KADIN 5.svg',
+        avatar: '/images/avatar/AVATAR KADIN 10.svg',
         totalBadges: userStats?.totalBadges || 0,
         totalPoints: userStats?.totalPoints || 0,
         rank: userStats?.rank || 50,

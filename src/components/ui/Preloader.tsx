@@ -1,5 +1,7 @@
-import { motion, AnimatePresence } from 'framer-motion'
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
+import { AnimatePresence } from 'framer-motion'
+import * as THREE from 'three'
+import { gsap } from 'gsap'
 
 interface PreloaderProps {
   isLoading: boolean
@@ -7,657 +9,328 @@ interface PreloaderProps {
   duration?: number
 }
 
+// Shader code defined outside component to avoid recreation
+const vertexShader = `
+  varying vec2 vUv;
+  void main() {
+    vUv = uv;
+    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+  }
+`
+
+const fragmentShader = `
+  uniform float time;
+  uniform vec2 resolution;
+  uniform float progress;
+  
+  varying vec2 vUv;
+
+  // Random & Noise Functions
+  float random(vec2 st) {
+      return fract(sin(dot(st.xy, vec2(12.9898,78.233))) * 43758.5453123);
+  }
+
+  float noise(vec2 st) {
+      vec2 i = floor(st);
+      vec2 f = fract(st);
+      float a = random(i);
+      float b = random(i + vec2(1.0, 0.0));
+      float c = random(i + vec2(0.0, 1.0));
+      float d = random(i + vec2(1.0, 1.0));
+      vec2 u = f * f * (3.0 - 2.0 * f);
+      return mix(a, b, u.x) + (c - a)* u.y * (1.0 - u.x) + (d - b) * u.x * u.y;
+  }
+
+  // Dither Matrix (Bayer)
+  float dither4x4(vec2 position, float brightness) {
+    int x = int(mod(position.x, 4.0));
+    int y = int(mod(position.y, 4.0));
+    int index = x + y * 4;
+    float limit = 0.0;
+
+    if (x < 8) {
+      if (index == 0) limit = 0.0625;
+      if (index == 1) limit = 0.5625;
+      if (index == 2) limit = 0.1875;
+      if (index == 3) limit = 0.6875;
+      if (index == 4) limit = 0.8125;
+      if (index == 5) limit = 0.3125;
+      if (index == 6) limit = 0.9375;
+      if (index == 7) limit = 0.4375;
+      if (index == 8) limit = 0.25;
+      if (index == 9) limit = 0.75;
+      if (index == 10) limit = 0.125;
+      if (index == 11) limit = 0.625;
+      if (index == 12) limit = 1.0;
+      if (index == 13) limit = 0.5;
+      if (index == 14) limit = 0.875;
+      if (index == 15) limit = 0.375;
+    }
+    return brightness < limit ? 0.0 : 1.0;
+  }
+
+  void main() {
+    vec2 uv = vUv;
+    vec2 pixelUv = floor(uv * resolution / 4.0) * 4.0 / resolution; // Pixelate UV
+    
+    // Dynamic Colors
+    vec3 colorBg = vec3(0.01, 0.02, 0.05); // Deep dark blue/black
+    vec3 colorAccent1 = vec3(0.55, 0.36, 0.96); // Purple
+    vec3 colorAccent2 = vec3(0.92, 0.28, 0.6); // Pink
+    vec3 colorAccent3 = vec3(0.23, 0.51, 0.96); // Blue
+
+    // Liquid Metal / Plasma Effect
+    float n = noise(pixelUv * 3.0 + time * 0.2);
+    float n2 = noise(pixelUv * 6.0 - time * 0.3);
+    
+    // Circular reveal based on progress
+    float dist = length(uv - 0.5);
+    float revealRadius = smoothstep(0.0, 1.0, progress) * 1.5;
+    float circle = 1.0 - smoothstep(revealRadius, revealRadius + 0.2, dist);
+    
+    // Mix colors pattern
+    vec3 finalColor = mix(colorBg, colorAccent1, n * circle);
+    finalColor = mix(finalColor, colorAccent2, n2 * circle * progress);
+    finalColor += colorAccent3 * pow(1.0 - dist, 3.0) * 0.2; // Vignette glow
+
+    // Scanline
+    float scanline = sin(uv.y * resolution.y * 0.5 + time * 10.0) * 0.05;
+    finalColor += scanline;
+
+    // Glitch Effect randomly
+    if (random(vec2(time * 10.0, 0.0)) > 0.95) {
+       vec2 glitchOffset = vec2(random(vec2(time)) * 0.05 - 0.025, 0.0);
+       finalColor += vec3(0.1); // Flash
+    }
+
+    // Dithering
+    float brightness = (finalColor.r + finalColor.g + finalColor.b) / 3.0;
+    float dither = dither4x4(gl_FragCoord.xy, brightness * 1.2); // Boost brightness for dither visibility
+    
+    // Output mix: Dithered style vs Smooth
+    vec3 ditheredColor = finalColor * dither;
+    vec3 smoothColor = finalColor;
+    
+    // Stylish blend
+    gl_FragColor = vec4(mix(smoothColor, ditheredColor, 0.6), 1.0);
+  }
+`
+
 function Preloader({ 
   isLoading, 
   onComplete, 
-  duration = 3000 
+  duration = 3500 
 }: PreloaderProps) {
+  const containerRef = useRef<HTMLDivElement>(null)
   const [progress, setProgress] = useState(0)
+  
+  // Refs for animation control without re-renders
+  const progressRef = useRef(0)
+  const reqIdRef = useRef<number>()
+  const rendererRef = useRef<THREE.WebGLRenderer>()
+  const materialRef = useRef<THREE.ShaderMaterial>()
+  const textRef = useRef<HTMLDivElement>(null)
+  const barRef = useRef<HTMLDivElement>(null)
+  const overlayRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    if (!isLoading) return
+    if (!isLoading || !containerRef.current) return
 
-    const interval = setInterval(() => {
-      setProgress(prev => {
-        const newProgress = prev + 1.5
-        if (newProgress >= 100) {
-          clearInterval(interval)
-          setTimeout(() => {
-            onComplete?.()
-          }, 800)
-          return 100
-        }
-        return newProgress
-      })
-    }, duration / 66)
+    // --- THREE.JS SETUP ---
+    const width = window.innerWidth
+    const height = window.innerHeight
+    
+    const scene = new THREE.Scene()
+    const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1)
+    
+    const renderer = new THREE.WebGLRenderer({ 
+      alpha: true, 
+      antialias: false, // False for sharper pixel look
+      powerPreference: "high-performance"
+    })
+    renderer.setSize(width, height)
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
+    containerRef.current.appendChild(renderer.domElement)
+    rendererRef.current = renderer
+
+    const material = new THREE.ShaderMaterial({
+      uniforms: {
+        time: { value: 0 },
+        resolution: { value: new THREE.Vector2(width, height) },
+        progress: { value: 0 }
+      },
+      vertexShader,
+      fragmentShader
+    })
+    materialRef.current = material
+
+    const geometry = new THREE.PlaneGeometry(2, 2)
+    const mesh = new THREE.Mesh(geometry, material)
+    scene.add(mesh)
+
+    // --- ANIMATION LOOP ---
+    const startTime = performance.now()
+    
+    const animate = (time: number) => {
+      const elapsed = time - startTime
+      const rawProgress = Math.min(elapsed / duration, 1)
+      
+      // Easing for progress
+      const easedProgress = 1 - Math.pow(1 - rawProgress, 3) // Cubic out
+      
+      // Update Refs
+      progressRef.current = easedProgress
+      setProgress(Math.round(easedProgress * 100))
+
+      // Update Shader Uniforms
+      material.uniforms.time.value = time * 0.001
+      material.uniforms.progress.value = easedProgress
+      
+      renderer.render(scene, camera)
+
+      if (rawProgress < 1) {
+        reqIdRef.current = requestAnimationFrame(animate)
+      } else {
+        // Animation Complete
+        handleCompletion()
+      }
+    }
+
+    reqIdRef.current = requestAnimationFrame(animate)
+
+    // --- GSAP ANIMATIONS ---
+    const tl = gsap.timeline()
+
+    // Initial reveal
+    if (textRef.current && barRef.current) {
+      tl.fromTo(textRef.current, 
+        { opacity: 0, y: 20, filter: 'blur(10px)' },
+        { opacity: 1, y: 0, filter: 'blur(0px)', duration: 1, ease: "power3.out" }
+      )
+      .fromTo(barRef.current,
+        { scaleX: 0 },
+        { scaleX: 1, duration: duration / 1000, ease: "circ.out" },
+        "<"
+      )
+    }
+
+    // --- CLEANUP & RESIZE ---
+    const handleResize = () => {
+      const w = window.innerWidth
+      const h = window.innerHeight
+      renderer.setSize(w, h)
+      material.uniforms.resolution.value.set(w, h)
+    }
+    window.addEventListener('resize', handleResize)
 
     return () => {
-      clearInterval(interval)
+      window.removeEventListener('resize', handleResize)
+      if (reqIdRef.current) cancelAnimationFrame(reqIdRef.current)
+      renderer.dispose()
+      material.dispose()
+      geometry.dispose()
+      if (containerRef.current && renderer.domElement) {
+        containerRef.current.removeChild(renderer.domElement)
+      }
     }
-  }, [isLoading, duration, onComplete])
+  }, [isLoading, duration])
+
+  const handleCompletion = () => {
+    // Exit Animation sequence
+    const tl = gsap.timeline({
+      onComplete: () => {
+        if (onComplete) onComplete()
+      }
+    })
+
+    if (overlayRef.current) {
+      // White flash glitch
+      tl.to(overlayRef.current, {
+        backgroundColor: "white",
+        opacity: 0.8,
+        duration: 0.05,
+        yoyo: true,
+        repeat: 1
+      })
+      // Fade out everything
+      .to(containerRef.current, {
+        opacity: 0,
+        duration: 0.5,
+        ease: "power2.in"
+      })
+    }
+  }
+
+  if (!isLoading) return null
 
   return (
-    <AnimatePresence>
-      {isLoading && (
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0, scale: 1.1 }}
-          transition={{ duration: 0.6, exit: { duration: 0.8 } }}
-          className="fixed inset-0 z-50 flex items-center justify-center overflow-hidden"
-          style={{
-            background: 'linear-gradient(135deg, #0f0c29, #302b63, #24243e)',
-            backgroundSize: '400% 400%'
-          }}
-        >
-          {/* Animated Gradient Background */}
-          <motion.div
-            className="absolute inset-0"
-            animate={{
-              background: [
-                'radial-gradient(circle at 20% 50%, rgba(139, 92, 246, 0.4) 0%, transparent 60%)',
-                'radial-gradient(circle at 80% 50%, rgba(236, 72, 153, 0.4) 0%, transparent 60%)',
-                'radial-gradient(circle at 50% 80%, rgba(59, 130, 246, 0.4) 0%, transparent 60%)',
-                'radial-gradient(circle at 20% 50%, rgba(139, 92, 246, 0.4) 0%, transparent 60%)',
-              ],
-            }}
-            transition={{ duration: 10, repeat: Infinity, ease: "linear" }}
-          />
+    <div 
+      ref={overlayRef}
+      className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-[#03040c] overflow-hidden"
+    >
+      {/* WebGL Canvas Container */}
+      <div ref={containerRef} className="absolute inset-0 z-0" />
 
-          {/* Grid Background */}
-          <div 
-            className="absolute inset-0 opacity-[0.03]"
-            style={{
-              backgroundImage: `
-                linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px)
-              `,
-              backgroundSize: '80px 80px'
-            }}
-          />
+      {/* Grid Overlay (Static Texture) */}
+      <div 
+        className="absolute inset-0 z-10 pointer-events-none opacity-10"
+        style={{
+          backgroundImage: `
+            linear-gradient(rgba(255,255,255,0.2) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255,255,255,0.2) 1px, transparent 1px)
+          `,
+          backgroundSize: '40px 40px'
+        }}
+      />
 
-          {/* Floating Particles */}
-          <div className="absolute inset-0">
-            {[...Array(40)].map((_, i) => (
-              <motion.div
-                key={i}
-                className="absolute rounded-full"
-                style={{
-                  left: `${Math.random() * 100}%`,
-                  top: `${Math.random() * 100}%`,
-                  width: `${2 + Math.random() * 4}px`,
-                  height: `${2 + Math.random() * 4}px`,
-                  background: [
-                    'rgba(139, 92, 246, 0.6)',
-                    'rgba(236, 72, 153, 0.6)',
-                    'rgba(59, 130, 246, 0.6)',
-                    'rgba(16, 185, 129, 0.6)',
-                  ][Math.floor(Math.random() * 4)],
-                  boxShadow: `0 0 ${10 + Math.random() * 20}px currentColor`
-                }}
-                animate={{
-                  y: [0, -200, 0],
-                  x: [0, Math.random() * 100 - 50, 0],
-                  opacity: [0, 0.8, 0],
-                  scale: [0, 1.5, 0],
-                }}
-                transition={{
-                  duration: 4 + Math.random() * 4,
-                  repeat: Infinity,
-                  delay: Math.random() * 4,
-                  ease: "easeInOut"
-                }}
-              />
-            ))}
+      {/* Center Content */}
+      <div className="relative z-20 w-full max-w-md px-8 flex flex-col items-center">
+        
+        {/* Large Percent Number */}
+        <div className="relative mb-8">
+          <h1 className="text-8xl font-black text-transparent bg-clip-text bg-gradient-to-b from-white to-white/0 tracking-tighter"
+              style={{ fontFamily: '"JetBrains Mono", monospace' }}>
+            {progress}
+          </h1>
+          <span className="absolute top-0 -right-6 text-2xl font-bold text-purple-500">%</span>
+          
+          {/* Glitch Shadow Clone */}
+          <h1 className="absolute inset-0 text-8xl font-black text-purple-600/30 blur-sm animate-pulse"
+               style={{ transform: 'translate(2px, 2px)', fontFamily: '"JetBrains Mono", monospace' }}>
+            {progress}
+          </h1>
+        </div>
+
+        {/* Text Info */}
+        <div ref={textRef} className="text-center space-y-2 mb-12">
+          <h2 className="text-2xl font-bold text-white tracking-widest uppercase">
+            System Initialize
+          </h2>
+          <div className="flex items-center justify-center gap-2 text-xs font-mono text-purple-300/70">
+             <span>ID: {Math.random().toString(36).substring(7).toUpperCase()}</span>
+             <span>•</span>
+             <span>MEM: OK</span>
+             <span>•</span>
+             <span>NET: SECURE</span>
           </div>
+        </div>
 
-          {/* Main QR Code Container */}
-          <div className="relative z-10">
-            {/* Outer Glow Rings */}
-            {[0, 1, 2].map((ring) => (
-              <motion.div
-                key={ring}
-                className="absolute inset-0 rounded-3xl"
-                style={{
-                  width: `${350 + ring * 40}px`,
-                  height: `${350 + ring * 40}px`,
-                  left: `${-20 - ring * 20}px`,
-                  top: `${-20 - ring * 20}px`,
-                  border: `2px solid rgba(139, 92, 246, ${0.3 - ring * 0.08})`,
-                  boxShadow: `0 0 ${30 + ring * 20}px rgba(139, 92, 246, ${0.2 - ring * 0.05})`
-                }}
-                animate={{
-                  rotate: ring % 2 === 0 ? 360 : -360,
-                  scale: [1, 1.05, 1],
-                  opacity: [0.3, 0.6, 0.3]
-                }}
-                transition={{
-                  rotate: { duration: 20 + ring * 5, repeat: Infinity, ease: "linear" },
-                  scale: { duration: 3, repeat: Infinity, ease: "easeInOut" },
-                  opacity: { duration: 3, repeat: Infinity, ease: "easeInOut" }
-                }}
-              />
-            ))}
+        {/* Loading Bar */}
+        <div className="w-full h-1 bg-white/10 rounded-full overflow-hidden relative">
+           <div 
+             ref={barRef}
+             className="absolute top-0 left-0 h-full w-full bg-gradient-to-r from-purple-500 via-pink-500 to-blue-500 origin-left"
+             style={{ transform: 'scaleX(0)' }}
+           />
+        </div>
 
-            {/* QR Code SVG Container */}
-            <motion.div
-              initial={{ scale: 0.5, opacity: 0, rotateY: -180 }}
-              animate={{ scale: 1, opacity: 1, rotateY: 0 }}
-              transition={{ duration: 1, ease: "easeOut" }}
-              className="relative"
-              style={{
-                transformStyle: 'preserve-3d',
-                perspective: '1000px'
-              }}
-            >
-              {/* Main QR Code */}
-              <div className="relative bg-white rounded-2xl p-6 shadow-2xl">
-                <svg
-                  width="300"
-                  height="300"
-                  viewBox="0 0 210 210"
-                  className="relative z-10"
-                >
-                  <defs>
-                    {/* Gradient Definitions */}
-                    <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop offset="0%" style={{ stopColor: '#667eea', stopOpacity: 1 }} />
-                      <stop offset="100%" style={{ stopColor: '#764ba2', stopOpacity: 1 }} />
-                    </linearGradient>
-                    
-                    <linearGradient id="grad2" x1="100%" y1="0%" x2="0%" y2="100%">
-                      <stop offset="0%" style={{ stopColor: '#f093fb', stopOpacity: 1 }} />
-                      <stop offset="100%" style={{ stopColor: '#f5576c', stopOpacity: 1 }} />
-                    </linearGradient>
+        {/* Bottom Status */}
+        <div className="absolute bottom-[-100px] text-[10px] text-white/20 font-mono w-full text-center">
+           LOADING ASSETS ... SHADERS COMPILING ... NEURAL NET SYNC
+        </div>
 
-                    <linearGradient id="grad3" x1="0%" y1="100%" x2="100%" y2="0%">
-                      <stop offset="0%" style={{ stopColor: '#4facfe', stopOpacity: 1 }} />
-                      <stop offset="100%" style={{ stopColor: '#00f2fe', stopOpacity: 1 }} />
-                    </linearGradient>
-
-                    {/* Filter for Glow */}
-                    <filter id="glow">
-                      <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
-                      <feMerge>
-                        <feMergeNode in="coloredBlur"/>
-                        <feMergeNode in="SourceGraphic"/>
-                      </feMerge>
-                    </filter>
-                  </defs>
-
-                  {/* Top-Left Finder Pattern */}
-                  <g filter="url(#glow)">
-                    <motion.rect
-                      x="7" y="7" width="63" height="63"
-                      fill="none"
-                      stroke="url(#grad1)"
-                      strokeWidth="7"
-                      rx="6"
-                      initial={{ pathLength: 0, opacity: 0 }}
-                      animate={{ pathLength: 1, opacity: 1 }}
-                      transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
-                    />
-                    <motion.rect
-                      x="21" y="21" width="35" height="35"
-                      fill="none"
-                      stroke="url(#grad1)"
-                      strokeWidth="7"
-                      rx="4"
-                      initial={{ pathLength: 0, opacity: 0 }}
-                      animate={{ pathLength: 1, opacity: 1 }}
-                      transition={{ duration: 0.8, delay: 0.4, ease: "easeOut" }}
-                    />
-                    <motion.rect
-                      x="28" y="28" width="21" height="21"
-                      fill="url(#grad1)"
-                      rx="3"
-                      initial={{ scale: 0, opacity: 0 }}
-                      animate={{ 
-                        scale: [0, 1.2, 1],
-                        opacity: 1
-                      }}
-                      transition={{ duration: 0.6, delay: 0.6, type: "spring", stiffness: 200 }}
-                    />
-                  </g>
-
-                  {/* Top-Right Finder Pattern */}
-                  <g filter="url(#glow)">
-                    <motion.rect
-                      x="140" y="7" width="63" height="63"
-                      fill="none"
-                      stroke="url(#grad2)"
-                      strokeWidth="7"
-                      rx="6"
-                      initial={{ pathLength: 0, opacity: 0 }}
-                      animate={{ pathLength: 1, opacity: 1 }}
-                      transition={{ duration: 0.8, delay: 0.3, ease: "easeOut" }}
-                    />
-                    <motion.rect
-                      x="154" y="21" width="35" height="35"
-                      fill="none"
-                      stroke="url(#grad2)"
-                      strokeWidth="7"
-                      rx="4"
-                      initial={{ pathLength: 0, opacity: 0 }}
-                      animate={{ pathLength: 1, opacity: 1 }}
-                      transition={{ duration: 0.8, delay: 0.5, ease: "easeOut" }}
-                    />
-                    <motion.rect
-                      x="161" y="28" width="21" height="21"
-                      fill="url(#grad2)"
-                      rx="3"
-                      initial={{ scale: 0, opacity: 0 }}
-                      animate={{ 
-                        scale: [0, 1.2, 1],
-                        opacity: 1
-                      }}
-                      transition={{ duration: 0.6, delay: 0.7, type: "spring", stiffness: 200 }}
-                    />
-                  </g>
-
-                  {/* Bottom-Left Finder Pattern */}
-                  <g filter="url(#glow)">
-                    <motion.rect
-                      x="7" y="140" width="63" height="63"
-                      fill="none"
-                      stroke="url(#grad3)"
-                      strokeWidth="7"
-                      rx="6"
-                      initial={{ pathLength: 0, opacity: 0 }}
-                      animate={{ pathLength: 1, opacity: 1 }}
-                      transition={{ duration: 0.8, delay: 0.4, ease: "easeOut" }}
-                    />
-                    <motion.rect
-                      x="21" y="154" width="35" height="35"
-                      fill="none"
-                      stroke="url(#grad3)"
-                      strokeWidth="7"
-                      rx="4"
-                      initial={{ pathLength: 0, opacity: 0 }}
-                      animate={{ pathLength: 1, opacity: 1 }}
-                      transition={{ duration: 0.8, delay: 0.6, ease: "easeOut" }}
-                    />
-                    <motion.rect
-                      x="28" y="161" width="21" height="21"
-                      fill="url(#grad3)"
-                      rx="3"
-                      initial={{ scale: 0, opacity: 0 }}
-                      animate={{ 
-                        scale: [0, 1.2, 1],
-                        opacity: 1
-                      }}
-                      transition={{ duration: 0.6, delay: 0.8, type: "spring", stiffness: 200 }}
-                    />
-                  </g>
-
-                  {/* Animated Data Modules - Center Area */}
-                  {(() => {
-                    const modules = []
-                    const moduleSize = 7
-                    const gap = 7
-                    
-                    // Create pattern in center area
-                    for (let row = 0; row < 21; row++) {
-                      for (let col = 0; col < 21; col++) {
-                        // Skip finder pattern areas
-                        if (
-                          (row < 10 && col < 10) ||
-                          (row < 10 && col > 11) ||
-                          (row > 11 && col < 10)
-                        ) continue
-                        
-                        // Create interesting pattern
-                        const shouldShow = (row + col) % 3 !== 0 || Math.random() > 0.3
-                        
-                        if (shouldShow) {
-                          const x = col * gap
-                          const y = row * gap
-                          const delay = 0.9 + (row + col) * 0.015
-                          const gradients = ['url(#grad1)', 'url(#grad2)', 'url(#grad3)']
-                          const gradient = gradients[Math.floor(Math.random() * gradients.length)]
-                          
-                          modules.push(
-                            <motion.rect
-                              key={`${row}-${col}`}
-                              x={x}
-                              y={y}
-                              width={moduleSize}
-                              height={moduleSize}
-                              fill={gradient}
-                              rx="1.5"
-                              filter="url(#glow)"
-                              initial={{ scale: 0, opacity: 0, rotate: -180 }}
-                              animate={{ 
-                                scale: [0, 1.3, 1], 
-                                opacity: [0, 1, 1],
-                                rotate: 0
-                              }}
-                              transition={{ 
-                                duration: 0.5, 
-                                delay,
-                                type: "spring",
-                                stiffness: 250,
-                                damping: 15
-                              }}
-                            />
-                          )
-                        }
-                      }
-                    }
-                    return modules
-                  })()}
-
-                  {/* Timing Patterns with Gradient */}
-                  {/* Horizontal */}
-                  {[...Array(21)].map((_, i) => {
-                    if (i < 8 || i > 11) return null
-                    return (
-                      <motion.rect
-                        key={`h-${i}`}
-                        x={i * 7}
-                        y={49}
-                        width={7}
-                        height={7}
-                        fill={i % 2 === 0 ? 'url(#grad1)' : 'transparent'}
-                        rx="1"
-                        initial={{ opacity: 0, scale: 0 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        transition={{ delay: 1.3 + i * 0.03, type: "spring" }}
-                      />
-                    )
-                  })}
-                  
-                  {/* Vertical */}
-                  {[...Array(21)].map((_, i) => {
-                    if (i < 8 || i > 11) return null
-                    return (
-                      <motion.rect
-                        key={`v-${i}`}
-                        x={49}
-                        y={i * 7}
-                        width={7}
-                        height={7}
-                        fill={i % 2 === 0 ? 'url(#grad2)' : 'transparent'}
-                        rx="1"
-                        initial={{ opacity: 0, scale: 0 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        transition={{ delay: 1.3 + i * 0.03, type: "spring" }}
-                      />
-                    )
-                  })}
-
-                  {/* Scanning Lines Effect - Horizontal */}
-                  <motion.line
-                    x1="0"
-                    y1="0"
-                    x2="210"
-                    y2="0"
-                    stroke="url(#grad1)"
-                    strokeWidth="3"
-                    opacity="0.6"
-                    filter="url(#glow)"
-                    initial={{ y1: 0, y2: 0 }}
-                    animate={{ y1: 210, y2: 210 }}
-                    transition={{
-                      duration: 2.5,
-                      repeat: Infinity,
-                      ease: "linear",
-                      delay: 1.5
-                    }}
-                  />
-
-                  {/* Scanning Lines Effect - Vertical */}
-                  <motion.line
-                    x1="0"
-                    y1="0"
-                    x2="0"
-                    y2="210"
-                    stroke="url(#grad2)"
-                    strokeWidth="3"
-                    opacity="0.6"
-                    filter="url(#glow)"
-                    initial={{ x1: 0, x2: 0 }}
-                    animate={{ x1: 210, x2: 210 }}
-                    transition={{
-                      duration: 2.5,
-                      repeat: Infinity,
-                      ease: "linear",
-                      delay: 2.7
-                    }}
-                  />
-                </svg>
-
-                {/* Inner Glow Effect */}
-                <motion.div
-                  className="absolute inset-0 rounded-2xl"
-                  style={{
-                    background: 'radial-gradient(circle at center, rgba(139, 92, 246, 0.1) 0%, transparent 70%)',
-                  }}
-                  animate={{
-                    scale: [1, 1.05, 1],
-                    opacity: [0.3, 0.6, 0.3]
-                  }}
-                  transition={{
-                    duration: 2,
-                    repeat: Infinity,
-                    ease: "easeInOut"
-                  }}
-                />
-              </div>
-
-              {/* Corner Brackets - Premium Style */}
-              <motion.div
-                className="absolute -top-6 -left-6 w-16 h-16"
-                initial={{ opacity: 0, x: -20, y: -20 }}
-                animate={{ opacity: 1, x: 0, y: 0 }}
-                transition={{ delay: 0.5, type: "spring" }}
-              >
-                <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-purple-400 to-transparent rounded-full" />
-                <div className="absolute top-0 left-0 w-1 h-full bg-gradient-to-b from-purple-400 to-transparent rounded-full" />
-              </motion.div>
-              
-              <motion.div
-                className="absolute -top-6 -right-6 w-16 h-16"
-                initial={{ opacity: 0, x: 20, y: -20 }}
-                animate={{ opacity: 1, x: 0, y: 0 }}
-                transition={{ delay: 0.6, type: "spring" }}
-              >
-                <div className="absolute top-0 right-0 w-full h-1 bg-gradient-to-l from-pink-400 to-transparent rounded-full" />
-                <div className="absolute top-0 right-0 w-1 h-full bg-gradient-to-b from-pink-400 to-transparent rounded-full" />
-              </motion.div>
-              
-              <motion.div
-                className="absolute -bottom-6 -left-6 w-16 h-16"
-                initial={{ opacity: 0, x: -20, y: 20 }}
-                animate={{ opacity: 1, x: 0, y: 0 }}
-                transition={{ delay: 0.7, type: "spring" }}
-              >
-                <div className="absolute bottom-0 left-0 w-full h-1 bg-gradient-to-r from-blue-400 to-transparent rounded-full" />
-                <div className="absolute bottom-0 left-0 w-1 h-full bg-gradient-to-t from-blue-400 to-transparent rounded-full" />
-              </motion.div>
-              
-              <motion.div
-                className="absolute -bottom-6 -right-6 w-16 h-16"
-                initial={{ opacity: 0, x: 20, y: 20 }}
-                animate={{ opacity: 1, x: 0, y: 0 }}
-                transition={{ delay: 0.8, type: "spring" }}
-              >
-                <div className="absolute bottom-0 right-0 w-full h-1 bg-gradient-to-l from-cyan-400 to-transparent rounded-full" />
-                <div className="absolute bottom-0 right-0 w-1 h-full bg-gradient-to-t from-cyan-400 to-transparent rounded-full" />
-              </motion.div>
-            </motion.div>
-          </div>
-
-          {/* Bottom Section */}
-          <div className="absolute bottom-0 left-0 right-0 pb-16 px-8">
-            {/* Brand Text */}
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 1, duration: 0.8 }}
-              className="text-center mb-8"
-            >
-              <motion.h1 
-                className="text-5xl font-bold mb-3 bg-gradient-to-r from-purple-300 via-pink-300 to-blue-300 bg-clip-text text-transparent"
-                animate={{
-                  backgroundPosition: ['0% 50%', '100% 50%', '0% 50%']
-                }}
-                style={{
-                  backgroundSize: '200% auto'
-                }}
-                transition={{
-                  duration: 5,
-                  repeat: Infinity,
-                  ease: "linear"
-                }}
-              >
-                QRATEX
-              </motion.h1>
-              
-              <motion.p 
-                className="text-gray-300 text-lg font-light tracking-wide"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 1.3 }}
-              >
-                Yapay Zeka Destekli İş Zekası Platformu
-              </motion.p>
-
-              {/* Loading Dots */}
-              <motion.div
-                className="flex justify-center space-x-2 mt-4"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 1.5 }}
-              >
-                {[...Array(3)].map((_, i) => (
-                  <motion.div
-                    key={i}
-                    className="w-2.5 h-2.5 rounded-full bg-gradient-to-r from-purple-400 to-pink-400"
-                    animate={{
-                      y: [0, -15, 0],
-                      scale: [1, 1.2, 1],
-                      opacity: [0.5, 1, 0.5]
-                    }}
-                    transition={{
-                      duration: 1,
-                      repeat: Infinity,
-                      delay: i * 0.15,
-                      ease: "easeInOut"
-                    }}
-                  />
-                ))}
-              </motion.div>
-            </motion.div>
-
-            {/* Progress Bar - Premium Style */}
-            <motion.div
-              initial={{ opacity: 0, scaleX: 0 }}
-              animate={{ opacity: 1, scaleX: 1 }}
-              transition={{ delay: 1.2, duration: 0.8 }}
-              className="max-w-xl mx-auto"
-            >
-              <div className="relative h-2 bg-white/5 rounded-full overflow-hidden backdrop-blur-xl border border-white/10 shadow-2xl">
-                <motion.div
-                  className="h-full relative rounded-full overflow-hidden"
-                  style={{
-                    background: 'linear-gradient(90deg, #667eea, #764ba2, #f093fb, #667eea)',
-                    backgroundSize: '200% 100%'
-                  }}
-                  initial={{ width: 0 }}
-                  animate={{ 
-                    width: `${progress}%`,
-                    backgroundPosition: ['0% 0%', '200% 0%']
-                  }}
-                  transition={{ 
-                    width: { duration: 0.3 },
-                    backgroundPosition: { duration: 2, repeat: Infinity, ease: "linear" }
-                  }}
-                >
-                  {/* Shine Effect */}
-                  <motion.div
-                    className="absolute inset-0 bg-gradient-to-r from-transparent via-white/40 to-transparent"
-                    animate={{ x: ['-100%', '200%'] }}
-                    transition={{ 
-                      duration: 1.5, 
-                      repeat: Infinity, 
-                      ease: "easeInOut",
-                      repeatDelay: 0.5
-                    }}
-                  />
-                  
-                  {/* Glow Effect */}
-                  <div 
-                    className="absolute inset-0"
-                    style={{
-                      boxShadow: '0 0 20px rgba(139, 92, 246, 0.8), 0 0 40px rgba(139, 92, 246, 0.4)'
-                    }}
-                  />
-                </motion.div>
-              </div>
-              
-              {/* Progress Text */}
-              <div className="flex justify-between items-center mt-3 px-1">
-                <motion.span 
-                  className="text-sm text-gray-400 font-medium"
-                  animate={{ opacity: [0.5, 1, 0.5] }}
-                  transition={{ duration: 2, repeat: Infinity }}
-                >
-                  Sistem Hazırlanıyor...
-                </motion.span>
-                <motion.span 
-                  className="text-sm font-bold bg-gradient-to-r from-purple-300 to-pink-300 bg-clip-text text-transparent tabular-nums"
-                  key={Math.round(progress)}
-                  initial={{ scale: 1.2 }}
-                  animate={{ scale: 1 }}
-                  transition={{ type: "spring", stiffness: 300 }}
-                >
-                  {Math.round(progress)}%
-                </motion.span>
-              </div>
-
-              {/* Progress Status Messages */}
-              <motion.div
-                className="text-center mt-4"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 1.5 }}
-              >
-                <motion.p
-                  className="text-xs text-gray-500 font-medium tracking-wider uppercase"
-                  animate={{ opacity: [0.4, 1, 0.4] }}
-                  transition={{ duration: 2, repeat: Infinity }}
-                >
-                  {progress < 30 && "🚀 Sistem Başlatılıyor..."}
-                  {progress >= 30 && progress < 60 && "🤖 AI Motor Yükleniyor..."}
-                  {progress >= 60 && progress < 90 && "📊 Dashboard Hazırlanıyor..."}
-                  {progress >= 90 && "✨ Neredeyse Hazır..."}
-                </motion.p>
-              </motion.div>
-            </motion.div>
-          </div>
-
-          {/* Decorative Corner Elements */}
-          <motion.div
-            className="absolute top-8 left-8 w-24 h-24 opacity-20"
-            animate={{ rotate: 360 }}
-            transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-          >
-            <div className="w-full h-full border-2 border-purple-400 rounded-full" />
-            <div className="absolute inset-2 border-2 border-pink-400 rounded-full" />
-          </motion.div>
-
-          <motion.div
-            className="absolute bottom-8 right-8 w-32 h-32 opacity-20"
-            animate={{ rotate: -360 }}
-            transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
-          >
-            <div className="w-full h-full border-2 border-blue-400 rounded-full" />
-            <div className="absolute inset-3 border-2 border-cyan-400 rounded-full" />
-          </motion.div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+      </div>
+    </div>
   )
 }
 

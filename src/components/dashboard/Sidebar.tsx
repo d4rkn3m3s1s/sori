@@ -90,27 +90,15 @@ function Sidebar({ userType }: SidebarProps) {
     { icon: LayoutDashboard, label: 'Dashboard', path: '/customer/dashboard' }, 
     { icon: MessageSquare, label: 'My Feedback', path: '/customer/feedback' },  
     { icon: Trophy, label: 'Rozetler', path: '/customer/badges', badge: 'New' },
-    { icon: Award, label: 'Liderlik Tablosu', path: '/customer/leaderboard' },  
-    { icon: TrendingUp, label: 'Canlı Liderlik', path: '/customer/live-leaderboard', badge: 'Hot' },                                                            
-    { icon: BarChart3, label: 'İstatistik Dashboard', path: '/customer/stats-dashboard', badge: 'New' },                                                        
-    { icon: Heart, label: 'Sosyal Sorumluluk', path: '/customer/donations', badge: 'Hot' },                                                                     
-    { icon: Gift, label: 'Ödül Havuzu', path: '/customer/reward-pool', badge: 'Hot' },                                                                          
-    { icon: Gift, label: 'Sürpriz Kutular', path: '/customer/surprise-gifts', badge: 'New' },                                                                   
-    { icon: Bot, label: 'AI Asistan', path: '/customer/ai-assistant', badge: 'AI' },                                                                            
-    { icon: Camera, label: 'AR Tarayıcı', path: '/customer/ar-scanner', badge: 'AR' },                                                                          
-    { icon: MapPin, label: 'Harita & Keşif', path: '/customer/map-explorer', badge: 'New' },                                                                    
-    { icon: Brain, label: 'AI Trainer', path: '/customer/ai-trainer', badge: 'AI' },                                                                            
-    { icon: Receipt, label: 'Fişlerim', path: '/customer/receipts', badge: 'New' },                                                                             
-    { icon: BarChart3, label: 'Analytics', path: '/customer/analytics' },       
-    { icon: TrendingUp, label: 'Gelişmiş Analitik', path: '/customer/enhanced-analytics', badge: 'New' },                                                       
-    { icon: Target, label: 'Hedeflerim', path: '/customer/goals', badge: 'New' },                                                                               
-    { icon: Palette, label: 'Profil Özelleştir', path: '/customer/profile-customization', badge: 'New' },                                                       
-    { icon: Gift, label: 'Ödül Dükkanı', path: '/customer/reward-store', badge: 'New' },                                                                        
-    { icon: Zap, label: 'Günlük Görevler', path: '/customer/quests', badge: 'New' },                                                                            
-    { icon: Clock, label: 'Etkinlik Geçmişi', path: '/customer/activity-log', badge: 'New' },                                                                   
-    { icon: Bell, label: 'Gelişmiş Bildirimler', path: '/customer/enhanced-notifications', badge: 'New' },                                                      
-    { icon: TrendingUp, label: 'Analiz & Takip', path: '/customer/trends', badge: 'Hot' },                                                                      
-    { icon: QrCode, label: 'QR Scanner', path: '/customer/scanner' },
+    { icon: TrendingUp, label: 'Liderlik Tablosu', path: '/customer/live-leaderboard', badge: 'Hot' },                                                            
+    { icon: TrendingUp, label: 'Analiz & İstatistik', path: '/customer/trends', badge: 'Hot' },                                                                      
+    { icon: Heart, label: 'Sosyal Sorumluluk', path: '/customer/donations', badge: 'Hot' },
+    { icon: Gift, label: 'Ödül Havuzu & Sürpriz Kutular', path: '/customer/reward-pool', badge: 'Hot' },
+    { icon: Bot, label: 'AI Asistan', path: '/customer/ai-assistant', badge: 'AI' },
+    { icon: MapPin, label: 'Harita & Keşif', path: '/customer/map-explorer', badge: 'New' },
+    { icon: Receipt, label: 'Fişlerim', path: '/customer/receipts', badge: 'New' },
+    { icon: Zap, label: 'Günlük Görevler', path: '/customer/quests', badge: 'New' },
+    { icon: Clock, label: 'Etkinlik Geçmişi', path: '/customer/activity-log', badge: 'New' },
     { icon: Settings, label: 'Settings', path: '/customer/settings' }
   ]
 
@@ -221,7 +209,7 @@ function Sidebar({ userType }: SidebarProps) {
                     onError={(e) => {
                       e.currentTarget.src = userType === 'dealer' 
                         ? '/images/avatar/AVATAR ERKEK 1.svg'
-                        : '/images/avatar/AVATAR KADIN 5.svg'
+                        : '/images/avatar/AVATAR KADIN 10.svg'
                     }}
                   />
                 ) : profile?.avatar ? (
@@ -230,7 +218,7 @@ function Sidebar({ userType }: SidebarProps) {
                   <img
                     src={userType === 'dealer' 
                       ? '/images/avatar/AVATAR ERKEK 1.svg'
-                      : '/images/avatar/AVATAR KADIN 5.svg'
+                      : '/images/avatar/AVATAR KADIN 10.svg'
                     }
                     alt="Profile"
                     className="w-full h-full object-cover"

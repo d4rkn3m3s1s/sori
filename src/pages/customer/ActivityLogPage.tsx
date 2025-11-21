@@ -8,6 +8,7 @@ import {
 } from 'lucide-react'
 import Sidebar from '../../components/dashboard/Sidebar'
 import Header from '../../components/dashboard/Header'
+import { NeoCharityWrapper, AuroraScene } from '../../components/ui/NeoCharityWrapper'
 
 interface Activity {
   id: string
@@ -228,18 +229,19 @@ function ActivityLogPage() {
   const totalPoints = filteredActivities.reduce((sum, a) => sum + (a.points || 0), 0)
 
   return (
-    <div className="flex h-screen bg-gray-50 dark:bg-gray-900">
+    <NeoCharityWrapper>
+      <AuroraScene />
       <Sidebar userType="customer" />
       
-      <div className="flex-1 flex flex-col overflow-hidden">
+      <div className="flex-1 flex flex-col overflow-hidden relative z-10">
         <Header 
           title="📜 Etkinlik Geçmişi" 
           subtitle="Tüm aktivitelerini görüntüle"
           userType="customer" 
         />
         
-        <main className="flex-1 overflow-y-auto p-6">
-          <div className="max-w-5xl mx-auto space-y-6">
+        <main className="flex-1 overflow-y-auto p-6 relative">
+          <div className="max-w-5xl mx-auto space-y-6 relative z-10">
             
             {/* Stats */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -427,7 +429,7 @@ function ActivityLogPage() {
           </div>
         </main>
       </div>
-    </div>
+    </NeoCharityWrapper>
   )
 }
 

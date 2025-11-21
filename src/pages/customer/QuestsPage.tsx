@@ -6,6 +6,7 @@ import Sidebar from '../../components/dashboard/Sidebar'
 import Header from '../../components/dashboard/Header'
 import { DAILY_QUESTS, WEEKLY_QUESTS, SPECIAL_QUESTS, DIFFICULTY_LABELS, calculateQuestStats, Quest } from '../../data/quests'
 import confetti from 'canvas-confetti'
+import { NeoCharityWrapper, AuroraScene } from '../../components/ui/NeoCharityWrapper'
 
 function QuestsPage() {
   const [dailyQuests, setDailyQuests] = useState<Quest[]>(DAILY_QUESTS)
@@ -41,13 +42,13 @@ function QuestsPage() {
 
   const getDifficultyChip = (difficulty: Quest['difficulty']) => {
     const config = DIFFICULTY_LABELS[difficulty]
-    const colorMap = {
-      easy: 'success',
-      medium: 'warning',
-      hard: 'danger'
+    const gradientMap: Record<string, string> = {
+      easy: 'from-green-400 to-emerald-500',
+      medium: 'from-yellow-400 to-orange-500',
+      hard: 'from-red-400 to-pink-500'
     }
     return (
-      <Chip size="sm" color={colorMap[difficulty] as any} variant="flat">
+      <Chip size="sm" className={`bg-gradient-to-r ${gradientMap[difficulty]} text-white font-semibold`}>
         {config.label}
       </Chip>
     )
@@ -80,11 +81,12 @@ function QuestsPage() {
         className="cursor-pointer"
       >
         <Card 
-          className={`relative overflow-hidden ${
-            quest.completed ? 'border-2 border-green-500 opacity-75' : ''
+          className={`relative bg-black/40 border border-white/10 backdrop-blur-2xl shadow-[0_8px_32px_rgba(139,92,246,0.3)] overflow-hidden ${
+            quest.completed ? 'border-green-400/30 opacity-75' : ''
           } ${isClaimable ? 'ring-2 ring-purple-500 shadow-lg shadow-purple-500/20' : ''}`}
         >
-          <CardBody className="p-6">
+          <div className="absolute inset-0 bg-gradient-to-br from-purple-500/5 via-pink-500/5 to-blue-500/5" />
+          <CardBody className="p-6 relative z-10">
             {/* Header */}
             <div className="flex items-start justify-between mb-4">
               <div className="flex items-start space-x-3">
@@ -94,10 +96,10 @@ function QuestsPage() {
                   {quest.icon}
                 </div>
                 <div>
-                  <h3 className="font-bold text-lg text-gray-900 dark:text-white">
+                  <h3 className="font-bold text-lg text-white">
                     {quest.title}
                   </h3>
-                  <p className="text-sm text-gray-600 dark:text-gray-400">
+                  <p className="text-sm text-white/70">
                     {quest.description}
                   </p>
                 </div>
@@ -121,7 +123,7 @@ function QuestsPage() {
             {!quest.completed && (
               <div className="mb-4">
                 <div className="flex justify-between items-center mb-2">
-                  <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
+                  <span className="text-sm font-medium text-white/80">
                     İlerleme
                   </span>
                   <span className="text-sm font-bold" style={{ color: quest.color }}>
@@ -139,10 +141,10 @@ function QuestsPage() {
             )}
 
             {/* Time & Reward */}
-            <div className="flex items-center justify-between pt-4 border-t border-gray-200 dark:border-gray-700">
+            <div className="flex items-center justify-between pt-4 border-t border-white/10">
               <div className="flex items-center space-x-4">
                 {quest.expiresAt && !quest.completed && (
-                  <div className="flex items-center space-x-1 text-xs text-gray-600 dark:text-gray-400">
+                  <div className="flex items-center space-x-1 text-xs text-white/60">
                     <Clock className="w-4 h-4" />
                     <span>{getTimeRemaining(quest.expiresAt)}</span>
                   </div>
@@ -155,12 +157,12 @@ function QuestsPage() {
                   +{quest.reward.points} puan
                 </Chip>
                 {quest.reward.badge && (
-                  <Chip size="sm" variant="flat" color="secondary">
+                  <Chip size="sm" className="bg-gradient-to-r from-yellow-400 to-orange-500 text-black font-semibold">
                     🏆 Rozet
                   </Chip>
                 )}
                 {quest.reward.boost && (
-                  <Chip size="sm" variant="flat" color="warning">
+                  <Chip size="sm" className="bg-gradient-to-r from-orange-400 to-red-500 text-white font-semibold">
                     ⚡ Boost
                   </Chip>
                 )}
@@ -169,7 +171,7 @@ function QuestsPage() {
               {isClaimable && (
                 <Button
                   size="sm"
-                  className="bg-gradient-to-r from-purple-500 to-pink-500 text-white font-bold"
+                  className="bg-gradient-to-r from-purple-500 to-pink-500 text-white font-bold shadow-[0_4px_20px_rgba(139,92,246,0.4)] hover:shadow-[0_6px_30px_rgba(139,92,246,0.6)]"
                   onPress={() => handleClaimReward(quest.id, type)}
                   startContent={<Trophy className="w-4 h-4" />}
                 >
@@ -184,18 +186,19 @@ function QuestsPage() {
   }
 
   return (
-    <div className="flex h-screen bg-gray-50 dark:bg-gray-900">
+    <NeoCharityWrapper>
+      <AuroraScene />
       <Sidebar userType="customer" />
       
-      <div className="flex-1 flex flex-col overflow-hidden">
+      <div className="flex-1 flex flex-col overflow-hidden relative z-10">
         <Header 
           title="🎮 Günlük Görevler" 
           subtitle="Görevleri tamamla, ödülleri topla!"
           userType="customer" 
         />
         
-        <main className="flex-1 overflow-y-auto p-6">
-          <div className="max-w-7xl mx-auto space-y-6">
+        <main className="flex-1 overflow-y-auto p-6 relative bg-[#03040c]">
+          <div className="max-w-7xl mx-auto space-y-6 relative z-10">
             
             {/* Overall Stats */}
             <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
@@ -278,13 +281,14 @@ function QuestsPage() {
             </div>
 
             {/* Overall Progress */}
-            <Card>
-              <CardBody className="p-6">
+            <Card className="relative bg-black/40 border border-white/10 backdrop-blur-2xl shadow-[0_8px_32px_rgba(139,92,246,0.3)]">
+              <div className="absolute inset-0 bg-gradient-to-br from-purple-500/10 via-pink-500/10 to-blue-500/10" />
+              <CardBody className="p-6 relative z-10">
                 <div className="flex items-center justify-between mb-2">
-                  <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
+                  <h3 className="text-lg font-semibold bg-gradient-to-r from-white via-purple-200 to-pink-200 bg-clip-text text-transparent">
                     Genel İlerleme
                   </h3>
-                  <span className="text-sm font-bold text-purple-600">
+                  <span className="text-sm font-bold text-purple-300">
                     {allCompleted}/{allTotal}
                   </span>
                 </div>
@@ -299,8 +303,9 @@ function QuestsPage() {
             </Card>
 
             {/* Quest Tabs */}
-            <Card>
-              <CardBody className="p-4">
+            <Card className="relative bg-black/40 border border-white/10 backdrop-blur-2xl shadow-[0_8px_32px_rgba(139,92,246,0.3)]">
+              <div className="absolute inset-0 bg-gradient-to-br from-purple-500/10 via-pink-500/10 to-blue-500/10" />
+              <CardBody className="p-4 relative z-10">
                 <Tabs
                   selectedKey={selectedTab}
                   onSelectionChange={(key) => setSelectedTab(key as string)}
@@ -309,7 +314,7 @@ function QuestsPage() {
                     tabList: "gap-6",
                     cursor: "bg-gradient-to-r from-purple-500 to-pink-500",
                     tab: "px-4",
-                    tabContent: "group-data-[selected=true]:text-purple-600"
+                    tabContent: "group-data-[selected=true]:text-purple-400 text-white/70"
                   }}
                 >
                   <Tab 
@@ -391,17 +396,18 @@ function QuestsPage() {
             </div>
 
             {/* Tips */}
-            <Card className="bg-gradient-to-br from-purple-50 to-pink-50 dark:from-purple-900/20 dark:to-pink-900/20">
-              <CardBody className="p-6">
+            <Card className="relative bg-black/40 border border-white/10 backdrop-blur-2xl shadow-[0_8px_32px_rgba(139,92,246,0.3)]">
+              <div className="absolute inset-0 bg-gradient-to-br from-purple-500/10 via-pink-500/10 to-blue-500/10" />
+              <CardBody className="p-6 relative z-10">
                 <div className="flex items-start space-x-4">
-                  <div className="w-12 h-12 bg-purple-500 rounded-full flex items-center justify-center flex-shrink-0">
+                  <div className="w-12 h-12 bg-gradient-to-br from-purple-500 to-pink-500 rounded-full flex items-center justify-center flex-shrink-0">
                     <Zap className="w-6 h-6 text-white" />
                   </div>
                   <div>
-                    <h4 className="font-bold text-purple-900 dark:text-purple-100 mb-2">
+                    <h4 className="font-bold bg-gradient-to-r from-white via-purple-200 to-pink-200 bg-clip-text text-transparent mb-2">
                       💡 Görev İpuçları
                     </h4>
-                    <ul className="text-sm text-purple-800 dark:text-purple-200 space-y-1">
+                    <ul className="text-sm text-white/80 space-y-1">
                       <li>• Günlük görevler her gün sıfırlanır</li>
                       <li>• Haftalık görevler Pazartesi günü yenilenir</li>
                       <li>• Özel görevler süresiz olarak devam eder</li>
@@ -414,7 +420,7 @@ function QuestsPage() {
           </div>
         </main>
       </div>
-    </div>
+    </NeoCharityWrapper>
   )
 }
 

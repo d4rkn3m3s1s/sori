@@ -10,6 +10,7 @@ import {
 import Sidebar from '../../components/dashboard/Sidebar'
 import Header from '../../components/dashboard/Header'
 import { useNavigate } from 'react-router-dom'
+import { NeoCharityWrapper, AuroraScene } from '../../components/ui/NeoCharityWrapper'
 
 // Görev tipi
 interface AITask {
@@ -342,9 +343,10 @@ const AITrainerPage = () => {
   }
 
   return (
-    <div className="flex h-screen bg-gray-50 dark:bg-gray-900">
+    <NeoCharityWrapper>
+      <AuroraScene />
       <Sidebar userType="customer" />
-      <div className="flex-1 flex flex-col overflow-hidden">
+      <div className="flex-1 flex flex-col overflow-hidden relative z-10">
         <Header 
           title="🧠 AI Kişisel Trainer" 
           subtitle="Sana özel görevler ve motivasyon!"
@@ -719,7 +721,7 @@ const AITrainerPage = () => {
           </div>
         </main>
       </div>
-    </div>
+    </NeoCharityWrapper>
   )
 }
 

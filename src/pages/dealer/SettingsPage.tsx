@@ -98,16 +98,16 @@ function SettingsPage() {
 
   // Available avatar options
   const avatarOptions = [
-    '/images/avatar/AVATAR 1 KADIN.svg',
-    '/images/avatar/AVATAR 2KADIN.svg',
-    '/images/avatar/AVATAR 3 KADIN.svg',
-    '/images/avatar/AVATAR 4 KADIN.svg',
-    '/images/avatar/AVATAR 5 KADIN.svg',
-    '/images/avatar/AVATAR 1 ERKEK.svg',
-    '/images/avatar/AVATAR 2 ERKEK.svg',
-    '/images/avatar/AVATAR 3 ERKEK.svg',
-    '/images/avatar/AVATAR 4 ERKEK.svg',
-    '/images/avatar/AVATAR 5 ERKEK.svg'
+    '/images/avatar/AVATAR KADIN 1.svg',
+    '/images/avatar/AVATAR KADIN 2.svg',
+    '/images/avatar/AVATAR KADIN 3.svg',
+    '/images/avatar/AVATAR KADIN 4.svg',
+    '/images/avatar/AVATAR KADIN 6.svg',
+    '/images/avatar/AVATAR ERKEK 1.svg',
+    '/images/avatar/AVATAR ERKEK 2.svg',
+    '/images/avatar/AVATAR ERKEK 3.svg',
+    '/images/avatar/AVATAR ERKEK 4.svg',
+    '/images/avatar/AVATAR ERKEK 5.svg'
   ]
 
   const languages = [

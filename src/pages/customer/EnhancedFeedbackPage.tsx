@@ -4,6 +4,7 @@ import { Card, CardBody, Button, Chip, Input, Textarea, Modal, ModalContent, Mod
 import { MessageSquare, Star, Clock, CheckCircle, AlertCircle, Send, Image as ImageIcon, Smile, ThumbsUp, ThumbsDown, Filter, Calendar, TrendingUp, Award, Camera, X } from 'lucide-react'
 import Sidebar from '../../components/dashboard/Sidebar'
 import Header from '../../components/dashboard/Header'
+import { NeoCharityWrapper, AuroraScene } from '../../components/ui/NeoCharityWrapper'
 
 interface Feedback {
   id: number
@@ -214,13 +215,14 @@ function EnhancedFeedbackPage() {
   }
 
   return (
-    <div className="flex h-screen bg-gradient-to-br from-slate-50 to-slate-100 dark:from-slate-900 dark:to-slate-800">
+    <NeoCharityWrapper>
+      <AuroraScene />
       <Sidebar userType="customer" />
       
-      <div className="flex-1 flex flex-col overflow-hidden">
+      <div className="flex-1 flex flex-col overflow-hidden relative z-10">
         <Header title="Geri Bildirimlerim" subtitle="Feedback'lerinizi yönetin ve takip edin" userType="customer" />
         
-        <main className="flex-1 overflow-x-hidden overflow-y-auto bg-gray-50 dark:bg-gray-900 p-6">
+        <main className="flex-1 overflow-x-hidden overflow-y-auto bg-[#03040c] p-6">
           <div className="max-w-7xl mx-auto space-y-6">
             
             {/* Header with Action Button */}
@@ -229,20 +231,19 @@ function EnhancedFeedbackPage() {
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
               >
-                <h1 className="text-3xl font-bold text-gray-900 dark:text-white">
+                <h1 className="text-3xl font-bold bg-gradient-to-r from-white via-purple-200 to-pink-200 bg-clip-text text-transparent">
                   Geri Bildirimlerim
                 </h1>
-                <p className="text-gray-600 dark:text-gray-400 mt-1">
+                <p className="text-white/70 mt-1">
                   Deneyimlerinizi paylaşın ve işletmelerle etkileşimde kalın
                 </p>
               </motion.div>
               
               <Button
-                color="primary"
                 size="lg"
                 startContent={<Send className="w-5 h-5" />}
                 onPress={() => setShowNewFeedbackModal(true)}
-                className="shadow-lg"
+                className="bg-gradient-to-r from-purple-500 to-pink-500 text-white shadow-[0_4px_20px_rgba(139,92,246,0.4)] hover:shadow-[0_6px_30px_rgba(139,92,246,0.6)]"
               >
                 Yeni Feedback
               </Button>
@@ -487,8 +488,9 @@ function EnhancedFeedbackPage() {
                     exit={{ opacity: 0, y: -20 }}
                     transition={{ delay: index * 0.05 }}
                   >
-                    <Card className="hover:shadow-lg transition-shadow cursor-pointer" isPressable onPress={() => setSelectedFeedback(feedback)}>
-                      <CardBody className="p-6">
+                    <Card className="relative bg-black/40 border border-white/10 backdrop-blur-2xl shadow-[0_8px_32px_rgba(139,92,246,0.3)] hover:shadow-[0_12px_48px_rgba(139,92,246,0.5)] transition-all cursor-pointer" isPressable onPress={() => setSelectedFeedback(feedback)}>
+                      <div className="absolute inset-0 bg-gradient-to-br from-purple-500/5 via-pink-500/5 to-blue-500/5" />
+                      <CardBody className="p-6 relative z-10">
                         <div className="flex items-start gap-4">
                           {/* Business Logo */}
                           <div className="flex-shrink-0">
@@ -501,11 +503,11 @@ function EnhancedFeedbackPage() {
                           <div className="flex-1">
                             <div className="flex items-start justify-between mb-3">
                               <div>
-                                <h3 className="font-semibold text-lg text-gray-900 dark:text-white">
+                                <h3 className="font-semibold text-lg text-white">
                                   {feedback.business}
                                 </h3>
                                 <div className="flex items-center gap-2 mt-1">
-                                  <span className="text-sm text-gray-500">{feedback.date}</span>
+                                  <span className="text-sm text-white/60">{feedback.date}</span>
                                   {feedback.category && (
                                     <Chip size="sm" variant="flat">
                                       {feedback.category}
@@ -522,7 +524,7 @@ function EnhancedFeedbackPage() {
                                       className={`w-4 h-4 ${
                                         i < Math.floor(feedback.rating)
                                           ? 'text-yellow-400 fill-current'
-                                          : 'text-gray-300'
+                                          : 'text-white/30'
                                       }`}
                                     />
                                   ))}
@@ -548,7 +550,7 @@ function EnhancedFeedbackPage() {
                               </div>
                             </div>
                             
-                            <p className="text-gray-700 dark:text-gray-300 mb-3">
+                            <p className="text-white/80 mb-3">
                               {feedback.comment}
                             </p>
                             
@@ -556,7 +558,7 @@ function EnhancedFeedbackPage() {
                             {feedback.photos && feedback.photos.length > 0 && (
                               <div className="flex gap-2 mb-3">
                                 {feedback.photos.map((photo, idx) => (
-                                  <div key={idx} className="w-20 h-20 bg-gradient-to-br from-gray-100 to-gray-200 dark:from-gray-800 dark:to-gray-700 rounded-xl flex items-center justify-center text-4xl shadow-md">
+                                  <div key={idx} className="w-20 h-20 bg-white/10 backdrop-blur-sm rounded-xl flex items-center justify-center text-4xl shadow-md border border-white/10">
                                     {photo}
                                   </div>
                                 ))}
@@ -567,7 +569,7 @@ function EnhancedFeedbackPage() {
                             {feedback.tags && feedback.tags.length > 0 && (
                               <div className="flex flex-wrap gap-2 mb-3">
                                 {feedback.tags.map((tag, idx) => (
-                                  <Chip key={idx} size="sm" variant="dot">
+                                  <Chip key={idx} size="sm" className="bg-white/10 text-white/90 border border-white/20">
                                     {tag}
                                   </Chip>
                                 ))}
@@ -576,23 +578,23 @@ function EnhancedFeedbackPage() {
                             
                             {/* Response */}
                             {feedback.response && (
-                              <div className="bg-blue-50 dark:bg-blue-900/20 border-l-4 border-blue-500 p-4 rounded mt-3">
-                                <p className="text-sm font-medium text-blue-900 dark:text-blue-100 mb-1">
+                              <div className="bg-blue-500/20 backdrop-blur-sm border-l-4 border-blue-400 p-4 rounded mt-3">
+                                <p className="text-sm font-medium text-blue-300 mb-1">
                                   İşletme Yanıtı:
                                 </p>
-                                <p className="text-sm text-blue-800 dark:text-blue-200">
+                                <p className="text-sm text-white/90">
                                   {feedback.response}
                                 </p>
                               </div>
                             )}
                             
                             {/* Engagement Stats */}
-                            <div className="flex items-center gap-4 mt-4 pt-4 border-t border-gray-200 dark:border-gray-700">
-                              <button className="flex items-center gap-2 text-sm text-gray-600 hover:text-blue-600 transition-colors">
+                            <div className="flex items-center gap-4 mt-4 pt-4 border-t border-white/10">
+                              <button className="flex items-center gap-2 text-sm text-white/70 hover:text-blue-400 transition-colors">
                                 <ThumbsUp className="w-4 h-4" />
                                 <span>{feedback.likes || 0} Beğeni</span>
                               </button>
-                              <button className="flex items-center gap-2 text-sm text-gray-600 hover:text-green-600 transition-colors">
+                              <button className="flex items-center gap-2 text-sm text-white/70 hover:text-green-400 transition-colors">
                                 <Award className="w-4 h-4" />
                                 <span>{feedback.helpful || 0} Faydalı</span>
                               </button>
@@ -607,12 +609,13 @@ function EnhancedFeedbackPage() {
             </div>
 
             {filteredFeedback.length === 0 && (
-              <Card>
-                <CardBody className="p-12 text-center">
-                  <MessageSquare className="w-16 h-16 text-gray-400 mx-auto mb-4" />
-                  <h3 className="text-lg font-semibold mb-2">Feedback bulunamadı</h3>
-                  <p className="text-gray-500 mb-4">Filtreleri değiştirmeyi deneyin</p>
-                  <Button variant="bordered" onPress={() => {
+              <Card className="relative bg-black/40 border border-white/10 backdrop-blur-2xl shadow-[0_8px_32px_rgba(139,92,246,0.3)]">
+                <div className="absolute inset-0 bg-gradient-to-br from-purple-500/10 via-pink-500/10 to-blue-500/10" />
+                <CardBody className="p-12 text-center relative z-10">
+                  <MessageSquare className="w-16 h-16 text-white/40 mx-auto mb-4" />
+                  <h3 className="text-lg font-semibold mb-2 text-white">Feedback bulunamadı</h3>
+                  <p className="text-white/60 mb-4">Filtreleri değiştirmeyi deneyin</p>
+                  <Button variant="bordered" className="border-white/20 text-white hover:bg-white/10 backdrop-blur-sm" onPress={() => {
                     setFilterStatus('all')
                     setFilterRating('all')
                     setActiveTab('all')
@@ -737,7 +740,7 @@ function EnhancedFeedbackPage() {
           </ModalFooter>
         </ModalContent>
       </Modal>
-    </div>
+    </NeoCharityWrapper>
   )
 }
 

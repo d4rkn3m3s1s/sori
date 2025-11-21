@@ -9,6 +9,7 @@ import {
 import Sidebar from '../../components/dashboard/Sidebar'
 import Header from '../../components/dashboard/Header'
 import { useNavigate } from 'react-router-dom'
+import { NeoCharityWrapper, AuroraScene } from '../../components/ui/NeoCharityWrapper'
 
 interface StatCard {
   title: string
@@ -93,10 +94,11 @@ function StatsDashboardPage() {
   const maxPoints = Math.max(...weeklyActivity.map(d => d.points))
 
   return (
-    <div className="flex h-screen bg-gray-50 dark:bg-gray-900">
+    <NeoCharityWrapper>
+      <AuroraScene />
       <Sidebar userType="customer" />
       
-      <div className="flex-1 flex flex-col overflow-hidden">
+      <div className="flex-1 flex flex-col overflow-hidden relative z-10">
         <Header 
           title="📊 İstatistik Dashboard" 
           subtitle="Detaylı performans analizi ve grafikler"
@@ -392,7 +394,7 @@ function StatsDashboardPage() {
           animation: shimmer 3s infinite;
         }
       `}</style>
-    </div>
+    </NeoCharityWrapper>
   )
 }
 

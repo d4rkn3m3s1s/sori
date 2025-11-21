@@ -4,6 +4,7 @@ import { Settings, User, Bell, Shield, Moon, Globe, Mail, Phone } from 'lucide-r
 import Sidebar from '../../components/dashboard/Sidebar'
 import Header from '../../components/dashboard/Header'
 import { useState } from 'react'
+import { NeoCharityWrapper, AuroraScene } from '../../components/ui/NeoCharityWrapper'
 
 function SettingsPage() {
   const [notifications, setNotifications] = useState({
@@ -21,23 +22,24 @@ function SettingsPage() {
   })
 
   return (
-    <div className="flex h-screen bg-gradient-to-br from-slate-50 to-slate-100 dark:from-slate-900 dark:to-slate-800">
+    <NeoCharityWrapper>
+      <AuroraScene />
       <Sidebar userType="customer" />
       
-      <div className="flex-1 flex flex-col overflow-hidden">
+      <div className="flex-1 flex flex-col overflow-hidden relative z-10">
         <Header />
         
-        <main className="flex-1 overflow-x-hidden overflow-y-auto bg-gray-50 dark:bg-gray-900 p-6">
-          <div className="max-w-4xl mx-auto">
+        <main className="flex-1 overflow-x-hidden overflow-y-auto p-6 relative bg-[#03040c]">
+          <div className="max-w-4xl mx-auto relative z-10">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               className="mb-8"
             >
-              <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">
+              <h1 className="text-3xl font-bold bg-gradient-to-r from-white via-purple-200 to-pink-200 bg-clip-text text-transparent mb-2">
                 Ayarlar
               </h1>
-              <p className="text-gray-600 dark:text-gray-400">
+              <p className="text-white/70">
                 Hesap ve uygulama ayarlarınızı yönetin
               </p>
             </motion.div>
@@ -49,10 +51,11 @@ function SettingsPage() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.1 }}
               >
-                <Card>
-                  <CardBody className="p-6">
-                    <h2 className="text-xl font-semibold text-gray-900 dark:text-white mb-6 flex items-center gap-2">
-                      <User className="w-5 h-5" />
+                <Card className="relative bg-black/40 border border-white/10 backdrop-blur-2xl shadow-[0_8px_32px_rgba(139,92,246,0.3)]">
+                  <div className="absolute inset-0 bg-gradient-to-br from-purple-500/10 via-pink-500/10 to-blue-500/10" />
+                  <CardBody className="p-6 relative z-10">
+                    <h2 className="text-xl font-semibold bg-gradient-to-r from-white via-purple-200 to-pink-200 bg-clip-text text-transparent mb-6 flex items-center gap-2">
+                      <User className="w-5 h-5 text-purple-400" />
                       Profil Bilgileri
                     </h2>
                     
@@ -61,28 +64,48 @@ function SettingsPage() {
                         label="Ad Soyad"
                         placeholder="Adınızı girin"
                         defaultValue="Didar Mıhçı"
-                        startContent={<User className="w-4 h-4 text-gray-400" />}
+                        startContent={<User className="w-4 h-4 text-white/60" />}
+                        classNames={{
+                          input: "text-white",
+                          inputWrapper: "bg-white/10 backdrop-blur-sm border-white/10",
+                          label: "text-white/80"
+                        }}
                       />
                       
                       <Input
                         label="E-posta"
                         placeholder="E-posta adresiniz"
                         defaultValue="ahmet@example.com"
-                        startContent={<Mail className="w-4 h-4 text-gray-400" />}
+                        startContent={<Mail className="w-4 h-4 text-white/60" />}
+                        classNames={{
+                          input: "text-white",
+                          inputWrapper: "bg-white/10 backdrop-blur-sm border-white/10",
+                          label: "text-white/80"
+                        }}
                       />
                       
                       <Input
                         label="Telefon"
                         placeholder="Telefon numaranız"
                         defaultValue="+90 555 123 4567"
-                        startContent={<Phone className="w-4 h-4 text-gray-400" />}
+                        startContent={<Phone className="w-4 h-4 text-white/60" />}
+                        classNames={{
+                          input: "text-white",
+                          inputWrapper: "bg-white/10 backdrop-blur-sm border-white/10",
+                          label: "text-white/80"
+                        }}
                       />
                       
                       <Select
                         label="Dil"
                         placeholder="Dil seçin"
                         defaultSelectedKeys={["tr"]}
-                        startContent={<Globe className="w-4 h-4 text-gray-400" />}
+                        startContent={<Globe className="w-4 h-4 text-white/60" />}
+                        classNames={{
+                          trigger: "bg-white/10 backdrop-blur-sm border-white/10",
+                          value: "text-white",
+                          label: "text-white/80"
+                        }}
                       >
                         <SelectItem key="tr" value="tr">Türkçe</SelectItem>
                         <SelectItem key="en" value="en">English</SelectItem>
@@ -90,7 +113,7 @@ function SettingsPage() {
                     </div>
                     
                     <div className="flex justify-end mt-6">
-                      <Button color="primary">
+                      <Button className="bg-gradient-to-r from-purple-500 to-pink-500 text-white shadow-[0_4px_20px_rgba(139,92,246,0.4)] hover:shadow-[0_6px_30px_rgba(139,92,246,0.6)]">
                         Değişiklikleri Kaydet
                       </Button>
                     </div>
@@ -104,18 +127,19 @@ function SettingsPage() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.2 }}
               >
-                <Card>
-                  <CardBody className="p-6">
-                    <h2 className="text-xl font-semibold text-gray-900 dark:text-white mb-6 flex items-center gap-2">
-                      <Bell className="w-5 h-5" />
+                <Card className="relative bg-black/40 border border-white/10 backdrop-blur-2xl shadow-[0_8px_32px_rgba(139,92,246,0.3)]">
+                  <div className="absolute inset-0 bg-gradient-to-br from-purple-500/10 via-pink-500/10 to-blue-500/10" />
+                  <CardBody className="p-6 relative z-10">
+                    <h2 className="text-xl font-semibold bg-gradient-to-r from-white via-purple-200 to-pink-200 bg-clip-text text-transparent mb-6 flex items-center gap-2">
+                      <Bell className="w-5 h-5 text-purple-400" />
                       Bildirim Ayarları
                     </h2>
                     
                     <div className="space-y-4">
                       <div className="flex items-center justify-between">
                         <div>
-                          <p className="font-medium text-gray-900 dark:text-white">E-posta Bildirimleri</p>
-                          <p className="text-sm text-gray-600 dark:text-gray-400">Yeni yanıtlar ve güncellemeler</p>
+                          <p className="font-medium text-white">E-posta Bildirimleri</p>
+                          <p className="text-sm text-white/70">Yeni yanıtlar ve güncellemeler</p>
                         </div>
                         <Switch
                           isSelected={notifications.email}
@@ -125,8 +149,8 @@ function SettingsPage() {
                       
                       <div className="flex items-center justify-between">
                         <div>
-                          <p className="font-medium text-gray-900 dark:text-white">Push Bildirimleri</p>
-                          <p className="text-sm text-gray-600 dark:text-gray-400">Anlık bildirimler</p>
+                          <p className="font-medium text-white">Push Bildirimleri</p>
+                          <p className="text-sm text-white/70">Anlık bildirimler</p>
                         </div>
                         <Switch
                           isSelected={notifications.push}
@@ -136,8 +160,8 @@ function SettingsPage() {
                       
                       <div className="flex items-center justify-between">
                         <div>
-                          <p className="font-medium text-gray-900 dark:text-white">SMS Bildirimleri</p>
-                          <p className="text-sm text-gray-600 dark:text-gray-400">Önemli güncellemeler</p>
+                          <p className="font-medium text-white">SMS Bildirimleri</p>
+                          <p className="text-sm text-white/70">Önemli güncellemeler</p>
                         </div>
                         <Switch
                           isSelected={notifications.sms}
@@ -147,8 +171,8 @@ function SettingsPage() {
                       
                       <div className="flex items-center justify-between">
                         <div>
-                          <p className="font-medium text-gray-900 dark:text-white">Rozet Bildirimleri</p>
-                          <p className="text-sm text-gray-600 dark:text-gray-400">Yeni rozet kazanımları</p>
+                          <p className="font-medium text-white">Rozet Bildirimleri</p>
+                          <p className="text-sm text-white/70">Yeni rozet kazanımları</p>
                         </div>
                         <Switch
                           isSelected={notifications.badges}
@@ -158,8 +182,8 @@ function SettingsPage() {
                       
                       <div className="flex items-center justify-between">
                         <div>
-                          <p className="font-medium text-gray-900 dark:text-white">Yanıt Bildirimleri</p>
-                          <p className="text-sm text-gray-600 dark:text-gray-400">Geri bildirim yanıtları</p>
+                          <p className="font-medium text-white">Yanıt Bildirimleri</p>
+                          <p className="text-sm text-white/70">Geri bildirim yanıtları</p>
                         </div>
                         <Switch
                           isSelected={notifications.responses}
@@ -177,18 +201,19 @@ function SettingsPage() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.3 }}
               >
-                <Card>
-                  <CardBody className="p-6">
-                    <h2 className="text-xl font-semibold text-gray-900 dark:text-white mb-6 flex items-center gap-2">
-                      <Shield className="w-5 h-5" />
+                <Card className="relative bg-black/40 border border-white/10 backdrop-blur-2xl shadow-[0_8px_32px_rgba(139,92,246,0.3)]">
+                  <div className="absolute inset-0 bg-gradient-to-br from-purple-500/10 via-pink-500/10 to-blue-500/10" />
+                  <CardBody className="p-6 relative z-10">
+                    <h2 className="text-xl font-semibold bg-gradient-to-r from-white via-purple-200 to-pink-200 bg-clip-text text-transparent mb-6 flex items-center gap-2">
+                      <Shield className="w-5 h-5 text-purple-400" />
                       Gizlilik Ayarları
                     </h2>
                     
                     <div className="space-y-4">
                       <div className="flex items-center justify-between">
                         <div>
-                          <p className="font-medium text-gray-900 dark:text-white">Profil Görünürlüğü</p>
-                          <p className="text-sm text-gray-600 dark:text-gray-400">Profilinizi herkese açık yapın</p>
+                          <p className="font-medium text-white">Profil Görünürlüğü</p>
+                          <p className="text-sm text-white/70">Profilinizi herkese açık yapın</p>
                         </div>
                         <Switch
                           isSelected={privacy.profilePublic}
@@ -198,8 +223,8 @@ function SettingsPage() {
                       
                       <div className="flex items-center justify-between">
                         <div>
-                          <p className="font-medium text-gray-900 dark:text-white">Rozet Görünürlüğü</p>
-                          <p className="text-sm text-gray-600 dark:text-gray-400">Rozetlerinizi liderlik tablosunda göster</p>
+                          <p className="font-medium text-white">Rozet Görünürlüğü</p>
+                          <p className="text-sm text-white/70">Rozetlerinizi liderlik tablosunda göster</p>
                         </div>
                         <Switch
                           isSelected={privacy.showBadges}
@@ -209,8 +234,8 @@ function SettingsPage() {
                       
                       <div className="flex items-center justify-between">
                         <div>
-                          <p className="font-medium text-gray-900 dark:text-white">İstatistik Görünürlüğü</p>
-                          <p className="text-sm text-gray-600 dark:text-gray-400">Aktivite istatistiklerinizi göster</p>
+                          <p className="font-medium text-white">İstatistik Görünürlüğü</p>
+                          <p className="text-sm text-white/70">Aktivite istatistiklerinizi göster</p>
                         </div>
                         <Switch
                           isSelected={privacy.showStats}
@@ -228,37 +253,38 @@ function SettingsPage() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.4 }}
               >
-                <Card>
-                  <CardBody className="p-6">
-                    <h2 className="text-xl font-semibold text-gray-900 dark:text-white mb-6 flex items-center gap-2">
-                      <Settings className="w-5 h-5" />
+                <Card className="relative bg-black/40 border border-white/10 backdrop-blur-2xl shadow-[0_8px_32px_rgba(139,92,246,0.3)]">
+                  <div className="absolute inset-0 bg-gradient-to-br from-purple-500/10 via-pink-500/10 to-blue-500/10" />
+                  <CardBody className="p-6 relative z-10">
+                    <h2 className="text-xl font-semibold bg-gradient-to-r from-white via-purple-200 to-pink-200 bg-clip-text text-transparent mb-6 flex items-center gap-2">
+                      <Settings className="w-5 h-5 text-purple-400" />
                       Uygulama Ayarları
                     </h2>
                     
                     <div className="space-y-4">
                       <div className="flex items-center justify-between">
                         <div>
-                          <p className="font-medium text-gray-900 dark:text-white">Koyu Tema</p>
-                          <p className="text-sm text-gray-600 dark:text-gray-400">Karanlık modu etkinleştir</p>
+                          <p className="font-medium text-white">Koyu Tema</p>
+                          <p className="text-sm text-white/70">Karanlık modu etkinleştir</p>
                         </div>
                         <Switch />
                       </div>
                       
                       <div className="flex items-center justify-between">
                         <div>
-                          <p className="font-medium text-gray-900 dark:text-white">Otomatik Yedekleme</p>
-                          <p className="text-sm text-gray-600 dark:text-gray-400">Verilerinizi otomatik yedekle</p>
+                          <p className="font-medium text-white">Otomatik Yedekleme</p>
+                          <p className="text-sm text-white/70">Verilerinizi otomatik yedekle</p>
                         </div>
                         <Switch defaultSelected />
                       </div>
                     </div>
                     
-                    <div className="border-t border-gray-200 dark:border-gray-700 mt-6 pt-6">
+                    <div className="border-t border-white/10 mt-6 pt-6">
                       <div className="flex gap-3">
-                        <Button variant="bordered" color="danger">
+                        <Button variant="bordered" className="border-red-400/30 text-red-400 hover:bg-red-500/10">
                           Hesabı Sil
                         </Button>
-                        <Button variant="bordered">
+                        <Button variant="bordered" className="border-white/20 text-white hover:bg-white/10 backdrop-blur-sm">
                           Verileri Dışa Aktar
                         </Button>
                       </div>
@@ -270,7 +296,7 @@ function SettingsPage() {
           </div>
         </main>
       </div>
-    </div>
+    </NeoCharityWrapper>
   )
 }
 

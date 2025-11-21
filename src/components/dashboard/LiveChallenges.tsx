@@ -208,6 +208,7 @@ function LiveChallenges() {
                             indicator: "bg-white"
                           }}
                           size="sm"
+                          aria-label={`${challenge.title} ilerlemesi: ${challenge.progress} / ${challenge.target}`}
                         />
                       </div>
 

@@ -50,6 +50,7 @@ function Header({ title = 'Dashboard', subtitle, userType = 'customer' }: Header
   const [searchValue, setSearchValue] = useState('')
   const [isSearchOpen, setIsSearchOpen] = useState(false)
   const [isHelpOpen, setIsHelpOpen] = useState(false)
+  const [isProfileModalOpen, setIsProfileModalOpen] = useState(false)
   const notifications = [
     {
       id: 1,
@@ -292,8 +293,16 @@ function Header({ title = 'Dashboard', subtitle, userType = 'customer' }: Header
           {/* User Menu */}
           <Dropdown placement="bottom-end">
             <DropdownTrigger>
-              <button className="transition-transform hover:scale-105">
-                <div className="w-10 h-10 rounded-full overflow-hidden border-2 border-purple-300 flex items-center justify-center bg-gradient-to-br from-purple-100 to-pink-100 shadow-lg hover:shadow-xl transition-shadow">
+              <button 
+                className="transition-transform hover:scale-105"
+                onClick={(e) => {
+                  if (userType === 'customer') {
+                    e.stopPropagation()
+                    setIsProfileModalOpen(true)
+                  }
+                }}
+              >
+                <div className="w-10 h-10 rounded-full overflow-hidden border-2 border-purple-300 flex items-center justify-center bg-gradient-to-br from-purple-100 to-pink-100 shadow-lg hover:shadow-xl transition-shadow cursor-pointer">
                   {profile?.avatar?.startsWith('/images/') ? (
                     <img 
                       src={profile.avatar} 
@@ -303,7 +312,7 @@ function Header({ title = 'Dashboard', subtitle, userType = 'customer' }: Header
                         // Fallback to default avatar
                         e.currentTarget.src = userType === 'dealer' 
                           ? '/images/avatar/AVATAR ERKEK 1.svg'
-                          : '/images/avatar/AVATAR KADIN 5.svg'
+                          : '/images/avatar/AVATAR KADIN 10.svg'
                       }}
                     />
                   ) : profile?.avatar ? (
@@ -312,7 +321,7 @@ function Header({ title = 'Dashboard', subtitle, userType = 'customer' }: Header
                     <img 
                       src={userType === 'dealer' 
                         ? '/images/avatar/AVATAR ERKEK 1.svg'
-                        : '/images/avatar/AVATAR KADIN 5.svg'
+                        : '/images/avatar/AVATAR KADIN 10.svg'
                       }
                       alt="Profile" 
                       className="w-full h-full object-cover"
@@ -340,14 +349,26 @@ function Header({ title = 'Dashboard', subtitle, userType = 'customer' }: Header
                 Settings
               </DropdownItem>
               
-              <DropdownItem 
-                key="profile-settings" 
-                startContent={<User className="w-4 h-4" />}
-                textValue="Profile"
-                onClick={() => navigate(userType === 'dealer' ? '/dealer/profile-customization' : '/customer/profile-customization')}
-              >
-                Profile
-              </DropdownItem>
+              {userType === 'dealer' && (
+                <DropdownItem 
+                  key="profile-settings" 
+                  startContent={<User className="w-4 h-4" />}
+                  textValue="Profile"
+                  onClick={() => navigate('/dealer/profile-customization')}
+                >
+                  Profile
+                </DropdownItem>
+              )}
+              {userType === 'customer' && (
+                <DropdownItem 
+                  key="profile-settings" 
+                  startContent={<User className="w-4 h-4" />}
+                  textValue="Profile"
+                  onClick={() => setIsProfileModalOpen(true)}
+                >
+                  Profile
+                </DropdownItem>
+              )}
               
               <DropdownItem 
                 key="logout" 
@@ -368,6 +389,34 @@ function Header({ title = 'Dashboard', subtitle, userType = 'customer' }: Header
         isOpen={isSearchOpen} 
         onClose={() => setIsSearchOpen(false)} 
       />
+
+      {/* Profile Customization Modal - Only for customers */}
+      {userType === 'customer' && (
+        <Modal 
+          isOpen={isProfileModalOpen} 
+          onClose={() => setIsProfileModalOpen(false)}
+          size="5xl"
+          scrollBehavior="inside"
+          classNames={{
+            base: "max-h-[90vh]",
+            body: "p-0"
+          }}
+        >
+          <ModalContent>
+            <ModalHeader className="flex items-center gap-2 border-b">
+              <User className="w-5 h-5 text-purple-500" />
+              <span>Profil Özelleştirme</span>
+            </ModalHeader>
+            <ModalBody>
+              <iframe 
+                src="/customer/profile-customization" 
+                className="w-full h-[80vh] border-0"
+                title="Profile Customization"
+              />
+            </ModalBody>
+          </ModalContent>
+        </Modal>
+      )}
 
       {/* Help Modal */}
       <Modal 

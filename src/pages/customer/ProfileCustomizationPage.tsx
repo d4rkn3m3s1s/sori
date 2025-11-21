@@ -7,6 +7,7 @@ import Header from '../../components/dashboard/Header'
 import { BADGE_LEVELS } from '../../data/badges'
 import { TV_SHOW_BADGES } from '../../data/tvShowBadges'
 import { useUserProfile } from '../../contexts/UserProfileContext'
+import { NeoCharityWrapper, AuroraScene } from '../../components/ui/NeoCharityWrapper'
 
 interface ProfileSettings {
   displayName: string
@@ -45,131 +46,66 @@ function ProfileCustomizationPage() {
     }
   }
 
-  // Avatar kategorileri
+  const imageAvatar = (file: string, alt?: string) => ({
+    type: 'image',
+    src: `/images/avatar/${file}`,
+    alt: alt ?? file.replace('.svg', '')
+  })
+
+  const femaleAvatars = [
+    'AVATAR KADIN 1.svg',
+    'AVATAR KADIN 2.svg',
+    'AVATAR KADIN 3.svg',
+    'AVATAR KADIN 4.svg',
+    'AVATAR KADIN 6.svg',
+    'AVATAR KADIN 7.svg',
+    'AVATAR KADIN 8.svg',
+    'AVATAR KADIN 9.svg',
+    'AVATAR KADIN 10.svg',
+    'KADIN2.svg'
+  ].map(file => imageAvatar(file))
+
+  const maleAvatars = [
+    'AVATAR ERKEK 1.svg',
+    'AVATAR ERKEK 2.svg',
+    'AVATAR ERKEK 3.svg',
+    'AVATAR ERKEK 4.svg',
+    'AVATAR ERKEK 5.svg',
+    'AVATAR ERKEK 6.svg',
+    'AVATAR ERKEK 8.svg',
+    'AVATAR ERKEK 9.svg',
+    'AVATAR ERKEK 10.svg',
+    'AVATAR ERKEK 11.svg',
+    'AVATAR ERKEK 12.svg'
+  ].map(file => imageAvatar(file))
+
+  const stickerAvatars = [
+    'EMOJİ1.svg','EMOJİ2.svg','EMOJİ3.svg','EMOJİ4.svg',
+    'EMOJİ5.svg','EMOJİ6.svg','EMOJİ7.svg','EMOJİ8.svg'
+  ].map(file => imageAvatar(file, file.replace('.svg','')))
+
+  const animalAvatars = [
+    'CAT.svg','DOG.svg','ELEPHANT.svg','FROG.svg','KOALA.svg','LİON.svg',
+    'MONKEY.svg','PANDA.svg','SHEEP.svg','TİGER.svg','ZÜRAFA.svg'
+  ].map(file => imageAvatar(file, file.replace('.svg','')))
+
+  const foodAvatars = [
+    'APPLE.svg','AVACADO.svg','BANANA.svg','BLUEBERRY.svg','CHERRRY.svg','COFFFE.svg',
+    'DONUT.svg','DRAGON FRUİT.svg','DRİNKS.svg','FRİES.svg','HAMBURGER.svg','İCE CREAM.svg',
+    'ORANGE.svg','PİZZ.svg','STRAWBERRY.svg','WATERMELON.svg'
+  ].map(file => imageAvatar(file, file.replace('.svg','')))
+
+  const emojiFaces = ['😀', '😁', '😎', '🤓', '🥳', '😇', '🤠', '🥸', '😈', '👻', '💀', '🤡', '👹', '👺', '🤖', '👽'].map(emoji => ({ type: 'emoji', value: emoji }))
+  const persons3D = ['👦', '👧', '🧑', '👨', '👩', '🧒', '👴', '👵', '🧑‍🎓', '👨‍🎓', '👩‍🎓', '🧑‍💼', '👨‍💼', '👩‍💼', '🧑‍🎨', '👨‍🎨'].map(emoji => ({ type: 'emoji', value: emoji }))
+
   const avatarCategories = {
-    premium: {
-      name: '👩 Kadın Avatarlar',
-      icon: '👩',
-      items: [
-        { type: 'image', src: '/images/avatar-girl-braids.png', alt: 'Saç Örgülü Kız' },
-        { type: 'image', src: '/images/avatar/AVATAR KADIN 1.svg', alt: 'Avatar Kadın 1' },
-        { type: 'image', src: '/images/avatar/AVATAR KADIN 2.svg', alt: 'Avatar Kadın 2' },
-        { type: 'image', src: '/images/avatar/AVATAR KADIN 3.svg', alt: 'Avatar Kadın 3' },
-        { type: 'image', src: '/images/avatar/AVATAR KADIN 4.svg', alt: 'Avatar Kadın 4' },
-        { type: 'image', src: '/images/avatar/AVATAR KADIN 5.svg', alt: 'Avatar Kadın 5' },
-        { type: 'image', src: '/images/avatar/AVATAR KADIN 6.svg', alt: 'Avatar Kadın 6' },
-        { type: 'image', src: '/images/avatar/AVATAR KADIN 7.svg', alt: 'Avatar Kadın 7' },
-        { type: 'image', src: '/images/avatar/AVATAR KADIN 8.svg', alt: 'Avatar Kadın 8' },
-        { type: 'image', src: '/images/avatar/AVATAR KADIN 9.svg', alt: 'Avatar Kadın 9' },
-        { type: 'image', src: '/images/avatar/AVATAR KADIN 10.svg', alt: 'Avatar Kadın 10' },
-      ]
-    },
-    male: {
-      name: '👨 Erkek Avatarlar',
-      icon: '👨',
-      items: [
-        { type: 'image', src: '/images/avatar/AVATAR ERKEK 1.svg', alt: 'Avatar Erkek 1' },
-        { type: 'image', src: '/images/avatar/AVATAR ERKEK 2.svg', alt: 'Avatar Erkek 2' },
-        { type: 'image', src: '/images/avatar/AVATAR ERKEK 3.svg', alt: 'Avatar Erkek 3' },
-        { type: 'image', src: '/images/avatar/AVATAR ERKEK 4.svg', alt: 'Avatar Erkek 4' },
-        { type: 'image', src: '/images/avatar/AVATAR ERKEK 5.svg', alt: 'Avatar Erkek 5' },
-        { type: 'image', src: '/images/avatar/AVATAR ERKEK 6.svg', alt: 'Avatar Erkek 6' },
-        { type: 'image', src: '/images/avatar/AVATAR ERKEK 8.svg', alt: 'Avatar Erkek 8' },
-        { type: 'image', src: '/images/avatar/AVATAR ERKEK 9.svg', alt: 'Avatar Erkek 9' },
-        { type: 'image', src: '/images/avatar/AVATAR ERKEK 10.svg', alt: 'Avatar Erkek 10' },
-        { type: 'image', src: '/images/avatar/AVATAR ERKEK 11.svg', alt: 'Avatar Erkek 11' },
-        { type: 'image', src: '/images/avatar/AVATAR ERKEK 12.svg', alt: 'Avatar Erkek 12' },
-      ]
-    },
-    '3d': {
-      name: '3D Emojiler ✨',
-      icon: '👤',
-      items: ['👦', '👧', '🧑', '👨', '👩', '🧒', '👴', '👵', '🧑‍🎓', '👨‍🎓', '👩‍🎓', '🧑‍💼', '👨‍💼', '👩‍💼', '🧑‍🎨', '👨‍🎨'].map(emoji => ({ type: 'emoji', value: emoji }))
-    },
-    faces: {
-      name: 'Yüzler',
-      icon: '😊',
-      items: ['😀', '😁', '😎', '🤓', '🥳', '😇', '🤠', '🥸', '😈', '👻', '💀', '🤡', '👹', '👺', '🤖', '👽'].map(emoji => ({ type: 'emoji', value: emoji }))
-    },
-    animals: {
-      name: 'Hayvanlar 🐱',
-      icon: '🐱',
-      items: [
-        { type: 'image', src: '/images/avatar/ANİMAL 1.svg', alt: 'Hayvan 1' },
-        { type: 'image', src: '/images/avatar/ANİMAL 2.svg', alt: 'Hayvan 2' },
-        { type: 'image', src: '/images/avatar/ANİMAL 3.svg', alt: 'Hayvan 3' },
-        { type: 'image', src: '/images/avatar/ANİMAL 9.svg', alt: 'Hayvan 9' },
-        ...['🐱', '🐶', '🐭', '🐹', '🐰', '🦊', '🐻', '🐼', '🐨', '🐯', '🦁', '🐮', '🐷', '🐸', '🐵', '🐔'].map(emoji => ({ type: 'emoji', value: emoji }))
-      ]
-    },
-    fantasy: {
-      name: 'Fantastik 🦄',
-      icon: '🦄',
-      items: [
-        { type: 'image', src: '/images/avatar/fantastik 1.svg', alt: 'Fantastik 1' },
-        { type: 'image', src: '/images/avatar/fantastik 2.svg', alt: 'Fantastik 2' },
-        { type: 'image', src: '/images/avatar/fantastik 3.svg', alt: 'Fantastik 3' },
-        { type: 'image', src: '/images/avatar/fantastik 4.svg', alt: 'Fantastik 4' },
-        { type: 'image', src: '/images/avatar/fantastik 5.svg', alt: 'Fantastik 5' },
-        { type: 'image', src: '/images/avatar/fantastik 6.svg', alt: 'Fantastik 6' },
-        { type: 'image', src: '/images/avatar/fantastik 7.svg', alt: 'Fantastik 7' },
-        { type: 'image', src: '/images/avatar/fantastik 8.svg', alt: 'Fantastik 8' },
-        ...['🦄', '🐉', '🐲', '🦖', '🦕', '🐙', '🦑', '🦋', '🐝', '🐞', '🦗', '🕷️', '🦂', '🦀', '🦞', '🐢'].map(emoji => ({ type: 'emoji', value: emoji }))
-      ]
-    },
-    objects: {
-      name: 'Objeler',
-      icon: '⭐',
-      items: [
-        { type: 'image', src: '/images/avatar/df1.svg', alt: 'Dif 1' },
-        { type: 'image', src: '/images/avatar/df2.svg', alt: 'Dif 2' },
-        { type: 'image', src: '/images/avatar/df3.svg', alt: 'Dif 3' },
-        { type: 'image', src: '/images/avatar/df4.svg', alt: 'Dif 4' },
-        { type: 'image', src: '/images/avatar/df5.svg', alt: 'Dif 5' },
-        { type: 'image', src: '/images/avatar/df6.svg', alt: 'Dif 6' },
-        { type: 'image', src: '/images/avatar/df7.svg', alt: 'Dif 7' },
-        { type: 'image', src: '/images/avatar/df8.svg', alt: 'Dif 8' },
-        ...['⭐', '🌟', '✨', '💫', '🔥', '💧', '⚡', '☄️', '💎', '👑', '🎭', '🎨', '🎮', '🎯', '🎪', '🎬'].map(emoji => ({ type: 'emoji', value: emoji }))
-      ]
-    },
-    food: {
-      name: 'Yiyecekler 🍕',
-      icon: '🍕',
-      items: [
-        { type: 'image', src: '/images/avatar/food 1.svg', alt: 'Yiyecek 1' },
-        { type: 'image', src: '/images/avatar/food 2.svg', alt: 'Yiyecek 2' },
-        { type: 'image', src: '/images/avatar/food 3.svg', alt: 'Yiyecek 3' },
-        { type: 'image', src: '/images/avatar/food 4.svg', alt: 'Yiyecek 4' },
-        { type: 'image', src: '/images/avatar/food 5.svg', alt: 'Yiyecek 5' },
-        { type: 'image', src: '/images/avatar/food 6.svg', alt: 'Yiyecek 6' },
-        { type: 'image', src: '/images/avatar/food 7.svg', alt: 'Yiyecek 7' },
-        { type: 'image', src: '/images/avatar/food 8.svg', alt: 'Yiyecek 8' },
-        ...['🍕', '🍔', '🌮', '🍟', '🍿', '🧋', '🍩', '🍪', '🎂', '🍰', '🧁', '🍓', '🍉', '🍊', '🍌', '🥑'].map(emoji => ({ type: 'emoji', value: emoji }))
-      ]
-    },
-    fruits: {
-      name: 'Meyveler 🍓',
-      icon: '🍓',
-      items: [
-        { type: 'image', src: '/images/avatar/MEYVE 1.svg', alt: 'Meyve 1' },
-        { type: 'image', src: '/images/avatar/MEYVE 2.svg', alt: 'Meyve 2' },
-        { type: 'image', src: '/images/avatar/MEYVE 3.svg', alt: 'Meyve 3' },
-        { type: 'image', src: '/images/avatar/MEYVE 4.svg', alt: 'Meyve 4' },
-        { type: 'image', src: '/images/avatar/MEYVE 5.svg', alt: 'Meyve 5' },
-        { type: 'image', src: '/images/avatar/MEYVE 6.svg', alt: 'Meyve 6' },
-        { type: 'image', src: '/images/avatar/MEYVE 7.svg', alt: 'Meyve 7' },
-        { type: 'image', src: '/images/avatar/MEYVE 8.svg', alt: 'Meyve 8' },
-        { type: 'image', src: '/images/avatar/MEYVE 9.svg', alt: 'Meyve 9' },
-        { type: 'image', src: '/images/avatar/MEYVE 10.svg', alt: 'Meyve 10' },
-        { type: 'image', src: '/images/avatar/MEYVE 11.svg', alt: 'Meyve 11' },
-        ...['🍎', '🍏', '🍊', '🍋', '🍌', '🍉', '🍇', '🍓', '🫐', '🍈', '🍒', '🍑', '🥭', '🍍', '🥥', '🥝'].map(emoji => ({ type: 'emoji', value: emoji }))
-      ]
-    },
-    symbols: {
-      name: 'Semboller',
-      icon: '💯',
-      items: ['💯', '🔥', '💪', '🚀', '🎯', '🏆', '🥇', '🥈', '🥉', '🎖️', '🏅', '⚔️', '🛡️', '🎓', '📚', '🔮'].map(emoji => ({ type: 'emoji', value: emoji }))
-    }
+    women: { name: '👩 Kadın Avatarlar', icon: '👩', items: femaleAvatars },
+    men: { name: '👨 Erkek Avatarlar', icon: '👨', items: maleAvatars },
+    stickers: { name: 'Sticker Paketleri', icon: '🎟️', items: stickerAvatars },
+    animals: { name: 'Hayvanlar 🐾', icon: '🐾', items: [...animalAvatars, ...['🐱','🐶','🐭','🐹','🐰','🦊','🐻','🐼','🐨'].map(value => ({ type: 'emoji', value }))] },
+    food: { name: 'Yiyecek & Meyveler 🍓', icon: '🍓', items: foodAvatars },
+    emojis: { name: 'Emoji Yüzleri', icon: '😊', items: emojiFaces },
+    persons: { name: '3D Emojiler', icon: '👤', items: persons3D }
   }
 
   // Avatar arkaplan renkleri - Daha zengin ve çeşitli
@@ -452,7 +388,7 @@ function ProfileCustomizationPage() {
   }
 
   // Avatar state'leri
-  const [selectedAvatarCategory, setSelectedAvatarCategory] = useState<string>('faces')
+  const [selectedAvatarCategory, setSelectedAvatarCategory] = useState<string>('emojis')
   const [avatarBackground, setAvatarBackground] = useState('bg-white')
   const [avatarFrame, setAvatarFrame] = useState('border-4 border-gray-200')
 
@@ -479,10 +415,11 @@ function ProfileCustomizationPage() {
   }
 
   return (
-    <div className="flex h-screen bg-gray-50 dark:bg-gray-900">
+    <NeoCharityWrapper>
+      <AuroraScene />
       <Sidebar userType="customer" />
       
-      <div className="flex-1 flex flex-col overflow-hidden">
+      <div className="flex-1 flex flex-col overflow-hidden relative z-10">
         <Header 
           title="🎨 Profil Özelleştirme" 
           subtitle="Profilini kişiselleştir, tarzını yansıt"
@@ -1342,7 +1279,7 @@ function ProfileCustomizationPage() {
           </div>
         </main>
       </div>
-    </div>
+    </NeoCharityWrapper>
   )
 }
 
