@@ -120,9 +120,9 @@ function AuroraScene() {
 
       const geometry = new THREE.IcosahedronGeometry(2.5, 3)
       const material = new THREE.MeshStandardMaterial({
-        color: 0x8b5cf6,
+        color: 0x7A3BFF,
         wireframe: true,
-        emissive: 0x6366f1,
+        emissive: 0xC840FF,
         emissiveIntensity: 0.6
       })
       const crystal = new THREE.Mesh(geometry, material)
@@ -141,7 +141,7 @@ function AuroraScene() {
 
       const auroraGeometry = new THREE.PlaneGeometry(15, 15, 64, 64)
       const auroraMaterial = new THREE.MeshBasicMaterial({
-        color: 0x1d4ed8,
+        color: 0x1FB7FF,
         transparent: true,
         opacity: 0.12,
         side: THREE.DoubleSide
@@ -152,7 +152,7 @@ function AuroraScene() {
       scene.add(aurora)
 
       const ambient = new THREE.AmbientLight(0xffffff, 1.3)
-      const point = new THREE.PointLight(0x9333ea, 2, 50)
+      const point = new THREE.PointLight(0x7A3BFF, 2, 50)
       point.position.set(2, 4, 4)
       scene.add(ambient, point)
 
@@ -222,16 +222,16 @@ function AuroraScene() {
   }, [])
 
   return (
-    <div 
+      <div 
       ref={mountRef} 
       className="absolute inset-0 pointer-events-none" 
       data-webgl="pending"
       aria-hidden="true"
     >
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(139,92,246,0.15),_transparent_60%)] pointer-events-none" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(31,183,255,0.15),_transparent_60%)] pointer-events-none" />
       <style>{`
         [data-webgl="fallback"] {
-          background: radial-gradient(circle at top, rgba(139,92,246,0.15), transparent 60%);
+          background: radial-gradient(circle at top, rgba(31,183,255,0.15), transparent 60%);
         }
       `}</style>
     </div>
@@ -272,10 +272,10 @@ function CustomerDashboard() {
 
   // Widget listesi
   const widgets = [
-    { id: 'dailyQuests', name: 'Günlük Görevler', description: 'Günlük hedefler ve görevler', icon: Target, color: 'from-indigo-500 to-purple-500', enabled: widgetSettings.dailyQuests },
-    { id: 'weeklyStats', name: 'Haftalık İstatistikler', description: 'Performans ve trend analizi', icon: BarChart3, color: 'from-green-500 to-emerald-500', enabled: widgetSettings.weeklyStats },
-    { id: 'aiRecommendations', name: 'AI Önerileri', description: 'Kişiselleştirilmiş öneriler', icon: Sparkles, color: 'from-indigo-500 to-purple-500', enabled: widgetSettings.aiRecommendations },
-    { id: 'dailyRewards', name: 'Günlük Ödül Çarkı', description: 'Ödül çevirme oyunu', icon: GiftIcon, color: 'from-pink-500 to-rose-500', enabled: widgetSettings.dailyRewards }
+    { id: 'dailyQuests', name: 'Günlük Görevler', description: 'Günlük hedefler ve görevler', icon: Target, color: 'from-qratex-cyan to-qratex-purple', enabled: widgetSettings.dailyQuests },
+    { id: 'weeklyStats', name: 'Haftalık İstatistikler', description: 'Performans ve trend analizi', icon: BarChart3, color: 'from-qratex-purple to-qratex-magenta', enabled: widgetSettings.weeklyStats },
+    { id: 'aiRecommendations', name: 'AI Önerileri', description: 'Kişiselleştirilmiş öneriler', icon: Sparkles, color: 'from-qratex-magenta to-qratex-cyan', enabled: widgetSettings.aiRecommendations },
+    { id: 'dailyRewards', name: 'Günlük Ödül Çarkı', description: 'Ödül çevirme oyunu', icon: GiftIcon, color: 'from-qratex-cyan to-qratex-magenta', enabled: widgetSettings.dailyRewards }
   ]
 
   const handleToggleWidget = (widgetId: string) => {
@@ -303,9 +303,9 @@ function CustomerDashboard() {
   // 🎯 Zamana Göre Dinamik Selamlama
   const getGreeting = () => {
     const hour = new Date().getHours()
-    if (hour < 12) return { text: 'Günaydın', emoji: '☀️', color: 'from-yellow-400 to-orange-500' }
-    if (hour < 18) return { text: 'İyi Günler', emoji: '🌤️', color: 'from-blue-400 to-cyan-500' }
-    return { text: 'İyi Akşamlar', emoji: '🌙', color: 'from-purple-400 to-pink-500' }
+    if (hour < 12) return { text: 'Günaydın', emoji: '☀️', color: 'from-qratex-cyan to-qratex-purple' }
+    if (hour < 18) return { text: 'İyi Günler', emoji: '🌤️', color: 'from-qratex-purple to-qratex-magenta' }
+    return { text: 'İyi Akşamlar', emoji: '🌙', color: 'from-qratex-magenta to-qratex-cyan' }
   }
 
   // 💭 Motivasyon Mesajları
@@ -344,7 +344,7 @@ function CustomerDashboard() {
       change: `+${weekComparison}% bu hafta`,
       changeType: 'positive' as const,
       icon: Flame,
-      gradient: 'from-orange-400 to-red-500' as const,
+      gradient: 'from-qratex-cyan to-qratex-purple' as const,
       onClick: () => navigate('/customer/activity-log')
     },
     {
@@ -353,7 +353,7 @@ function CustomerDashboard() {
       change: 'Harika gidiyorsun!',
       changeType: 'positive' as const,
       icon: Target,
-      gradient: 'from-green-400 to-emerald-500' as const,
+      gradient: 'from-qratex-purple to-qratex-magenta' as const,
       onClick: () => navigate('/customer/goals')
     },
     {
@@ -362,7 +362,7 @@ function CustomerDashboard() {
       change: `+${weekComparison}% bu hafta`,
       changeType: 'positive' as const,
       icon: Coins,
-      gradient: 'from-yellow-400 to-orange-500' as const,
+      gradient: 'from-qratex-magenta to-qratex-cyan' as const,
       onClick: () => navigate('/customer/stats-dashboard')
     },
     {
@@ -371,7 +371,7 @@ function CustomerDashboard() {
       change: '2 sıra yükseldin!',
       changeType: 'positive' as const,
       icon: Trophy,
-      gradient: 'from-purple-400 to-pink-500' as const,
+      gradient: 'from-qratex-cyan to-qratex-magenta' as const,
       onClick: () => navigate('/customer/live-leaderboard')
     },
     {
@@ -380,7 +380,7 @@ function CustomerDashboard() {
       change: `${weekComparison}% aktiflik`,
       changeType: 'positive' as const,
       icon: Star,
-      gradient: 'from-blue-400 to-cyan-500' as const,
+      gradient: 'from-qratex-purple to-qratex-cyan' as const,
       onClick: () => navigate('/customer/analytics')
     },
     {
@@ -389,7 +389,7 @@ function CustomerDashboard() {
       change: 'Harcamaya hazır',
       changeType: 'neutral' as const,
       icon: Gift,
-      gradient: 'from-pink-400 to-rose-500' as const,
+      gradient: 'from-qratex-magenta to-qratex-purple' as const,
       onClick: () => navigate('/customer/reward-store')
     },
     {
@@ -398,7 +398,7 @@ function CustomerDashboard() {
       change: 'İyilik yapıyorsun!',
       changeType: 'positive' as const,
       icon: Heart,
-      gradient: 'from-green-500 to-teal-500' as const,
+      gradient: 'from-qratex-cyan to-qratex-purple' as const,
       onClick: () => navigate('/customer/donations')
     },
     {
@@ -407,7 +407,7 @@ function CustomerDashboard() {
       change: `↑ ${weekComparison}%`,
       changeType: 'positive' as const,
       icon: TrendingUp,
-      gradient: 'from-indigo-400 to-purple-500' as const,
+      gradient: 'from-qratex-purple to-qratex-magenta' as const,
       onClick: () => navigate('/customer/stats-dashboard')
     }
   ]
@@ -812,7 +812,7 @@ function CustomerDashboard() {
   }
 
   return (
-    <div className="flex h-screen bg-[#03040c] text-white relative overflow-hidden">
+    <div className="flex h-screen bg-qratex-dark text-white relative overflow-hidden">
       <AuroraScene />
       <style>{`
         @keyframes shimmer {
@@ -889,9 +889,9 @@ function CustomerDashboard() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
             >
-              <Card className="relative overflow-hidden bg-black/40 border border-white/10 backdrop-blur-2xl shadow-[0_25px_80px_rgba(139,92,246,0.2)]">
-                <div className="absolute inset-0 bg-gradient-to-br from-purple-500/15 via-pink-500/15 to-purple-500/10 opacity-50" />
-                <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_rgba(139,92,246,0.25),transparent_70%)]" />
+              <Card className="relative overflow-hidden bg-gradient-to-br from-qratex-purple/25 via-qratex-magenta/20 to-qratex-cyan/15 dark:from-qratex-purple/15 dark:via-qratex-magenta/10 dark:to-qratex-cyan/10 border border-qratex-purple/30 dark:border-qratex-purple/20 backdrop-blur-2xl shadow-[0_25px_80px_rgba(122,59,255,0.3)]">
+                <div className="absolute inset-0 bg-gradient-to-br from-qratex-purple/10 via-qratex-magenta/10 to-qratex-cyan/10 opacity-50" />
+                <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_rgba(122,59,255,0.2),transparent_70%)]" />
                 <CardBody className="p-6 relative z-10">
                   <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
                     {/* Sol Taraf - Profil ve Selamlama */}
@@ -929,18 +929,18 @@ function CustomerDashboard() {
                       
                       <div className="text-white">
                         <motion.h2 
-                          className="text-2xl md:text-3xl font-bold mb-1 drop-shadow-md bg-gradient-to-r from-white via-purple-200 to-pink-200 bg-clip-text text-transparent"
+                          className="text-2xl md:text-3xl font-bold mb-1 drop-shadow-md text-white"
                           initial={{ opacity: 0, x: -20 }}
                           animate={{ opacity: 1, x: 0 }}
-                          transition={{ delay: 0.2 }}
+                          transition={{ delay: 0.5, duration: 1.5 }}
                         >
                           {greeting.text}, {profile.displayName}! {greeting.emoji}
                         </motion.h2>
                         <motion.p 
-                          className="text-sm md:text-base opacity-90 font-medium mb-2"
+                          className="text-sm md:text-base text-white/90 font-medium mb-2"
                           initial={{ opacity: 0, x: -20 }}
                           animate={{ opacity: 1, x: 0 }}
-                          transition={{ delay: 0.3 }}
+                          transition={{ delay: 1.2, duration: 2.0 }}
                         >
                           {randomQuote}
                         </motion.p>
@@ -974,7 +974,7 @@ function CustomerDashboard() {
                       <div className="flex gap-2 justify-end">
                         <Button
                           size="md"
-                          className="bg-gradient-to-r from-purple-500 to-pink-500 text-white font-semibold hover:scale-105 transition-transform shadow-[0_4px_20px_rgba(139,92,246,0.4)] hover:shadow-[0_6px_30px_rgba(139,92,246,0.6)]"
+                          className="bg-gradient-to-r from-qratex-cyan via-qratex-purple to-qratex-magenta text-white font-semibold hover:scale-105 transition-transform shadow-[0_4px_20px_rgba(122,59,255,0.4)] hover:shadow-[0_6px_30px_rgba(122,59,255,0.6)]"
                           endContent={<Plus className="w-4 h-4" />}
                           onClick={() => handleQuickAction('New Feedback')}
                         >
@@ -1005,8 +1005,8 @@ function CustomerDashboard() {
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: 0.1 }}
               >
-                <Card className="relative bg-black/40 border border-white/10 backdrop-blur-2xl h-full min-h-[240px] shadow-[0_8px_32px_rgba(139,92,246,0.2)] hover:shadow-[0_12px_48px_rgba(139,92,246,0.3)] transition-all duration-300 hover:scale-[1.02]">
-                  <div className="absolute inset-0 bg-gradient-to-br from-purple-500/15 to-pink-500/15" />
+                <Card className="relative bg-gradient-to-br from-qratex-cyan/20 to-qratex-purple/20 dark:from-qratex-cyan/10 dark:to-qratex-purple/10 border border-qratex-cyan/30 dark:border-qratex-cyan/20 backdrop-blur-2xl h-full min-h-[240px] shadow-[0_8px_32px_rgba(31,183,255,0.3)] hover:shadow-[0_12px_48px_rgba(31,183,255,0.4)] transition-all duration-300 hover:scale-[1.02]">
+                  <div className="absolute inset-0 bg-gradient-to-br from-qratex-cyan/10 to-qratex-purple/10" />
                   <CardBody className="p-4 text-white flex flex-col justify-center relative z-10">
                     <div className="text-center">
                       <Clock className="w-6 h-6 mx-auto mb-2 opacity-80" />
@@ -1034,7 +1034,7 @@ function CustomerDashboard() {
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: 0.15 }}
               >
-                <Card className="relative bg-black/40 border border-white/10 backdrop-blur-2xl cursor-pointer h-full min-h-[240px] shadow-[0_8px_32px_rgba(234,179,8,0.2)] hover:shadow-[0_12px_48px_rgba(234,179,8,0.3)] transition-all duration-300 hover:scale-[1.02]"
+                <Card className="relative bg-gradient-to-br from-qratex-magenta/20 to-qratex-cyan/20 dark:from-qratex-magenta/10 dark:to-qratex-cyan/10 border border-qratex-magenta/30 dark:border-qratex-magenta/20 backdrop-blur-2xl cursor-pointer h-full min-h-[240px] shadow-[0_8px_32px_rgba(200,64,255,0.3)] hover:shadow-[0_12px_48px_rgba(200,64,255,0.4)] transition-all duration-300 hover:scale-[1.02]"
                   onClick={() => {
                     setShowGiftBox(true)
                     setTimeout(() => {
@@ -1052,7 +1052,7 @@ function CustomerDashboard() {
                     }, 1000)
                   }}
                 >
-                  <div className="absolute inset-0 bg-gradient-to-br from-amber-500/20 via-yellow-500/15 to-orange-500/20" />
+                  <div className="absolute inset-0 bg-gradient-to-br from-qratex-magenta/10 to-qratex-cyan/10" />
                   <CardBody className="p-4 text-white text-center flex flex-col justify-center relative z-10">
                     <motion.div
                       animate={showGiftBox ? { 
@@ -1083,8 +1083,8 @@ function CustomerDashboard() {
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: 0.2 }}
               >
-                <Card className="relative bg-black/40 border border-white/10 backdrop-blur-2xl h-full min-h-[240px] shadow-[0_8px_32px_rgba(139,92,246,0.2)] hover:shadow-[0_12px_48px_rgba(139,92,246,0.3)] transition-all duration-300 hover:scale-[1.02]">
-                  <div className="absolute inset-0 bg-gradient-to-br from-purple-500/15 to-pink-500/15" />
+                <Card className="relative bg-gradient-to-br from-qratex-purple/20 to-qratex-magenta/20 dark:from-qratex-purple/10 dark:to-qratex-magenta/10 border border-qratex-purple/30 dark:border-qratex-purple/20 backdrop-blur-2xl h-full min-h-[240px] shadow-[0_8px_32px_rgba(122,59,255,0.3)] hover:shadow-[0_12px_48px_rgba(122,59,255,0.4)] transition-all duration-300 hover:scale-[1.02]">
+                  <div className="absolute inset-0 bg-gradient-to-br from-qratex-purple/10 to-qratex-magenta/10" />
                   <CardBody className="p-4 text-white flex flex-col justify-center relative z-10">
                     <div className="text-center">
                       <div className="flex items-center justify-center gap-2 mb-2">
@@ -1140,8 +1140,8 @@ function CustomerDashboard() {
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: 0.25 }}
               >
-                <Card className="relative bg-black/40 border border-white/10 backdrop-blur-2xl h-full min-h-[240px] shadow-[0_8px_32px_rgba(139,92,246,0.2)] hover:shadow-[0_12px_48px_rgba(139,92,246,0.3)] transition-all duration-300 hover:scale-[1.02]">
-                  <div className="absolute inset-0 bg-gradient-to-br from-purple-500/15 to-pink-500/15" />
+                <Card className="relative bg-gradient-to-br from-qratex-cyan/20 to-qratex-magenta/20 dark:from-qratex-cyan/10 dark:to-qratex-magenta/10 border border-qratex-cyan/30 dark:border-qratex-cyan/20 backdrop-blur-2xl h-full min-h-[240px] shadow-[0_8px_32px_rgba(31,183,255,0.3)] hover:shadow-[0_12px_48px_rgba(31,183,255,0.4)] transition-all duration-300 hover:scale-[1.02]">
+                  <div className="absolute inset-0 bg-gradient-to-br from-qratex-cyan/10 to-qratex-magenta/10" />
                   <CardBody className="p-4 text-white flex flex-col justify-between relative z-10">
                     <div className="flex items-center gap-2 mb-3">
                       <CalendarIcon className="w-5 h-5" />
@@ -1184,8 +1184,8 @@ function CustomerDashboard() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.5 }}
               >
-                <Card className="relative h-full bg-black/40 border border-white/10 backdrop-blur-2xl shadow-[0_8px_32px_rgba(139,92,246,0.2)] hover:shadow-[0_12px_48px_rgba(139,92,246,0.3)] transition-all duration-300 hover:scale-[1.02]">
-                  <div className="absolute inset-0 bg-gradient-to-br from-purple-500/15 to-pink-500/15" />
+                <Card className="relative h-full bg-gradient-to-br from-qratex-cyan/15 to-qratex-purple/15 dark:from-qratex-cyan/10 dark:to-qratex-purple/10 border border-qratex-cyan/30 dark:border-qratex-cyan/20 backdrop-blur-2xl shadow-[0_8px_32px_rgba(31,183,255,0.3)] hover:shadow-[0_12px_48px_rgba(31,183,255,0.4)] transition-all duration-300 hover:scale-[1.02]">
+                  <div className="absolute inset-0 bg-gradient-to-br from-qratex-cyan/10 to-qratex-purple/10" />
                   <CardBody className="p-4 relative z-10">
                     <h3 className="text-lg font-bold text-white mb-3 flex items-center gap-2">
                       ⏰ Günün Fırsatları
@@ -1214,8 +1214,8 @@ function CustomerDashboard() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.55 }}
               >
-                <Card className="relative h-full bg-black/40 border border-white/10 backdrop-blur-2xl shadow-[0_8px_32px_rgba(139,92,246,0.2)] hover:shadow-[0_12px_48px_rgba(139,92,246,0.3)] transition-all duration-300 hover:scale-[1.02]">
-                  <div className="absolute inset-0 bg-gradient-to-br from-purple-500/15 to-pink-500/15" />
+                <Card className="relative h-full bg-gradient-to-br from-qratex-magenta/15 to-qratex-cyan/15 dark:from-qratex-magenta/10 dark:to-qratex-cyan/10 border border-qratex-magenta/30 dark:border-qratex-magenta/20 backdrop-blur-2xl shadow-[0_8px_32px_rgba(200,64,255,0.3)] hover:shadow-[0_12px_48px_rgba(200,64,255,0.4)] transition-all duration-300 hover:scale-[1.02]">
+                  <div className="absolute inset-0 bg-gradient-to-br from-qratex-magenta/10 to-qratex-cyan/10" />
                   <CardBody className="p-4 relative z-10">
                     <h3 className="text-lg font-bold text-white mb-3 flex items-center gap-2">
                       📍 Yakındaki İşletmeler
@@ -1259,8 +1259,8 @@ function CustomerDashboard() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.4 }}
               >
-                <Card className="h-full bg-black/40 border border-white/10 backdrop-blur-2xl shadow-[0_8px_32px_rgba(139,92,246,0.2)] hover:shadow-[0_12px_48px_rgba(139,92,246,0.3)]">
-                  <div className="absolute inset-0 bg-gradient-to-br from-purple-500/10 to-pink-500/10" />
+                <Card className="h-full bg-gradient-to-br from-qratex-purple/15 to-qratex-magenta/15 dark:from-qratex-purple/10 dark:to-qratex-magenta/10 border border-qratex-purple/30 dark:border-qratex-purple/20 backdrop-blur-2xl shadow-[0_8px_32px_rgba(122,59,255,0.3)] hover:shadow-[0_12px_48px_rgba(122,59,255,0.4)]">
+                  <div className="absolute inset-0 bg-gradient-to-br from-qratex-purple/10 to-qratex-magenta/10" />
                   <CardBody className="p-6 relative z-10">
                     <div className="flex items-center justify-between mb-6">
                       <div className="flex items-center space-x-3">
@@ -1537,7 +1537,7 @@ function CustomerDashboard() {
         <Button
           isIconOnly
           size="lg"
-          className="w-14 h-14 bg-gradient-to-r from-purple-500 to-pink-500 text-white shadow-2xl"
+          className="w-14 h-14 bg-gradient-to-r from-qratex-cyan via-qratex-purple to-qratex-magenta text-white shadow-2xl"
           onClick={() => setShowWidgetCustomization(true)}
         >
           <Settings className="w-6 h-6" />

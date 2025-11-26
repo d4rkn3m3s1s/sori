@@ -1,8 +1,8 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { useNavigate } from 'react-router-dom'
 import { Card, CardBody, Button, Chip, Avatar, Progress } from '@nextui-org/react'
-import { ArrowLeft, Heart, TrendingUp, Users, Sparkles, Award, TreePine, Droplet } from 'lucide-react'
+import { ArrowLeft, Heart, TrendingUp, Users, Sparkles, Award, TreePine, Droplet, Clock } from 'lucide-react'
 import Sidebar from '../../components/dashboard/Sidebar'
 import Header from '../../components/dashboard/Header'
 
@@ -19,6 +19,33 @@ interface AnonymousUser {
 
 function SSPGoodnessLeaderboard() {
   const navigate = useNavigate()
+  const [currentTime, setCurrentTime] = useState(new Date())
+  
+  // Update clock every second
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentTime(new Date())
+    }, 1000)
+    
+    return () => clearInterval(timer)
+  }, [])
+  
+  const formatTime = () => {
+    return currentTime.toLocaleTimeString('tr-TR', { 
+      hour: '2-digit', 
+      minute: '2-digit',
+      second: '2-digit'
+    })
+  }
+  
+  const formatDate = () => {
+    return currentTime.toLocaleDateString('tr-TR', { 
+      weekday: 'long',
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric'
+    })
+  }
   
   // Mock anonymous users - Gösterişe yol açmayan, anonim yaklaşım
   const [anonymousLeaders] = useState<AnonymousUser[]>([
@@ -395,6 +422,44 @@ function SSPGoodnessLeaderboard() {
                   >
                     Sen de Bağış Yap
                   </Button>
+                </CardBody>
+              </Card>
+            </motion.div>
+
+            {/* Clock Widget at Bottom */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 1.4 }}
+              className="mt-8"
+            >
+              <Card className="bg-gradient-to-r from-qratex-cyan/20 via-qratex-purple/20 to-qratex-magenta/20 dark:from-qratex-surface dark:to-qratex-dark border border-qratex-cyan/30 dark:border-qratex-purple/20">
+                <CardBody className="p-6">
+                  <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div className="flex items-center gap-4">
+                      <div className="p-3 bg-gradient-to-br from-qratex-cyan to-qratex-purple rounded-xl">
+                        <Clock className="w-6 h-6 text-white" />
+                      </div>
+                      <div>
+                        <p className="text-sm text-gray-600 dark:text-white/60 font-medium">
+                          {formatDate()}
+                        </p>
+                        <motion.p 
+                          key={formatTime()}
+                          initial={{ scale: 1.1 }}
+                          animate={{ scale: 1 }}
+                          className="text-2xl font-bold bg-gradient-to-r from-qratex-cyan via-qratex-purple to-qratex-magenta text-transparent bg-clip-text font-mono"
+                        >
+                          {formatTime()}
+                        </motion.p>
+                      </div>
+                    </div>
+                    <div className="text-center sm:text-right">
+                      <p className="text-sm text-gray-600 dark:text-white/70 font-medium">
+                        Her saniye birinin hayatını değiştirebilirsin 💝
+                      </p>
+                    </div>
+                  </div>
                 </CardBody>
               </Card>
             </motion.div>

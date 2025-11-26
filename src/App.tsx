@@ -1,79 +1,97 @@
-import { Routes, Route } from 'react-router-dom'
+import { Routes, Route, useLocation } from 'react-router-dom'
 import { MotionConfig, useReducedMotion } from 'framer-motion'
 import { AnimationProvider, useAnimationLevel } from './contexts/AnimationContext'
 import { UserProfileProvider } from './contexts/UserProfileContext'
 import { DealerProfileProvider } from './contexts/DealerProfileContext'
-import { useState, useEffect } from 'react'
+import { useState, useEffect, lazy, Suspense } from 'react'
 import Preloader from './components/ui/Preloader'
-import LandingPage from './pages/LandingPage'
-import DealerLogin from './pages/auth/DealerLogin'
-import CustomerLogin from './pages/auth/CustomerLogin'
-import DealerRegister from './pages/auth/DealerRegister'
-import CustomerRegister from './pages/auth/CustomerRegister'
-import DealerDashboard from './pages/dashboard/DealerDashboard'
-import CustomerDashboard from './pages/dashboard/CustomerDashboard'
-import AdvancedCustomerDashboard from './pages/dashboard/AdvancedCustomerDashboard'
-import FeedbackPage from './pages/dealer/FeedbackPage'
-import AnalyticsPage from './pages/dealer/AnalyticsPage'
-import AIInsightsPage from './pages/dealer/AIInsightsPage'
-import BadgesPage from './pages/badges/BadgesPage'
-import TVShowBadgesPage from './pages/badges/TVShowBadgesPage'
-import LeagueSystemPage from './pages/badges/LeagueSystemPage'
-import LiveLeaderboardPage from './pages/customer/LiveLeaderboardPage'
-import StatsDashboardPage from './pages/customer/StatsDashboardPage'
-import DonationPage from './pages/customer/DonationPage'
-import SSPGoodnessLeaderboard from './pages/customer/SSPGoodnessLeaderboard'
-import CustomerFeedbackPage from './pages/customer/FeedbackPage'
-import EnhancedCustomerFeedbackPage from './pages/customer/EnhancedFeedbackPage'
-import CustomerAnalyticsPage from './pages/customer/AnalyticsPage'
-import EnhancedAnalyticsPage from './pages/customer/EnhancedAnalyticsPage'
-import GoalsPage from './pages/customer/GoalsPage'
-import ProfileCustomizationPage from './pages/customer/ProfileCustomizationPage'
-import RewardStorePage from './pages/customer/RewardStorePage'
-import QuestsPage from './pages/customer/QuestsPage'
-import ActivityLogPage from './pages/customer/ActivityLogPage'
-import EnhancedNotificationsPage from './pages/customer/EnhancedNotificationsPage'
-import TrendsPage from './pages/customer/TrendsPage'
-import CustomerScannerPage from './pages/customer/ScannerPage'
-import CustomerNotificationsPage from './pages/customer/NotificationsPage'
-import CustomerSettingsPage from './pages/customer/SettingsPage'
-import ReceiptsPage from './pages/customer/ReceiptsPage'
-import ReceiptAnalyticsPage from './pages/customer/ReceiptAnalyticsPage'
-import RewardPoolPage from './pages/customer/RewardPoolPage'
-import SurpriseGiftBoxPage from './pages/customer/SurpriseGiftBoxPage'
-import AIAssistantPage from './pages/customer/AIAssistantPage'
-import ARBadgeScannerPage from './pages/customer/ARBadgeScannerPage'
-import MapExplorerPage from './pages/customer/MapExplorerPage'
-import DracarysTestPage from './pages/customer/DracarysTestPage'
-import UsersPage from './pages/dealer/UsersPage'
-import QRCodesPage from './pages/dealer/QRCodesPage'
-import CommentsPage from './pages/dealer/CommentsPage'
-import SurveysPage from './pages/dealer/SurveysPage'
-import ReportsPage from './pages/dealer/ReportsPage'
-import NotificationsPage from './pages/dealer/NotificationsPage'
-import SecurityPage from './pages/dealer/SecurityPage'
-import SettingsPage from './pages/dealer/SettingsPage'
-import StatisticsPage from './pages/dealer/StatisticsPage'
-import TeamPage from './pages/dealer/TeamPage'
-import CampaignsPage from './pages/dealer/CampaignsPage'
-import ProductsPage from './pages/dealer/ProductsPage'
-import OrdersPage from './pages/dealer/OrdersPage'
-import PaymentsPage from './pages/dealer/PaymentsPage'
-import DealerTrendsPage from './pages/dealer/TrendsPage'
-import GoalsKPIPage from './pages/dealer/GoalsPage'
-import LiveActivityPage from './pages/dealer/LiveActivityPage'
-import DataManagementPage from './pages/dealer/DataManagementPage'
-import VideoAnalyticsPage from './pages/dealer/VideoAnalyticsPage'
-import EmailCampaignsPage from './pages/dealer/EmailCampaignsPage'
-import SMSPage from './pages/dealer/SMSPage'
-import IntegrationsPage from './pages/dealer/IntegrationsPage'
-import SubscriptionPage from './pages/dealer/SubscriptionPage'
-import TestDashboard from './pages/dashboard/TestDashboard'
-import TestLandingPage from './pages/TestLandingPage'
+import AIAssistantWidget from './components/ui/AIAssistantWidget'
+
+// Lazy load all pages for better code splitting
+const LandingPage = lazy(() => import('./pages/LandingPage'))
+const DealerLogin = lazy(() => import('./pages/auth/DealerLogin'))
+const CustomerLogin = lazy(() => import('./pages/auth/CustomerLogin'))
+const DealerRegister = lazy(() => import('./pages/auth/DealerRegister'))
+const CustomerRegister = lazy(() => import('./pages/auth/CustomerRegister'))
+const DealerDashboard = lazy(() => import('./pages/dashboard/DealerDashboard'))
+const CustomerDashboard = lazy(() => import('./pages/dashboard/CustomerDashboard'))
+const AdvancedCustomerDashboard = lazy(() => import('./pages/dashboard/AdvancedCustomerDashboard'))
+const FeedbackPage = lazy(() => import('./pages/dealer/FeedbackPage'))
+const AnalyticsPage = lazy(() => import('./pages/dealer/AnalyticsPage'))
+const AIInsightsPage = lazy(() => import('./pages/dealer/AIInsightsPage'))
+const BadgesPage = lazy(() => import('./pages/badges/BadgesPage'))
+const LeagueSystemPage = lazy(() => import('./pages/badges/LeagueSystemPage'))
+const LiveLeaderboardPage = lazy(() => import('./pages/customer/LiveLeaderboardPage'))
+const StatsDashboardPage = lazy(() => import('./pages/customer/StatsDashboardPage'))
+const DonationPage = lazy(() => import('./pages/customer/DonationPage'))
+const SSPGoodnessLeaderboard = lazy(() => import('./pages/customer/SSPGoodnessLeaderboard'))
+const CustomerFeedbackPage = lazy(() => import('./pages/customer/FeedbackPage'))
+const EnhancedCustomerFeedbackPage = lazy(() => import('./pages/customer/EnhancedFeedbackPage'))
+const CustomerAnalyticsPage = lazy(() => import('./pages/customer/AnalyticsPage'))
+const EnhancedAnalyticsPage = lazy(() => import('./pages/customer/EnhancedAnalyticsPage'))
+const GoalsPage = lazy(() => import('./pages/customer/GoalsPage'))
+const ProfileCustomizationPage = lazy(() => import('./pages/customer/ProfileCustomizationPage'))
+const RewardStorePage = lazy(() => import('./pages/customer/RewardStorePage'))
+const QuestsPage = lazy(() => import('./pages/customer/QuestsPage'))
+const ActivityLogPage = lazy(() => import('./pages/customer/ActivityLogPage'))
+const EnhancedNotificationsPage = lazy(() => import('./pages/customer/EnhancedNotificationsPage'))
+const TrendsPage = lazy(() => import('./pages/customer/TrendsPage'))
+const CustomerScannerPage = lazy(() => import('./pages/customer/ScannerPage'))
+const CustomerNotificationsPage = lazy(() => import('./pages/customer/NotificationsPage'))
+const CustomerSettingsPage = lazy(() => import('./pages/customer/SettingsPage'))
+const ReceiptsPage = lazy(() => import('./pages/customer/ReceiptsPage'))
+const ReceiptAnalyticsPage = lazy(() => import('./pages/customer/ReceiptAnalyticsPage'))
+const RewardPoolPage = lazy(() => import('./pages/customer/RewardPoolPage'))
+const SurpriseGiftBoxPage = lazy(() => import('./pages/customer/SurpriseGiftBoxPage'))
+const AIAssistantPage = lazy(() => import('./pages/customer/AIAssistantPage'))
+const ARBadgeScannerPage = lazy(() => import('./pages/customer/ARBadgeScannerPage'))
+const MapExplorerPage = lazy(() => import('./pages/customer/MapExplorerPage'))
+const DracarysTestPage = lazy(() => import('./pages/customer/DracarysTestPage'))
+const UsersPage = lazy(() => import('./pages/dealer/UsersPage'))
+const QRCodesPage = lazy(() => import('./pages/dealer/QRCodesPage'))
+const CommentsPage = lazy(() => import('./pages/dealer/CommentsPage'))
+const SurveysPage = lazy(() => import('./pages/dealer/SurveysPage'))
+const ReportsPage = lazy(() => import('./pages/dealer/ReportsPage'))
+const NotificationsPage = lazy(() => import('./pages/dealer/NotificationsPage'))
+const SecurityPage = lazy(() => import('./pages/dealer/SecurityPage'))
+const SettingsPage = lazy(() => import('./pages/dealer/SettingsPage'))
+const StatisticsPage = lazy(() => import('./pages/dealer/StatisticsPage'))
+const TeamPage = lazy(() => import('./pages/dealer/TeamPage'))
+const CampaignsPage = lazy(() => import('./pages/dealer/CampaignsPage'))
+const ProductsPage = lazy(() => import('./pages/dealer/ProductsPage'))
+const OrdersPage = lazy(() => import('./pages/dealer/OrdersPage'))
+const PaymentsPage = lazy(() => import('./pages/dealer/PaymentsPage'))
+const DealerTrendsPage = lazy(() => import('./pages/dealer/TrendsPage'))
+const GoalsKPIPage = lazy(() => import('./pages/dealer/GoalsPage'))
+const LiveActivityPage = lazy(() => import('./pages/dealer/LiveActivityPage'))
+const DataManagementPage = lazy(() => import('./pages/dealer/DataManagementPage'))
+const VideoAnalyticsPage = lazy(() => import('./pages/dealer/VideoAnalyticsPage'))
+const EmailCampaignsPage = lazy(() => import('./pages/dealer/EmailCampaignsPage'))
+const SMSPage = lazy(() => import('./pages/dealer/SMSPage'))
+const IntegrationsPage = lazy(() => import('./pages/dealer/IntegrationsPage'))
+const SubscriptionPage = lazy(() => import('./pages/dealer/SubscriptionPage'))
+const TestDashboard = lazy(() => import('./pages/dashboard/TestDashboard'))
+const TestLandingPage = lazy(() => import('./pages/TestLandingPage'))
+const TestSurpriseBox = lazy(() => import('./pages/TestSurpriseBox'))
 
 function AppInner() {
   const [isLoading, setIsLoading] = useState(true)
   const { isReduced } = useAnimationLevel()
+  const location = useLocation()
+
+  // Paths where AI Assistant should be hidden
+  const hideAIAssistantPaths = [
+    '/',
+    '/dealer/login',
+    '/dealer/register',
+    '/customer/login',
+    '/customer/register',
+    '/test',
+    '/test-landing',
+    '/test-surprise-box'
+  ]
+
+  const shouldShowAIAssistant = !isLoading && !hideAIAssistantPaths.includes(location.pathname)
 
   useEffect(() => {
     // Simulate app loading
@@ -99,7 +117,15 @@ function AppInner() {
       {!isLoading && (
         <MotionConfig reducedMotion={isReduced ? 'always' : 'never'}>
           <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 dark:from-slate-900 dark:to-slate-800 relative">
-            <Routes>
+            <Suspense fallback={
+              <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-50 to-slate-100 dark:from-slate-900 dark:to-slate-800">
+                <div className="text-center">
+                  <div className="w-16 h-16 border-4 border-qratex-purple border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
+                  <p className="text-gray-600 dark:text-gray-300 font-medium">Yükleniyor...</p>
+                </div>
+              </div>
+            }>
+              <Routes>
         <Route path="/" element={<LandingPage />} />
         <Route path="/dealer/login" element={<DealerLogin />} />
         <Route path="/dealer/register" element={<DealerRegister />} />
@@ -163,11 +189,15 @@ function AppInner() {
         <Route path="/customer/stats-dashboard" element={<StatsDashboardPage />} />
         <Route path="/customer/donations" element={<DonationPage />} />
         <Route path="/customer/ssp-leaderboard" element={<SSPGoodnessLeaderboard />} />
-        <Route path="/customer/tv-badges" element={<TVShowBadgesPage />} />
               <Route path="/customer/league" element={<LeagueSystemPage />} />
               <Route path="/test" element={<TestDashboard />} />
               <Route path="/test-landing" element={<TestLandingPage />} />
-            </Routes>
+              <Route path="/test-surprise-box" element={<TestSurpriseBox />} />
+              </Routes>
+            </Suspense>
+            
+            {/* AI Assistant Widget - Show on all pages except login/register/landing */}
+            {shouldShowAIAssistant && <AIAssistantWidget />}
           </div>
         </MotionConfig>
       )}

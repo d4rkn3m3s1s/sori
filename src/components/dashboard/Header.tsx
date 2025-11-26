@@ -50,7 +50,6 @@ function Header({ title = 'Dashboard', subtitle, userType = 'customer' }: Header
   const [searchValue, setSearchValue] = useState('')
   const [isSearchOpen, setIsSearchOpen] = useState(false)
   const [isHelpOpen, setIsHelpOpen] = useState(false)
-  const [isProfileModalOpen, setIsProfileModalOpen] = useState(false)
   const notifications = [
     {
       id: 1,
@@ -298,7 +297,7 @@ function Header({ title = 'Dashboard', subtitle, userType = 'customer' }: Header
                 onClick={(e) => {
                   if (userType === 'customer') {
                     e.stopPropagation()
-                    setIsProfileModalOpen(true)
+                    navigate('/customer/profile-customization')
                   }
                 }}
               >
@@ -364,7 +363,7 @@ function Header({ title = 'Dashboard', subtitle, userType = 'customer' }: Header
                   key="profile-settings" 
                   startContent={<User className="w-4 h-4" />}
                   textValue="Profile"
-                  onClick={() => setIsProfileModalOpen(true)}
+                  onClick={() => navigate('/customer/profile-customization')}
                 >
                   Profile
                 </DropdownItem>
@@ -389,34 +388,6 @@ function Header({ title = 'Dashboard', subtitle, userType = 'customer' }: Header
         isOpen={isSearchOpen} 
         onClose={() => setIsSearchOpen(false)} 
       />
-
-      {/* Profile Customization Modal - Only for customers */}
-      {userType === 'customer' && (
-        <Modal 
-          isOpen={isProfileModalOpen} 
-          onClose={() => setIsProfileModalOpen(false)}
-          size="5xl"
-          scrollBehavior="inside"
-          classNames={{
-            base: "max-h-[90vh]",
-            body: "p-0"
-          }}
-        >
-          <ModalContent>
-            <ModalHeader className="flex items-center gap-2 border-b">
-              <User className="w-5 h-5 text-purple-500" />
-              <span>Profil Özelleştirme</span>
-            </ModalHeader>
-            <ModalBody>
-              <iframe 
-                src="/customer/profile-customization" 
-                className="w-full h-[80vh] border-0"
-                title="Profile Customization"
-              />
-            </ModalBody>
-          </ModalContent>
-        </Modal>
-      )}
 
       {/* Help Modal */}
       <Modal 

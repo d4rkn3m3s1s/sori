@@ -237,7 +237,7 @@ function ReceiptsPage() {
                 <Card>
                   <CardBody className="p-4 md:p-5">
                     <div className="flex flex-col space-y-2">
-                      <Receipt className="w-7 h-7 md:w-9 md:h-9 text-purple-500" />
+                      <Receipt className="w-7 h-7 md:w-9 md:h-9 text-qratex-purple" />
                       <div>
                         <p className="text-xs md:text-sm text-gray-600 dark:text-gray-400 mb-1">Toplam Fiş</p>
                         <p className="text-xl md:text-2xl font-bold text-gray-900 dark:text-white">
@@ -253,7 +253,7 @@ function ReceiptsPage() {
                 <Card>
                   <CardBody className="p-4 md:p-5">
                     <div className="flex flex-col space-y-2">
-                      <DollarSign className="w-7 h-7 md:w-9 md:h-9 text-green-500" />
+                      <DollarSign className="w-7 h-7 md:w-9 md:h-9 text-qratex-cyan" />
                       <div>
                         <p className="text-xs md:text-sm text-gray-600 dark:text-gray-400 mb-1">Toplam Tutar</p>
                         <p className="text-xl md:text-2xl font-bold text-gray-900 dark:text-white">
@@ -269,7 +269,7 @@ function ReceiptsPage() {
                 <Card>
                   <CardBody className="p-4 md:p-5">
                     <div className="flex flex-col space-y-2">
-                      <TrendingUp className="w-7 h-7 md:w-9 md:h-9 text-blue-500" />
+                      <TrendingUp className="w-7 h-7 md:w-9 md:h-9 text-qratex-magenta" />
                       <div>
                         <p className="text-xs md:text-sm text-gray-600 dark:text-gray-400 mb-1">Kazanılan Puan</p>
                         <p className="text-xl md:text-2xl font-bold text-gray-900 dark:text-white">
@@ -285,7 +285,7 @@ function ReceiptsPage() {
                 <Card>
                   <CardBody className="p-4 md:p-5">
                     <div className="flex flex-col space-y-2">
-                      <Check className="w-7 h-7 md:w-9 md:h-9 text-emerald-500" />
+                      <Check className="w-7 h-7 md:w-9 md:h-9 text-qratex-cyan" />
                       <div>
                         <p className="text-xs md:text-sm text-gray-600 dark:text-gray-400 mb-1">Onaylı Fiş</p>
                         <p className="text-xl md:text-2xl font-bold text-gray-900 dark:text-white">
@@ -354,7 +354,7 @@ function ReceiptsPage() {
 
                     {/* Analytics Button */}
                     <Button
-                      color="secondary"
+                      className="bg-gradient-to-r from-qratex-purple to-qratex-magenta text-white"
                       startContent={<BarChart3 className="w-4 h-4" />}
                       onClick={() => navigate('/customer/receipt-analytics')}
                     >
@@ -410,10 +410,10 @@ function ReceiptsPage() {
                             </div>
                           </TableCell>
                           <TableCell>
-                            <span className="font-bold text-green-600">₺{receipt.amount.toFixed(2)}</span>
+                            <span className="font-bold text-qratex-cyan">₺{receipt.amount.toFixed(2)}</span>
                           </TableCell>
                           <TableCell>
-                            <Chip size="sm" variant="flat" color="primary">
+                            <Chip size="sm" variant="flat" className="bg-qratex-purple/20 text-qratex-purple border border-qratex-purple/30">
                               {receipt.category}
                             </Chip>
                           </TableCell>
@@ -423,7 +423,7 @@ function ReceiptsPage() {
                             </Chip>
                           </TableCell>
                           <TableCell>
-                            <span className="font-bold text-purple-600">+{receipt.points}</span>
+                            <span className="font-bold text-qratex-magenta">+{receipt.points}</span>
                           </TableCell>
                           <TableCell>
                             <Button
@@ -552,14 +552,14 @@ function ReceiptsPage() {
                       </div>
                       <div className="flex justify-between items-center pt-3 border-t-2">
                         <span className="text-lg font-bold text-gray-900 dark:text-white">Toplam:</span>
-                        <span className="text-2xl font-bold text-green-600">
+                        <span className="text-2xl font-bold text-qratex-cyan">
                           ₺{selectedReceipt.amount.toFixed(2)}
                         </span>
                       </div>
                       {selectedReceipt.status === 'verified' && (
-                        <div className="flex justify-between items-center p-3 bg-purple-50 dark:bg-purple-900/20 rounded-lg">
-                          <span className="font-semibold text-purple-900 dark:text-purple-200">Kazanılan Puan:</span>
-                          <span className="text-xl font-bold text-purple-600">+{selectedReceipt.points}</span>
+                        <div className="flex justify-between items-center p-3 bg-qratex-purple/10 dark:bg-qratex-purple/20 rounded-lg border border-qratex-purple/30">
+                          <span className="font-semibold text-qratex-purple dark:text-qratex-magenta">Kazanılan Puan:</span>
+                          <span className="text-xl font-bold text-qratex-magenta">+{selectedReceipt.points}</span>
                         </div>
                       )}
                     </div>
@@ -604,7 +604,7 @@ function ReceiptsPage() {
                     Yazdır
                   </Button>
                   <Button
-                    color="success"
+                    className="bg-gradient-to-r from-qratex-cyan to-qratex-purple text-white"
                     startContent={<Download className="w-4 h-4" />}
                     onClick={handleDownloadPDF}
                   >

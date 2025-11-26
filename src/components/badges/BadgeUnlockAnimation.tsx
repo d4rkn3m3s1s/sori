@@ -16,25 +16,26 @@ function BadgeUnlockAnimation({ badge, isVisible, onClose }: BadgeUnlockAnimatio
 
   useEffect(() => {
     if (isVisible && badge) {
-      // Trigger confetti based on rarity
+      // Trigger confetti based on rarity - QRATEX colors
       const triggerConfetti = () => {
         const colors = badge.rarity === 'legendary' 
-          ? ['#FFD700', '#FFA500', '#FF6347']
+          ? ['#1FB7FF', '#7A3BFF', '#C840FF'] // Cyan, Purple, Magenta
           : badge.rarity === 'epic'
-          ? ['#8B5CF6', '#EC4899', '#3B82F6']
+          ? ['#7A3BFF', '#C840FF', '#1FB7FF'] // Purple, Magenta, Cyan
           : badge.rarity === 'rare'
-          ? ['#3B82F6', '#06B6D4', '#10B981']
-          : ['#6B7280', '#9CA3AF', '#D1D5DB']
+          ? ['#1FB7FF', '#7A3BFF'] // Cyan, Purple
+          : ['#1FB7FF', '#7A3BFF', '#C840FF'] // All colors
 
         confetti({
-          particleCount: badge.rarity === 'legendary' ? 150 : badge.rarity === 'epic' ? 100 : 50,
-          spread: 70,
+          particleCount: badge.rarity === 'legendary' ? 200 : badge.rarity === 'epic' ? 150 : 100,
+          spread: 90,
           origin: { y: 0.6 },
-          colors: colors
+          colors: colors,
+          ticks: 300
         })
 
-        // Additional effects for legendary badges
-        if (badge.rarity === 'legendary') {
+        // Additional effects for legendary and epic badges
+        if (badge.rarity === 'legendary' || badge.rarity === 'epic') {
           setTimeout(() => {
             confetti({
               particleCount: 100,
@@ -54,6 +55,19 @@ function BadgeUnlockAnimation({ badge, isVisible, onClose }: BadgeUnlockAnimatio
               colors: colors
             })
           }, 400)
+          
+          // Extra burst for legendary
+          if (badge.rarity === 'legendary') {
+            setTimeout(() => {
+              confetti({
+                particleCount: 150,
+                spread: 360,
+                origin: { y: 0.5 },
+                colors: colors,
+                startVelocity: 45
+              })
+            }, 600)
+          }
         }
       }
 
@@ -82,19 +96,19 @@ function BadgeUnlockAnimation({ badge, isVisible, onClose }: BadgeUnlockAnimatio
 
   const getRarityIcon = () => {
     switch (badge.rarity) {
-      case 'legendary': return <Crown className="w-8 h-8 text-yellow-500" />
-      case 'epic': return <Star className="w-8 h-8 text-purple-500" />
-      case 'rare': return <Zap className="w-8 h-8 text-blue-500" />
-      default: return <Sparkles className="w-8 h-8 text-gray-500" />
+      case 'legendary': return <Crown className="w-8 h-8 text-qratex-magenta" />
+      case 'epic': return <Star className="w-8 h-8 text-qratex-purple" />
+      case 'rare': return <Zap className="w-8 h-8 text-qratex-cyan" />
+      default: return <Sparkles className="w-8 h-8 text-qratex-cyan" />
     }
   }
 
   const getRarityGradient = () => {
     switch (badge.rarity) {
-      case 'legendary': return 'from-yellow-400 via-orange-500 to-red-500'
-      case 'epic': return 'from-purple-400 via-pink-500 to-red-500'
-      case 'rare': return 'from-blue-400 via-purple-500 to-pink-500'
-      default: return 'from-gray-400 to-gray-600'
+      case 'legendary': return 'from-qratex-cyan via-qratex-purple to-qratex-magenta'
+      case 'epic': return 'from-qratex-purple via-qratex-magenta to-qratex-cyan'
+      case 'rare': return 'from-qratex-cyan via-qratex-purple to-qratex-magenta'
+      default: return 'from-qratex-purple to-qratex-cyan'
     }
   }
 
@@ -103,12 +117,45 @@ function BadgeUnlockAnimation({ badge, isVisible, onClose }: BadgeUnlockAnimatio
       case 'legendary':
         return (
           <div className="absolute inset-0 overflow-hidden">
-            <div className="absolute inset-0 bg-gradient-to-r from-yellow-400/20 via-orange-500/20 to-red-500/20 animate-pulse" />
+            <div className="absolute inset-0 bg-gradient-to-r from-qratex-cyan/20 via-qratex-purple/20 to-qratex-magenta/20 animate-pulse" />
             <div className="absolute top-0 left-0 w-full h-full">
-              {[...Array(20)].map((_, i) => (
+              {[...Array(30)].map((_, i) => (
                 <motion.div
                   key={i}
-                  className="absolute w-2 h-2 bg-yellow-400 rounded-full"
+                  className={`absolute w-2 h-2 rounded-full ${
+                    i % 3 === 0 ? 'bg-qratex-cyan' : i % 3 === 1 ? 'bg-qratex-purple' : 'bg-qratex-magenta'
+                  }`}
+                  initial={{ 
+                    x: Math.random() * window.innerWidth, 
+                    y: window.innerHeight + 10,
+                    opacity: 0 
+                  }}
+                  animate={{ 
+                    y: -10, 
+                    opacity: [0, 1, 0],
+                    scale: [0, 1.5, 0]
+                  }}
+                  transition={{ 
+                    duration: 3, 
+                    delay: Math.random() * 2,
+                    repeat: Infinity 
+                  }}
+                />
+              ))}
+            </div>
+          </div>
+        )
+      case 'epic':
+        return (
+          <div className="absolute inset-0 overflow-hidden">
+            <div className="absolute inset-0 bg-gradient-to-r from-qratex-purple/20 via-qratex-magenta/20 to-qratex-cyan/20 animate-pulse" />
+            <div className="absolute top-0 left-0 w-full h-full">
+              {[...Array(15)].map((_, i) => (
+                <motion.div
+                  key={i}
+                  className={`absolute w-2 h-2 rounded-full ${
+                    i % 2 === 0 ? 'bg-qratex-purple' : 'bg-qratex-magenta'
+                  }`}
                   initial={{ 
                     x: Math.random() * window.innerWidth, 
                     y: window.innerHeight + 10,
@@ -129,10 +176,10 @@ function BadgeUnlockAnimation({ badge, isVisible, onClose }: BadgeUnlockAnimatio
             </div>
           </div>
         )
-      case 'epic':
+      case 'rare':
         return (
           <div className="absolute inset-0 overflow-hidden">
-            <div className="absolute inset-0 bg-gradient-to-r from-purple-400/20 via-pink-500/20 to-red-500/20 animate-pulse" />
+            <div className="absolute inset-0 bg-gradient-to-r from-qratex-cyan/15 via-qratex-purple/15 to-qratex-cyan/15 animate-pulse" />
           </div>
         )
       default:

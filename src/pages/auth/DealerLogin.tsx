@@ -1,295 +1,386 @@
-import { useState } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
-import { Card, CardBody, Input, Button, Link, Divider, Chip } from '@nextui-org/react'
+import { Card, CardBody, Input, Button, Link, Divider } from '@nextui-org/react'
 import { useNavigate } from 'react-router-dom'
 import { 
-  Mail, 
-  Lock, 
-  Eye, 
-  EyeOff, 
-  QrCode, 
-  ArrowLeft, 
-  ArrowRight,
-  Shield,
-  Zap,
-  BarChart3,
-  Sparkles,
-  CheckCircle2
+  Mail, Lock, Eye, EyeOff, ArrowLeft, Sparkles, Shield, 
+  Zap, Star, TrendingUp, Award, CheckCircle2, 
+  Rocket, Gift, QrCode, BarChart3
 } from 'lucide-react'
-import { ThemeToggle } from '../../components/ui/ThemeToggle'
-import TubesCursor from '../../components/ui/TubesCursor'
+import WAVES from 'vanta/dist/vanta.waves.min'
+import * as THREE from 'three'
+import Logo from '../../components/ui/Logo'
+
+// Vanta.js WAVES Background Component
+function VantaWavesBackground() {
+  const vantaRef = useRef<HTMLDivElement>(null)
+  const vantaEffect = useRef<any>(null)
+
+  useEffect(() => {
+    if (!vantaRef.current || vantaEffect.current) return
+
+    try {
+      vantaEffect.current = WAVES({
+        el: vantaRef.current,
+        THREE: THREE,
+        mouseControls: true,
+        touchControls: true,
+        gyroControls: false,
+        minHeight: 200.00,
+        minWidth: 200.00,
+        scale: 1.00,
+        scaleMobile: 1.00,
+        color: 0x0a0a14,           // Dark base
+        shininess: 40.00,
+        waveHeight: 15.00,
+        waveSpeed: 0.75,
+        zoom: 0.85
+      })
+    } catch (error) {
+      console.warn('[VantaWaves] Error initializing:', error)
+    }
+
+    return () => {
+      if (vantaEffect.current) {
+        vantaEffect.current.destroy()
+        vantaEffect.current = null
+      }
+    }
+  }, [])
+
+  return (
+    <div 
+      ref={vantaRef} 
+      className="absolute inset-0 w-full h-full"
+      style={{ 
+        position: 'fixed',
+        top: 0,
+        left: 0,
+        right: 0,
+        bottom: 0,
+        zIndex: 0
+      }}
+    />
+  )
+}
 
 function DealerLogin() {
   const navigate = useNavigate()
-  const [isVisible, setIsVisible] = useState(false)
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
+  const [showPassword, setShowPassword] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
-  const [formData, setFormData] = useState({
-    email: '',
-    password: ''
-  })
-  const [errors, setErrors] = useState({
-    email: '',
-    password: ''
-  })
 
-  const toggleVisibility = () => setIsVisible(!isVisible)
-
-  const validateForm = () => {
-    const newErrors = { email: '', password: '' }
-    let isValid = true
-
-    if (!formData.email) {
-      newErrors.email = 'E-posta adresi gereklidir'
-      isValid = false
-    } else if (!/\S+@\S+\.\S+/.test(formData.email)) {
-      newErrors.email = 'Geçerli bir e-posta adresi giriniz'
-      isValid = false
-    }
-
-    if (!formData.password) {
-      newErrors.password = 'Şifre gereklidir'
-      isValid = false
-    } else if (formData.password.length < 6) {
-      newErrors.password = 'Şifre en az 6 karakter olmalıdır'
-      isValid = false
-    }
-
-    setErrors(newErrors)
-    return isValid
-  }
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
-    
-    if (!validateForm()) {
-      return
-    }
-
+  const handleLogin = async () => {
     setIsLoading(true)
-    
-    // Simulate API call
     setTimeout(() => {
-      setIsLoading(false)
       navigate('/dealer/dashboard')
     }, 1500)
   }
 
-  const handleInputChange = (field: string, value: string) => {
-    setFormData(prev => ({ ...prev, [field]: value }))
-    // Clear error when user starts typing
-    if (errors[field as keyof typeof errors]) {
-      setErrors(prev => ({ ...prev, [field]: '' }))
-    }
-  }
-
   const features = [
-    { icon: QrCode, text: 'QR Kod Yönetimi', color: 'text-purple-500' },
-    { icon: BarChart3, text: 'Detaylı Analitik', color: 'text-blue-500' },
-    { icon: Zap, text: 'Hızlı Raporlama', color: 'text-yellow-500' },
-    { icon: Shield, text: 'Güvenli Platform', color: 'text-green-500' }
+    { icon: Star, text: '500+ Aktif İşletme', color: 'from-qratex-cyan to-qratex-purple' },
+    { icon: TrendingUp, text: '%95 Müşteri Memnuniyeti', color: 'from-qratex-purple to-qratex-magenta' },
+    { icon: Award, text: 'En İyi SaaS 2024', color: 'from-qratex-magenta to-qratex-cyan' },
+  ]
+
+  const benefits = [
+    { icon: QrCode, title: 'QR Kod Yönetimi', desc: 'Kolay QR kod oluştur' },
+    { icon: BarChart3, title: 'Detaylı Analiz', desc: 'Gerçek zamanlı raporlar' },
+    { icon: Gift, title: 'Premium Özellikler', desc: 'Tüm araçlar dahil' },
+    { icon: Rocket, title: 'Hızlı Kurulum', desc: '5 dakikada başla' },
   ]
 
   return (
-    <div className="min-h-screen bg-white dark:bg-gray-900 relative">
-      {/* Tubes Cursor Background Effect */}
-      {typeof window !== 'undefined' && (
-        <TubesCursor 
-          tubeCount={5}
-          colors={['#8B5CF6', '#EC4899', '#3B82F6', '#10B981', '#F59E0B']}
-          lightColors={['#A78BFA', '#F472B6', '#60A5FA', '#34D399', '#FBBF24']}
-          lightIntensity={300}
+    <div className="min-h-screen flex items-center justify-center relative overflow-hidden bg-qratex-dark">
+      {/* Animated WAVES Background */}
+      <VantaWavesBackground />
+      
+      {/* Elegant Color Gradient Overlays */}
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,_rgba(122,59,255,0.12),transparent_50%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_right,_rgba(31,183,255,0.10),transparent_55%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_rgba(200,64,255,0.08),transparent_60%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_transparent_20%,rgba(5,5,8,0.4)_100%)]" />
+      
+      {/* Soft Floating Orbs */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        {[
+          { size: 400, color: 'bg-qratex-purple/10', x: '15%', y: '25%', duration: 28 },
+          { size: 500, color: 'bg-qratex-cyan/8', x: '75%', y: '65%', duration: 32 },
+          { size: 350, color: 'bg-qratex-magenta/10', x: '65%', y: '15%', duration: 30 },
+          { size: 450, color: 'bg-qratex-purple/6', x: '25%', y: '75%', duration: 35 },
+        ].map((orb, i) => (
+          <motion.div
+            key={`orb-${i}`}
+            className={`absolute rounded-full blur-3xl ${orb.color}`}
+            style={{
+              width: orb.size,
+              height: orb.size,
+              left: orb.x,
+              top: orb.y,
+            }}
+            animate={{
+              x: [0, 60, 0],
+              y: [0, -40, 0],
+              scale: [1, 1.1, 1],
+              opacity: [0.4, 0.7, 0.4],
+            }}
+            transition={{
+              duration: orb.duration,
+              repeat: Infinity,
+              ease: "easeInOut",
+              delay: i * 2
+            }}
+          />
+        ))}
+      </div>
+
+      {/* Subtle Accent Lines */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none opacity-20">
+        <motion.div
+          className="absolute top-0 left-1/3 w-[2px] h-full bg-gradient-to-b from-transparent via-qratex-purple/40 to-transparent"
+          animate={{
+            opacity: [0.3, 0.5, 0.3],
+          }}
+          transition={{
+            duration: 8,
+            repeat: Infinity,
+            ease: "easeInOut"
+          }}
         />
-      )}
+        <motion.div
+          className="absolute top-0 right-1/4 w-[2px] h-full bg-gradient-to-b from-transparent via-qratex-cyan/30 to-transparent"
+          animate={{
+            opacity: [0.2, 0.4, 0.2],
+          }}
+          transition={{
+            duration: 10,
+            repeat: Infinity,
+            ease: "easeInOut",
+            delay: 3
+          }}
+        />
+      </div>
 
-      {/* Header */}
-      <header className="sticky top-0 z-50 bg-white/90 dark:bg-gray-900/90 backdrop-blur-lg border-b border-gray-200 dark:border-gray-800 relative">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-16">
-            <div className="flex items-center gap-4">
-              <motion.div
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                onClick={() => navigate('/')}
-                className="cursor-pointer"
-              >
-                <h1 className="text-2xl font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
-                  QRATEX
-                </h1>
-              </motion.div>
-              <Chip 
-                variant="flat" 
-                color="primary"
-                size="sm"
-                startContent={<Sparkles className="w-3 h-3" />}
-              >
-                Bayi Paneli
-              </Chip>
-            </div>
-            <div className="flex items-center gap-4">
-              <Button 
-                variant="light" 
-                size="sm"
-                onClick={() => navigate('/')}
-              >
-                Ana Sayfa
-              </Button>
-              <ThemeToggle />
-            </div>
-          </div>
-        </div>
-      </header>
-
-      {/* Main Content */}
-      <div className="relative z-10 min-h-[calc(100vh-4rem)] flex items-center justify-center p-4 sm:p-6">
-        <div className="w-full max-w-6xl grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
-          {/* Left Side - Features & Info */}
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 py-8">
+        <div className="grid lg:grid-cols-2 gap-8 items-center">
+          {/* Left Side - Branding & Features */}
           <motion.div
             initial={{ opacity: 0, x: -50 }}
             animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6 }}
-            className="hidden lg:block"
+            transition={{ duration: 0.8 }}
+            className="hidden lg:block space-y-8"
           >
-            <div className="space-y-8">
-              <div>
-                <Chip 
-                  className="mb-4"
-                  color="primary"
-                  variant="flat"
-                  startContent={<Sparkles className="w-4 h-4" />}
-                >
-                  Studio Quality, On Demand
-                </Chip>
-                <h1 className="text-4xl lg:text-5xl font-bold mb-4 bg-gradient-to-r from-purple-600 via-pink-600 to-blue-600 bg-clip-text text-transparent">
-                  İşletmenizi<br />
-                  Büyütün
-                </h1>
-                <p className="text-xl text-gray-600 dark:text-gray-300 mb-8">
-                  QR tabanlı müşteri geri bildirim platformu ile işletmenizi bir üst seviyeye taşıyın.
-                </p>
-              </div>
-
-              {/* Features Grid */}
-              <div className="grid grid-cols-2 gap-4">
-                {features.map((feature, index) => (
-                  <motion.div
-                    key={index}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: index * 0.1 }}
-                    className="p-4 rounded-xl bg-white/50 dark:bg-gray-800/50 backdrop-blur-sm border border-gray-200 dark:border-gray-700 hover:border-purple-300 dark:hover:border-purple-600 transition-all"
-                  >
-                    <feature.icon className={`w-6 h-6 ${feature.color} mb-2`} />
-                    <p className="text-sm font-medium text-gray-700 dark:text-gray-300">
-                      {feature.text}
-                    </p>
-                  </motion.div>
-                ))}
-              </div>
-
-              {/* Trust Badges */}
-              <div className="flex items-center gap-6 pt-4">
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-5 h-5 text-green-500" />
-                  <span className="text-sm text-gray-600 dark:text-gray-400">Güvenli Giriş</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-5 h-5 text-blue-500" />
-                  <span className="text-sm text-gray-600 dark:text-gray-400">SSL Şifreli</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-5 h-5 text-purple-500" />
-                  <span className="text-sm text-gray-600 dark:text-gray-400">7/24 Destek</span>
-                </div>
-              </div>
+            {/* Logo & Title */}
+            <div>
+              <motion.div
+                whileHover={{ scale: 1.05 }}
+                className="inline-block mb-6"
+              >
+                <Logo size="lg" animated showText />
+              </motion.div>
+              
+              <motion.h1 
+                className="text-5xl xl:text-6xl font-black mb-6 bg-gradient-to-r from-qratex-purple via-qratex-cyan to-qratex-magenta text-transparent bg-clip-text leading-tight"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.2 }}
+              >
+                İşletmenizi<br />
+                Dijitalleştirin
+              </motion.h1>
+              
+              <motion.p 
+                className="text-xl text-white/80 font-medium"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.3 }}
+              >
+                QR tabanlı müşteri geri bildirim platformu ile<br />
+                işletmenizi büyütün ve analiz edin.
+              </motion.p>
             </div>
+
+            {/* Feature Stats */}
+            <div className="flex flex-wrap gap-4">
+              {features.map((feature, idx) => (
+                <motion.div
+                  key={idx}
+                  initial={{ opacity: 0, scale: 0.8 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ delay: 0.4 + idx * 0.1 }}
+                  whileHover={{ scale: 1.05, y: -5 }}
+                  className={`flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r ${feature.color} backdrop-blur-sm`}
+                >
+                  <feature.icon className="w-5 h-5 text-white" />
+                  <span className="text-white font-semibold text-sm">{feature.text}</span>
+                </motion.div>
+              ))}
+            </div>
+
+            {/* Benefits Grid */}
+            <div className="grid grid-cols-2 gap-4">
+              {benefits.map((benefit, idx) => (
+                <motion.div
+                  key={idx}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.6 + idx * 0.1 }}
+                  whileHover={{ scale: 1.03 }}
+                  className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl p-4 hover:bg-white/10 transition-all"
+                >
+                  <benefit.icon className="w-8 h-8 text-qratex-purple mb-2" />
+                  <h3 className="text-white font-bold mb-1">{benefit.title}</h3>
+                  <p className="text-white/60 text-sm">{benefit.desc}</p>
+                </motion.div>
+              ))}
+            </div>
+
+            {/* Trust Badges */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 1 }}
+              className="flex items-center gap-6 pt-4"
+            >
+              <div className="flex items-center gap-2">
+                <CheckCircle2 className="w-5 h-5 text-qratex-cyan" />
+                <span className="text-white/70 text-sm font-medium">ISO 27001</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <CheckCircle2 className="w-5 h-5 text-qratex-purple" />
+                <span className="text-white/70 text-sm font-medium">GDPR Uyumlu</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <CheckCircle2 className="w-5 h-5 text-qratex-magenta" />
+                <span className="text-white/70 text-sm font-medium">SSL Güvenli</span>
+              </div>
+            </motion.div>
           </motion.div>
 
           {/* Right Side - Login Form */}
           <motion.div
             initial={{ opacity: 0, x: 50 }}
             animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6 }}
-            className="w-full max-w-md mx-auto lg:mx-0"
+            transition={{ duration: 0.8 }}
+            className="flex flex-col items-center"
           >
-            <Card className="backdrop-blur-xl bg-white/90 dark:bg-gray-800/90 border border-gray-200 dark:border-gray-700 shadow-2xl">
+            {/* Back Button - Mobile */}
+            <div className="lg:hidden w-full mb-6">
+              <Button
+                variant="light"
+                startContent={<ArrowLeft className="w-4 h-4" />}
+                onPress={() => navigate('/')}
+                className="text-white"
+              >
+                Ana Sayfa
+              </Button>
+            </div>
+
+            {/* Mobile Logo */}
+            <div className="lg:hidden mb-8">
+              <Logo size="md" animated showText />
+            </div>
+
+            <Card className="w-full max-w-md glass backdrop-blur-2xl border-white/10 shadow-2xl shadow-qratex-purple/20">
               <CardBody className="p-8">
                 {/* Header */}
                 <div className="text-center mb-8">
                   <motion.div
                     initial={{ scale: 0 }}
                     animate={{ scale: 1 }}
-                    transition={{ delay: 0.2, type: "spring" }}
-                    className="flex justify-center mb-4"
+                    transition={{ type: "spring", duration: 0.6 }}
+                    className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-gradient-to-br from-qratex-purple to-qratex-cyan mb-4 shadow-lg shadow-qratex-purple/30"
                   >
-                    <div className="w-16 h-16 bg-gradient-to-br from-purple-500 to-pink-500 rounded-2xl flex items-center justify-center shadow-lg">
-                      <QrCode className="w-8 h-8 text-white" />
-                    </div>
+                    <QrCode className="w-8 h-8 text-white" />
                   </motion.div>
-                  <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">
-                    Bayi Girişi
+                  
+                  <h2 className="text-3xl font-bold text-white mb-2">
+                    Bayi Girişi 🏢
                   </h2>
-                  <p className="text-gray-600 dark:text-gray-400">
-                    Hesabınıza giriş yapın ve yönetim paneline erişin
+                  <p className="text-white font-medium">
+                    İşletme panelinize giriş yapın
                   </p>
                 </div>
 
-                {/* Form */}
-                <form onSubmit={handleSubmit} className="space-y-5">
-                  <div>
-                    <Input
-                      type="email"
-                      label="E-posta Adresi"
-                      placeholder="ornek@sirket.com"
-                      value={formData.email}
-                      onValueChange={(value) => handleInputChange('email', value)}
-                      startContent={<Mail className="w-4 h-4 text-gray-400" />}
-                      variant="bordered"
-                      isInvalid={!!errors.email}
-                      errorMessage={errors.email}
-                      classNames={{
-                        input: "bg-transparent",
-                        inputWrapper: "border-gray-200 dark:border-gray-700 hover:border-purple-300 dark:hover:border-purple-600 focus-within:border-purple-500 dark:focus-within:border-purple-500"
-                      }}
-                      required
-                    />
-                  </div>
+                {/* Social Login */}
+                <div className="space-y-3 mb-6">
+                  <Button
+                    size="lg"
+                    className="w-full bg-white text-gray-900 font-semibold hover:bg-gray-100"
+                    startContent={
+                      <svg className="w-5 h-5" viewBox="0 0 24 24">
+                        <path fill="currentColor" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                        <path fill="currentColor" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                        <path fill="currentColor" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+                        <path fill="currentColor" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                      </svg>
+                    }
+                  >
+                    Google ile Devam Et
+                  </Button>
+                </div>
 
-                  <div>
-                    <Input
-                      label="Şifre"
-                      placeholder="Şifrenizi girin"
-                      value={formData.password}
-                      onValueChange={(value) => handleInputChange('password', value)}
-                      startContent={<Lock className="w-4 h-4 text-gray-400" />}
-                      endContent={
-                        <button
-                          className="focus:outline-none"
-                          type="button"
-                          onClick={toggleVisibility}
-                        >
-                          {isVisible ? (
-                            <EyeOff className="w-4 h-4 text-gray-400" />
-                          ) : (
-                            <Eye className="w-4 h-4 text-gray-400" />
-                          )}
-                        </button>
-                      }
-                      type={isVisible ? "text" : "password"}
-                      variant="bordered"
-                      isInvalid={!!errors.password}
-                      errorMessage={errors.password}
-                      classNames={{
-                        input: "bg-transparent",
-                        inputWrapper: "border-gray-200 dark:border-gray-700 hover:border-purple-300 dark:hover:border-purple-600 focus-within:border-purple-500 dark:focus-within:border-purple-500"
-                      }}
-                      required
-                    />
+                <div className="relative mb-6">
+                  <Divider />
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <span className="bg-qratex-dark px-4 text-white/50 text-sm font-medium">
+                      veya
+                    </span>
                   </div>
+                </div>
 
-                  <div className="flex justify-between items-center">
-                    <Link
-                      href="#"
-                      className="text-sm text-purple-600 dark:text-purple-400 hover:text-purple-800 dark:hover:text-purple-300"
+                {/* Login Form */}
+                <form onSubmit={(e) => { e.preventDefault(); handleLogin(); }} className="space-y-4">
+                  <Input
+                    type="email"
+                    label="Email"
+                    placeholder="isletme@email.com"
+                    value={email}
+                    onValueChange={setEmail}
+                    startContent={<Mail className="w-4 h-4 text-qratex-purple" />}
+                    size="lg"
+                    classNames={{
+                      input: "text-white",
+                      inputWrapper: "bg-white/5 border-white/10 hover:bg-white/10 group-data-[focus=true]:bg-white/10 group-data-[focus=true]:border-qratex-purple"
+                    }}
+                  />
+
+                  <Input
+                    type={showPassword ? "text" : "password"}
+                    label="Şifre"
+                    placeholder="••••••••"
+                    value={password}
+                    onValueChange={setPassword}
+                    startContent={<Lock className="w-4 h-4 text-qratex-cyan" />}
+                    endContent={
+                      <button
+                        type="button"
+                        onClick={() => setShowPassword(!showPassword)}
+                        className="focus:outline-none"
+                      >
+                        {showPassword ? (
+                          <EyeOff className="w-4 h-4 text-white/50 hover:text-white" />
+                        ) : (
+                          <Eye className="w-4 h-4 text-white/50 hover:text-white" />
+                        )}
+                      </button>
+                    }
+                    size="lg"
+                    classNames={{
+                      input: "text-white",
+                      inputWrapper: "bg-white/5 border-white/10 hover:bg-white/10 group-data-[focus=true]:bg-white/10 group-data-[focus=true]:border-qratex-cyan"
+                    }}
+                  />
+
+                  <div className="flex items-center justify-between text-sm">
+                    <label className="flex items-center gap-2 cursor-pointer">
+                      <input type="checkbox" className="w-4 h-4 rounded border-white/20 text-qratex-purple" />
+                      <span className="text-white/70">Beni Hatırla</span>
+                    </label>
+                    <Link 
+                      href="#" 
+                      className="text-qratex-cyan hover:text-qratex-magenta font-medium"
                     >
                       Şifremi Unuttum
                     </Link>
@@ -297,55 +388,35 @@ function DealerLogin() {
 
                   <Button
                     type="submit"
-                    className="w-full bg-gradient-to-r from-purple-500 to-pink-500 text-white font-semibold"
                     size="lg"
+                    className="w-full bg-gradient-to-r from-qratex-purple via-qratex-cyan to-qratex-magenta text-white font-bold text-base shadow-lg shadow-qratex-purple/40 hover:shadow-qratex-cyan/50"
                     isLoading={isLoading}
-                    endContent={!isLoading && <ArrowRight className="w-4 h-4" />}
+                    endContent={!isLoading && <Sparkles className="w-5 h-5" />}
                   >
-                    {isLoading ? 'Giriş yapılıyor...' : 'Giriş Yap'}
+                    {isLoading ? 'Giriş Yapılıyor...' : 'Giriş Yap'}
                   </Button>
                 </form>
 
-                <Divider className="my-6" />
-
-                {/* Social Login */}
-                <div className="space-y-3">
-                  <Button
-                    variant="bordered"
-                    className="w-full border-gray-200 dark:border-gray-700 hover:border-gray-300 dark:hover:border-gray-600"
-                    startContent={
-                      <svg className="w-5 h-5" viewBox="0 0 24 24">
-                        <path fill="#4285f4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
-                        <path fill="#34a853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
-                        <path fill="#fbbc05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
-                        <path fill="#ea4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
-                      </svg>
-                    }
-                  >
-                    Google ile Giriş Yap
-                  </Button>
-                </div>
-
-                {/* Register Link */}
-                <div className="text-center mt-6">
-                  <p className="text-gray-600 dark:text-gray-400">
+                {/* Sign Up Link */}
+                <div className="mt-6 text-center">
+                  <p className="text-white/70 text-sm">
                     Hesabınız yok mu?{' '}
-                    <Link
-                      onClick={() => navigate('/dealer/register')}
-                      className="text-purple-600 dark:text-purple-400 hover:text-purple-800 dark:hover:text-purple-300 font-medium cursor-pointer"
+                    <Link 
+                      onPress={() => navigate('/dealer/register')}
+                      className="text-qratex-cyan hover:text-qratex-magenta font-bold cursor-pointer"
                     >
-                      Kayıt Ol
+                      Hemen Kayıt Ol
                     </Link>
                   </p>
                 </div>
 
-                {/* Customer Login Link */}
-                <div className="text-center mt-4 pt-4 border-t border-gray-200 dark:border-gray-700">
-                  <p className="text-sm text-gray-600 dark:text-gray-400">
+                {/* Customer Link */}
+                <div className="mt-4 text-center pt-4 border-t border-white/10">
+                  <p className="text-white/60 text-sm">
                     Müşteri misiniz?{' '}
-                    <Link
-                      onClick={() => navigate('/customer/login')}
-                      className="text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 font-medium cursor-pointer"
+                    <Link 
+                      onPress={() => navigate('/customer/login')}
+                      className="text-qratex-magenta hover:text-qratex-cyan font-bold cursor-pointer"
                     >
                       Müşteri Girişi
                     </Link>
@@ -353,6 +424,23 @@ function DealerLogin() {
                 </div>
               </CardBody>
             </Card>
+
+            {/* Desktop Back Button */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.5 }}
+              className="hidden lg:block mt-6"
+            >
+              <Button
+                variant="light"
+                startContent={<ArrowLeft className="w-4 h-4" />}
+                onPress={() => navigate('/')}
+                className="text-white/70 hover:text-white"
+              >
+                Ana Sayfaya Dön
+              </Button>
+            </motion.div>
           </motion.div>
         </div>
       </div>

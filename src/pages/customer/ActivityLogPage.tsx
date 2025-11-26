@@ -249,7 +249,7 @@ function ActivityLogPage() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
               >
-                <Card className="bg-gradient-to-br from-purple-500 to-pink-500">
+                <Card className="bg-gradient-to-br from-qratex-purple to-qratex-magenta">
                   <CardBody className="p-6">
                     <div className="flex items-center justify-between text-white">
                       <div>
@@ -268,7 +268,7 @@ function ActivityLogPage() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.1 }}
               >
-                <Card className="bg-gradient-to-br from-orange-500 to-red-500">
+                <Card className="bg-gradient-to-br from-qratex-cyan to-qratex-purple">
                   <CardBody className="p-6">
                     <div className="flex items-center justify-between text-white">
                       <div>
@@ -287,7 +287,7 @@ function ActivityLogPage() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.2 }}
               >
-                <Card className="bg-gradient-to-br from-blue-500 to-cyan-500">
+                <Card className="bg-gradient-to-br from-qratex-magenta to-qratex-cyan">
                   <CardBody className="p-6">
                     <div className="flex items-center justify-between text-white">
                       <div>
@@ -347,7 +347,7 @@ function ActivityLogPage() {
 
                   <Button
                     fullWidth
-                    className="bg-gradient-to-r from-purple-500 to-pink-500 text-white"
+                    className="bg-gradient-to-r from-qratex-cyan via-qratex-purple to-qratex-magenta text-white"
                     startContent={<Download className="w-4 h-4" />}
                   >
                     Dışa Aktar

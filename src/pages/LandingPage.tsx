@@ -187,24 +187,11 @@ function DitherShaderScene() {
         transparent: true
       })
 
-      const plane = new THREE.PlaneGeometry(10, 10)
+      const plane = new THREE.PlaneGeometry(50, 50)
       const mesh = new THREE.Mesh(plane, ditherMaterial)
       scene.add(mesh)
 
-      // Add geometric shapes for depth
-      const geometry = new THREE.IcosahedronGeometry(1.5, 2)
-      const material = new THREE.MeshStandardMaterial({
-        color: 0x8b5cf6,
-        wireframe: true,
-        emissive: 0x6366f1,
-        emissiveIntensity: 0.4,
-        transparent: true,
-        opacity: 0.3
-      })
-      const crystal = new THREE.Mesh(geometry, material)
-      scene.add(crystal)
-
-      // Add particles
+      // Particles only
       const particleGeometry = new THREE.BufferGeometry()
       const particleCount = 500
       const positions = new Float32Array(particleCount * 3)
@@ -233,8 +220,6 @@ function DitherShaderScene() {
         time += 0.01
         
         ditherMaterial.uniforms.time.value = time
-        crystal.rotation.x += 0.002
-        crystal.rotation.y += 0.003
         particles.rotation.y += 0.001
 
         renderer.render(scene, camera)
@@ -254,8 +239,6 @@ function DitherShaderScene() {
       return () => {
         if (frameId) cancelAnimationFrame(frameId)
         window.removeEventListener('resize', handleResize)
-        geometry.dispose()
-        material.dispose()
         plane.dispose()
         ditherMaterial.dispose()
         particleGeometry.dispose()
@@ -403,7 +386,7 @@ function LandingPage() {
         'Mobil uygulama'
       ],
       popular: false,
-      color: 'from-gray-500 to-gray-600'
+      color: 'from-qratex-purple/80 to-qratex-surface'
     },
     {
       name: 'Professional',
@@ -420,7 +403,7 @@ function LandingPage() {
         'Özel entegrasyonlar'
       ],
       popular: true,
-      color: 'from-purple-500 to-pink-500'
+      color: 'from-qratex-purple to-qratex-magenta'
     },
     {
       name: 'Enterprise',
@@ -437,7 +420,7 @@ function LandingPage() {
         'White-label çözüm'
       ],
       popular: false,
-      color: 'from-blue-500 to-cyan-500'
+      color: 'from-qratex-cyan to-qratex-purple'
     }
   ]
 
@@ -450,6 +433,11 @@ function LandingPage() {
       }, 3000)
     }
   }
+
+  const [openFAQ, setOpenFAQ] = useState<number | null>(null)
+  const [showBanner, setShowBanner] = useState(true)
+  const [showVideoModal, setShowVideoModal] = useState(false)
+  const [showCookieBanner, setShowCookieBanner] = useState(true)
 
   // Check if cookies were already accepted
   useEffect(() => {
@@ -494,11 +482,6 @@ function LandingPage() {
     }
   ]
 
-  const [openFAQ, setOpenFAQ] = useState<number | null>(null)
-  const [showBanner, setShowBanner] = useState(true)
-  const [showVideoModal, setShowVideoModal] = useState(false)
-  const [showCookieBanner, setShowCookieBanner] = useState(true)
-
   const clientLogos = [
     { name: 'Starbucks', icon: '☕' },
     { name: 'McDonalds', icon: '🍔' },
@@ -511,7 +494,7 @@ function LandingPage() {
   ]
 
   return (
-    <div className="min-h-screen relative overflow-hidden">
+    <div className="min-h-screen relative overflow-hidden bg-white dark:bg-qratex-dark">
       <ParticleBackground />
       
       {/* Header */}
@@ -532,7 +515,7 @@ function LandingPage() {
               <Button
                 isIconOnly
                 variant="bordered"
-                onClick={() => {
+                onPress={() => {
                   const root = document.documentElement
                   const hasDark = root.classList.contains('dark')
                   if (hasDark) {
@@ -584,15 +567,15 @@ function LandingPage() {
             </motion.div>
             <Button 
               variant="ghost" 
-              onClick={() => navigate('/dealer/login')}
-              className="text-gray-700 hover:text-purple-600"
+              onPress={() => navigate('/dealer/login')}
+              className="text-gray-700 hover:text-qratex-purple dark:text-gray-300 dark:hover:text-qratex-cyan"
             >
               Bayi Girişi
             </Button>
             <Button 
               variant="ghost"
-              onClick={() => navigate('/customer/login')}
-              className="text-gray-700 hover:text-purple-600"
+              onPress={() => navigate('/customer/login')}
+              className="text-gray-700 hover:text-qratex-purple dark:text-gray-300 dark:hover:text-qratex-cyan"
             >
               Müşteri Girişi
             </Button>
@@ -606,7 +589,7 @@ function LandingPage() {
           initial={{ y: -100, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: -100, opacity: 0 }}
-          className="relative z-10 bg-gradient-to-r from-orange-500 via-red-500 to-pink-500 text-white"
+          className="relative z-10 bg-qratex-gradient text-white shadow-lg shadow-qratex-purple/30"
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3">
             <div className="flex items-center justify-between">
@@ -623,8 +606,8 @@ function LandingPage() {
                 </div>
                 <Button
                   size="sm"
-                  className="bg-white text-red-600 font-bold hover:bg-gray-100"
-                  onClick={() => navigate('/dealer/register')}
+                  className="bg-white text-red-600 font-bold hover:bg-gradient-to-r hover:from-red-50 hover:to-pink-50"
+                  onPress={() => navigate('/dealer/register')}
                 >
                   Hemen Al
                 </Button>
@@ -642,7 +625,8 @@ function LandingPage() {
 
       {/* Hero Section */}
       <section className="relative z-10 px-4 sm:px-6 py-12 sm:py-16 md:py-20 overflow-hidden">
-        <DitherShaderScene />
+      {/* DitherShaderScene kaldırıldı */}
+      {/* <DitherShaderScene /> */}
         <div className="max-w-7xl mx-auto relative z-10">
           <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
             <motion.div
@@ -652,7 +636,7 @@ function LandingPage() {
             >
               <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
                 <span className="text-gray-900 dark:text-white">Transform Feedback Into </span>
-                <span className="bg-gradient-to-r from-purple-600 via-pink-600 to-blue-600 bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-qratex-cyan via-qratex-purple to-qratex-magenta bg-clip-text text-transparent">
                   Actionable Intelligence
                 </span>
               </h1>
@@ -665,8 +649,8 @@ function LandingPage() {
               <div className="flex flex-col sm:flex-row gap-4">
                 <Button
                   size="lg"
-                  className="bg-gradient-to-r from-purple-500 to-pink-500 text-white font-semibold px-8 py-4 text-lg"
-                  onClick={() => navigate('/dealer/register')}
+                  className="bg-qratex-gradient text-white font-semibold px-8 py-4 text-lg shadow-lg shadow-qratex-purple/30 hover:shadow-qratex-magenta/50 transition-all"
+                  onPress={() => navigate('/dealer/register')}
                   endContent={<ArrowRight className="w-5 h-5" />}
                 >
                   Ücretsiz Başla
@@ -674,28 +658,28 @@ function LandingPage() {
                 <Button
                   size="lg"
                   variant="bordered"
-                  className="border-2 border-purple-500 text-purple-600 font-semibold px-8 py-4 text-lg hover:bg-purple-50"
-                  onClick={() => setShowVideoModal(true)}
+                  className="border-2 border-qratex-purple text-qratex-purple dark:text-qratex-cyan font-semibold px-8 py-4 text-lg hover:bg-qratex-purple/10 dark:hover:bg-qratex-cyan/10"
+                  onPress={() => setShowVideoModal(true)}
                   startContent={<Play className="w-5 h-5" />}
                 >
                   Demo İzle
                 </Button>
               </div>
               
-              <div className="flex items-center space-x-8 mt-8 text-sm text-gray-600">
-                <div className="flex items-center space-x-2">
-                  <Shield className="w-4 h-4 text-green-500" />
-                  <span>Kredi Kartı Gerektirmez</span>
+                <div className="flex items-center space-x-8 mt-8 text-sm text-gray-600 dark:text-gray-400">
+                  <div className="flex items-center space-x-2">
+                    <Shield className="w-4 h-4 text-qratex-cyan" />
+                    <span>Kredi Kartı Gerektirmez</span>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <Zap className="w-4 h-4 text-qratex-magenta" />
+                    <span>5 Dakikada Kurulum</span>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <Users className="w-4 h-4 text-qratex-purple" />
+                    <span>Sınırsız Kullanıcı</span>
+                  </div>
                 </div>
-                <div className="flex items-center space-x-2">
-                  <Zap className="w-4 h-4 text-yellow-500" />
-                  <span>5 Dakikada Kurulum</span>
-                </div>
-                <div className="flex items-center space-x-2">
-                  <Users className="w-4 h-4 text-blue-500" />
-                  <span>Sınırsız Kullanıcı</span>
-                </div>
-              </div>
             </motion.div>
             
             <motion.div
@@ -708,43 +692,43 @@ function LandingPage() {
                 <motion.div
                   whileHover={{ scale: 1.02, rotate: 0 }}
                   transition={{ duration: 0.3, ease: "easeOut" }}
-                  className="
+                    className="
                     relative overflow-hidden
-                    bg-white/10 dark:bg-black/10
+                    bg-gradient-to-br from-qratex-dark to-black/95
                     backdrop-blur-xl
-                    border border-white/20 dark:border-white/10
-                    shadow-2xl shadow-black/10 dark:shadow-black/30
+                    border border-qratex-cyan/20 dark:border-qratex-purple/20
+                    shadow-2xl shadow-qratex-purple/20 dark:shadow-qratex-cyan/20
                     rounded-2xl
                     transform rotate-3 hover:rotate-0
                     transition-all duration-500 ease-out
                     before:absolute before:inset-0
-                    before:bg-gradient-to-br before:from-white/5 before:via-transparent before:to-white/5
+                    before:bg-gradient-to-br before:from-qratex-cyan/5 before:via-transparent before:to-qratex-magenta/5
                     before:opacity-0 hover:before:opacity-100
                     before:transition-opacity before:duration-500
                     after:absolute after:inset-0
-                    after:bg-gradient-to-tr after:from-transparent after:via-white/10 after:to-transparent
+                    after:bg-gradient-to-tr after:from-transparent after:via-qratex-purple/10 after:to-transparent
                     after:opacity-0 hover:after:opacity-100
                     after:transition-opacity after:duration-700
                   "
                 >
                   <div className="relative z-10 p-8">
                     <div className="flex items-center justify-between mb-6">
-                      <h3 className="text-xl font-bold text-gray-900 dark:text-white drop-shadow-sm">
+                      <h3 className="text-xl font-bold text-white drop-shadow-sm">
                         Dashboard Preview
                       </h3>
                       <div className="flex space-x-2">
                         <motion.div 
-                          className="w-3 h-3 bg-red-500 rounded-full shadow-lg"
+                          className="w-3 h-3 bg-qratex-cyan rounded-full shadow-lg shadow-qratex-cyan/50"
                           animate={{ scale: [1, 1.2, 1] }}
                           transition={{ duration: 2, repeat: Infinity, delay: 0 }}
                         />
                         <motion.div 
-                          className="w-3 h-3 bg-yellow-500 rounded-full shadow-lg"
+                          className="w-3 h-3 bg-qratex-purple rounded-full shadow-lg shadow-qratex-purple/50"
                           animate={{ scale: [1, 1.2, 1] }}
                           transition={{ duration: 2, repeat: Infinity, delay: 0.3 }}
                         />
                         <motion.div 
-                          className="w-3 h-3 bg-green-500 rounded-full shadow-lg"
+                          className="w-3 h-3 bg-qratex-magenta rounded-full shadow-lg shadow-qratex-magenta/50"
                           animate={{ scale: [1, 1.2, 1] }}
                           transition={{ duration: 2, repeat: Infinity, delay: 0.6 }}
                         />
@@ -757,18 +741,18 @@ function LandingPage() {
                         transition={{ duration: 0.2 }}
                         className="
                           relative overflow-hidden
-                          bg-gradient-to-br from-blue-500/20 to-cyan-500/20
+                          bg-gradient-to-br from-qratex-cyan/30 to-qratex-cyan/20
                           backdrop-blur-sm
-                          border border-white/20 dark:border-white/10
+                          border border-qratex-cyan/50 dark:border-qratex-cyan/40
                           p-4 rounded-xl
-                          shadow-lg shadow-blue-500/10
-                          hover:shadow-xl hover:shadow-blue-500/20
+                          shadow-lg shadow-qratex-cyan/20
+                          hover:shadow-xl hover:shadow-qratex-cyan/40
                           transition-all duration-300
                         "
                       >
-                        <p className="text-sm text-gray-600 dark:text-gray-400">Total Feedback</p>
-                        <p className="text-2xl font-bold text-gray-900 dark:text-white">2,847</p>
-                        <p className="text-sm text-green-600">+12%</p>
+                        <p className="text-sm text-white/90 font-medium">Total Feedback</p>
+                        <p className="text-3xl font-bold text-white drop-shadow-lg">2,847</p>
+                        <p className="text-sm text-qratex-cyan font-bold drop-shadow-md">+12%</p>
                         <motion.div
                           className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent"
                           initial={{ x: '-100%' }}
@@ -782,18 +766,18 @@ function LandingPage() {
                         transition={{ duration: 0.2 }}
                         className="
                           relative overflow-hidden
-                          bg-gradient-to-br from-purple-500/20 to-pink-500/20
+                          bg-gradient-to-br from-qratex-purple/30 to-qratex-purple/20
                           backdrop-blur-sm
-                          border border-white/20 dark:border-white/10
+                          border border-qratex-purple/50 dark:border-qratex-purple/40
                           p-4 rounded-xl
-                          shadow-lg shadow-purple-500/10
-                          hover:shadow-xl hover:shadow-purple-500/20
+                          shadow-lg shadow-qratex-purple/20
+                          hover:shadow-xl hover:shadow-qratex-purple/40
                           transition-all duration-300
                         "
                       >
-                        <p className="text-sm text-gray-600 dark:text-gray-400">Satisfaction</p>
-                        <p className="text-2xl font-bold text-gray-900 dark:text-white">4.8</p>
-                        <div className="flex text-yellow-400">
+                        <p className="text-sm text-white/90 font-medium">Satisfaction</p>
+                        <p className="text-3xl font-bold text-white drop-shadow-lg">4.8</p>
+                        <div className="flex text-qratex-purple drop-shadow-md">
                           {[...Array(5)].map((_, i) => (
                             <motion.div
                               key={i}
@@ -819,17 +803,17 @@ function LandingPage() {
                       transition={{ duration: 0.2 }}
                       className="
                         relative overflow-hidden
-                        bg-gradient-to-r from-green-500/20 to-emerald-500/20
+                        bg-gradient-to-r from-qratex-magenta/30 to-qratex-magenta/20
                         backdrop-blur-sm
-                        border border-white/20 dark:border-white/10
+                        border border-qratex-magenta/50 dark:border-qratex-magenta/40
                         p-4 rounded-xl
-                        shadow-lg shadow-green-500/10
-                        hover:shadow-xl hover:shadow-green-500/20
+                        shadow-lg shadow-qratex-magenta/20
+                        hover:shadow-xl hover:shadow-qratex-magenta/40
                         transition-all duration-300
                       "
                     >
-                      <p className="text-sm text-gray-600 dark:text-gray-400 mb-2">AI Insights</p>
-                      <p className="text-sm text-gray-700 dark:text-gray-300">
+                      <p className="text-sm text-white/90 mb-2 font-semibold">AI Insights</p>
+                      <p className="text-sm text-white/95 font-medium">
                         "Müşteri memnuniyeti son hafta %15 arttı. Hizmet kalitesi övgüleri dikkat çekiyor."
                       </p>
                       <motion.div
@@ -855,12 +839,12 @@ function LandingPage() {
               <motion.div
                 animate={{ y: [-10, 10, -10] }}
                 transition={{ duration: 4, repeat: Infinity }}
-                className="absolute -top-4 -right-4 w-20 h-20 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-full opacity-20 blur-xl"
+                className="absolute -top-4 -right-4 w-20 h-20 bg-gradient-to-br from-qratex-cyan to-qratex-purple rounded-full opacity-20 blur-xl"
               />
               <motion.div
                 animate={{ y: [10, -10, 10] }}
                 transition={{ duration: 3, repeat: Infinity }}
-                className="absolute -bottom-4 -left-4 w-16 h-16 bg-gradient-to-br from-blue-400 to-purple-500 rounded-full opacity-20 blur-xl"
+                className="absolute -bottom-4 -left-4 w-16 h-16 bg-gradient-to-br from-qratex-purple to-qratex-magenta rounded-full opacity-20 blur-xl"
               />
             </motion.div>
           </div>
@@ -881,13 +865,13 @@ function LandingPage() {
             <span className="text-sm text-gray-600 dark:text-gray-400 font-medium">
               Aşağı Kaydır
             </span>
-            <ChevronDown className="w-6 h-6 text-purple-500" />
+            <ChevronDown className="w-6 h-6 text-qratex-purple dark:text-qratex-cyan" />
           </motion.div>
         </motion.div>
       </section>
 
       {/* Stats Section */}
-      <section className="relative z-10 px-4 sm:px-6 py-12 sm:py-16 md:py-20 bg-gradient-to-br from-purple-50 via-pink-50 to-blue-50 dark:from-gray-900/80 dark:via-purple-900/20 dark:to-blue-900/20">
+      <section className="relative z-10 px-4 sm:px-6 py-12 sm:py-16 md:py-20 bg-gradient-to-br from-qratex-cyan/5 via-qratex-purple/5 to-qratex-magenta/5 dark:from-qratex-dark dark:via-qratex-surface/50 dark:to-qratex-dark">
         <div className="max-w-7xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -899,15 +883,14 @@ function LandingPage() {
             <Chip 
               startContent={<Sparkles className="w-4 h-4" />}
               variant="flat" 
-              color="secondary"
-              className="mb-4"
+              className="mb-4 bg-gradient-to-r from-qratex-cyan/20 to-qratex-purple/20 border border-qratex-cyan/30 text-qratex-purple dark:text-qratex-cyan"
             >
               Güvenilir Platform
             </Chip>
-            <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white mb-4">
+            <h2 className="text-3xl sm:text-4xl font-bold bg-gradient-to-r from-qratex-cyan via-qratex-purple to-qratex-magenta text-transparent bg-clip-text mb-4">
               Rakamlarla QRATEX
             </h2>
-            <p className="text-lg text-gray-600 dark:text-gray-300">
+            <p className="text-lg text-gray-700 dark:text-white/90 font-medium">
               Binlerce işletme QRATEX ile büyüyor
             </p>
           </motion.div>
@@ -930,16 +913,16 @@ function LandingPage() {
                         whileInView={{ scale: 1 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.5, delay: index * 0.1 + 0.2 }}
-                        className="inline-flex p-3 rounded-full bg-gradient-to-br from-purple-500 to-pink-500 mb-4"
+                        className="inline-flex p-3 rounded-full bg-qratex-gradient mb-4 shadow-lg shadow-qratex-purple/30"
                       >
                         <Icon className="w-6 h-6 text-white" />
                       </motion.div>
                       <motion.div
-                        className="text-4xl font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent mb-2"
+                        className="text-4xl font-bold bg-qratex-gradient bg-clip-text text-transparent mb-2"
                       >
                         <CounterAnimation value={stat.value} suffix={stat.suffix} />
                       </motion.div>
-                      <p className="text-sm text-gray-600 dark:text-gray-400 font-medium">
+                      <p className="text-sm text-gray-700 dark:text-white/80 font-semibold">
                         {stat.label}
                       </p>
                     </CardBody>
@@ -952,55 +935,55 @@ function LandingPage() {
       </section>
 
       {/* Social Proof Badges */}
-      <section className="relative z-10 px-4 sm:px-6 py-8 bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm border-y border-gray-200 dark:border-gray-800">
+      <section className="relative z-10 px-4 sm:px-6 py-8 bg-gradient-to-r from-white/90 via-qratex-cyan/5 to-white/90 dark:from-qratex-dark/90 dark:via-qratex-surface/50 dark:to-qratex-dark/90 backdrop-blur-sm border-y border-qratex-cyan/20 dark:border-qratex-purple/20">
         <div className="max-w-7xl mx-auto">
-          <div className="flex flex-wrap items-center justify-center gap-8 md:gap-12">
+          <div className="flex flex-wrap items-center justify-center gap-4 md:gap-6">
             <motion.a 
               href="https://www.iso.org/standard/27001"
               target="_blank"
               rel="noopener noreferrer"
-              whileHover={{ scale: 1.05 }}
-              className="flex items-center space-x-2 text-gray-600 dark:text-gray-400 hover:text-green-600 dark:hover:text-green-400 transition-colors cursor-pointer"
+              whileHover={{ scale: 1.05, y: -2 }}
+              className="flex items-center space-x-2 px-4 py-2 rounded-lg bg-gradient-to-br from-qratex-cyan/20 to-qratex-cyan/10 border border-qratex-cyan/40 dark:border-qratex-cyan/30 hover:shadow-lg hover:shadow-qratex-cyan/20 transition-all cursor-pointer backdrop-blur-sm"
             >
-              <CheckCircle2 className="w-5 h-5 text-green-500" />
-              <span className="font-medium">ISO 27001 Sertifikalı</span>
+              <CheckCircle2 className="w-5 h-5 text-qratex-cyan dark:text-qratex-cyan" />
+              <span className="font-semibold text-qratex-cyan dark:text-white/90">ISO 27001 Sertifikalı</span>
             </motion.a>
             <motion.a 
               href="https://gdpr.eu/"
               target="_blank"
               rel="noopener noreferrer"
-              whileHover={{ scale: 1.05 }}
-              className="flex items-center space-x-2 text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors cursor-pointer"
+              whileHover={{ scale: 1.05, y: -2 }}
+              className="flex items-center space-x-2 px-4 py-2 rounded-lg bg-gradient-to-br from-qratex-purple/20 to-qratex-purple/10 border border-qratex-purple/40 dark:border-qratex-purple/30 hover:shadow-lg hover:shadow-qratex-purple/20 transition-all cursor-pointer backdrop-blur-sm"
             >
-              <Shield className="w-5 h-5 text-blue-500" />
-              <span className="font-medium">GDPR Uyumlu</span>
+              <Shield className="w-5 h-5 text-qratex-purple dark:text-qratex-purple" />
+              <span className="font-semibold text-qratex-purple dark:text-white/90">GDPR Uyumlu</span>
             </motion.a>
             <motion.a 
               href="https://www.g2.com/categories/feedback-management"
               target="_blank"
               rel="noopener noreferrer"
-              whileHover={{ scale: 1.05 }}
-              className="flex items-center space-x-2 text-gray-600 dark:text-gray-400 hover:text-purple-600 dark:hover:text-purple-400 transition-colors cursor-pointer"
+              whileHover={{ scale: 1.05, y: -2 }}
+              className="flex items-center space-x-2 px-4 py-2 rounded-lg bg-gradient-to-br from-qratex-magenta/20 to-qratex-magenta/10 border border-qratex-magenta/40 dark:border-qratex-magenta/30 hover:shadow-lg hover:shadow-qratex-magenta/20 transition-all cursor-pointer backdrop-blur-sm"
             >
-              <Award className="w-5 h-5 text-purple-500" />
-              <span className="font-medium">Best SaaS 2024</span>
+              <Award className="w-5 h-5 text-qratex-magenta dark:text-qratex-magenta" />
+              <span className="font-semibold text-qratex-magenta dark:text-white/90">Best SaaS 2024</span>
             </motion.a>
             <motion.a 
               href="https://www.trustpilot.com/review/qratex.com"
               target="_blank"
               rel="noopener noreferrer"
-              whileHover={{ scale: 1.05 }}
-              className="flex items-center space-x-2 text-gray-600 dark:text-gray-400 hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors cursor-pointer"
+              whileHover={{ scale: 1.05, y: -2 }}
+              className="flex items-center space-x-2 px-4 py-2 rounded-lg bg-gradient-to-br from-qratex-cyan/20 via-qratex-purple/15 to-qratex-magenta/20 border border-qratex-purple/40 dark:border-qratex-purple/30 hover:shadow-lg hover:shadow-qratex-purple/20 transition-all cursor-pointer backdrop-blur-sm"
             >
-              <Star className="w-5 h-5 text-yellow-500 fill-current" />
-              <span className="font-medium">4.9/5 Trustpilot</span>
+              <Star className="w-5 h-5 text-qratex-magenta dark:text-qratex-cyan fill-current" />
+              <span className="font-semibold text-qratex-purple dark:text-white/90">4.9/5 Trustpilot</span>
             </motion.a>
           </div>
         </div>
       </section>
 
       {/* Features Section */}
-      <section className="relative z-10 px-4 sm:px-6 py-12 sm:py-16 md:py-20 bg-white/50 dark:bg-gray-900/50 backdrop-blur-sm">
+      <section className="relative z-10 px-4 sm:px-6 py-12 sm:py-16 md:py-20 bg-white/50 dark:bg-qratex-dark/90 backdrop-blur-sm">
         <div className="max-w-7xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -1027,10 +1010,10 @@ function LandingPage() {
               >
                 <GradientCard gradient={feature.gradient}>
                   <div className="text-center">
-                    <div className={`inline-flex p-4 rounded-xl mb-4 ${
-                      feature.gradient === 'primary' ? 'bg-gradient-to-br from-purple-500 to-pink-500' :
-                      feature.gradient === 'secondary' ? 'bg-gradient-to-br from-blue-500 to-cyan-500' :
-                      'bg-gradient-to-br from-orange-500 to-red-500'
+                    <div className={`inline-flex p-4 rounded-xl mb-4 shadow-lg ${
+                      feature.gradient === 'primary' ? 'bg-gradient-to-br from-qratex-purple to-qratex-magenta shadow-qratex-purple/30' :
+                      feature.gradient === 'secondary' ? 'bg-gradient-to-br from-qratex-cyan to-qratex-purple shadow-qratex-cyan/30' :
+                      'bg-gradient-to-br from-qratex-magenta to-qratex-cyan shadow-qratex-magenta/30'
                     }`}>
                       <feature.icon className="w-8 h-8 text-white" />
                     </div>
@@ -1049,7 +1032,7 @@ function LandingPage() {
       </section>
 
       {/* How It Works Section */}
-      <section className="relative z-10 px-4 sm:px-6 py-12 sm:py-16 md:py-20 bg-gradient-to-br from-white to-purple-50 dark:from-gray-900 dark:to-purple-900/10">
+      <section className="relative z-10 px-4 sm:px-6 py-12 sm:py-16 md:py-20 bg-gradient-to-br from-white to-qratex-cyan/10 dark:from-qratex-dark dark:to-qratex-purple/10">
         <div className="max-w-7xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -1061,22 +1044,21 @@ function LandingPage() {
             <Chip 
               startContent={<Rocket className="w-4 h-4" />}
               variant="flat" 
-              color="secondary"
-              className="mb-4"
+              className="mb-4 bg-gradient-to-r from-qratex-magenta/20 to-qratex-cyan/20 border border-qratex-magenta/30 text-qratex-magenta dark:text-qratex-cyan"
             >
               Nasıl Çalışır?
             </Chip>
-            <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white mb-4">
+            <h2 className="text-3xl sm:text-4xl font-bold bg-gradient-to-r from-qratex-cyan via-qratex-purple to-qratex-magenta text-transparent bg-clip-text mb-4">
               Başlamak Çok Kolay
             </h2>
-            <p className="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+            <p className="text-lg text-gray-700 dark:text-white/90 font-medium max-w-2xl mx-auto">
               Sadece 3 adımda müşterilerinizden geri bildirim almaya başlayın. Kurulum dakikalar alır.
             </p>
           </motion.div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
             {/* Connection Lines */}
-            <div className="hidden md:block absolute top-1/2 left-0 right-0 h-0.5 bg-gradient-to-r from-purple-200 via-pink-200 to-blue-200 dark:from-purple-800 dark:via-pink-800 dark:to-blue-800 -translate-y-1/2 z-0" />
+            <div className="hidden md:block absolute top-1/2 left-0 right-0 h-0.5 bg-gradient-to-r from-qratex-cyan via-qratex-purple to-qratex-magenta dark:from-qratex-cyan/50 dark:via-qratex-purple/50 dark:to-qratex-magenta/50 -translate-y-1/2 z-0" />
             
             {/* Step 1 */}
             <motion.div
@@ -1088,19 +1070,19 @@ function LandingPage() {
             >
               <Card className="glass backdrop-blur-xl border-white/20 hover:shadow-2xl hover:-translate-y-2 transition-all duration-300">
                 <CardBody className="p-8 text-center">
-                  <motion.div
-                    whileHover={{ scale: 1.1, rotate: 5 }}
-                    className="inline-flex w-20 h-20 rounded-full bg-gradient-to-br from-purple-500 to-pink-500 items-center justify-center mb-6 relative"
-                  >
-                    <span className="text-3xl font-bold text-white">1</span>
-                    <div className="absolute -top-2 -right-2">
-                      <Sparkles className="w-8 h-8 text-yellow-400" />
-                    </div>
-                  </motion.div>
-                  <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-3">
+                    <motion.div
+                      whileHover={{ scale: 1.1, rotate: 5 }}
+                      className="inline-flex w-20 h-20 rounded-full bg-gradient-to-br from-qratex-purple to-qratex-magenta items-center justify-center mb-6 relative shadow-lg shadow-qratex-purple/40"
+                    >
+                      <span className="text-3xl font-bold text-white">1</span>
+                      <div className="absolute -top-2 -right-2">
+                        <Sparkles className="w-8 h-8 text-qratex-cyan" />
+                      </div>
+                    </motion.div>
+                  <h3 className="text-2xl font-bold bg-gradient-to-r from-qratex-purple to-qratex-magenta text-transparent bg-clip-text mb-3">
                     Ücretsiz Kayıt Ol
                   </h3>
-                  <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
+                  <p className="text-gray-700 dark:text-white/85 leading-relaxed font-medium">
                     Email adresinizle hemen kaydolun. Kredi kartı gerektirmez, kurulum ücreti yok.
                   </p>
                 </CardBody>
@@ -1117,19 +1099,19 @@ function LandingPage() {
             >
               <Card className="glass backdrop-blur-xl border-white/20 hover:shadow-2xl hover:-translate-y-2 transition-all duration-300">
                 <CardBody className="p-8 text-center">
-                  <motion.div
-                    whileHover={{ scale: 1.1, rotate: -5 }}
-                    className="inline-flex w-20 h-20 rounded-full bg-gradient-to-br from-blue-500 to-cyan-500 items-center justify-center mb-6 relative"
-                  >
-                    <span className="text-3xl font-bold text-white">2</span>
-                    <div className="absolute -top-2 -right-2">
-                      <QrCode className="w-8 h-8 text-white" />
-                    </div>
-                  </motion.div>
-                  <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-3">
+                    <motion.div
+                      whileHover={{ scale: 1.1, rotate: -5 }}
+                      className="inline-flex w-20 h-20 rounded-full bg-gradient-to-br from-qratex-cyan to-qratex-purple items-center justify-center mb-6 relative shadow-lg shadow-qratex-cyan/40"
+                    >
+                      <span className="text-3xl font-bold text-white">2</span>
+                      <div className="absolute -top-2 -right-2">
+                        <QrCode className="w-8 h-8 text-white" />
+                      </div>
+                    </motion.div>
+                  <h3 className="text-2xl font-bold bg-gradient-to-r from-qratex-cyan to-qratex-purple text-transparent bg-clip-text mb-3">
                     QR Kod Oluştur
                   </h3>
-                  <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
+                  <p className="text-gray-700 dark:text-white/85 leading-relaxed font-medium">
                     Birkaç tıklamayla QR kodunuzu oluşturun. Masalara, menülere veya faturalara ekleyin.
                   </p>
                 </CardBody>
@@ -1146,19 +1128,19 @@ function LandingPage() {
             >
               <Card className="glass backdrop-blur-xl border-white/20 hover:shadow-2xl hover:-translate-y-2 transition-all duration-300">
                 <CardBody className="p-8 text-center">
-                  <motion.div
-                    whileHover={{ scale: 1.1, rotate: 5 }}
-                    className="inline-flex w-20 h-20 rounded-full bg-gradient-to-br from-green-500 to-emerald-500 items-center justify-center mb-6 relative"
-                  >
-                    <span className="text-3xl font-bold text-white">3</span>
-                    <div className="absolute -top-2 -right-2">
-                      <Brain className="w-8 h-8 text-white" />
-                    </div>
-                  </motion.div>
-                  <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-3">
+                    <motion.div
+                      whileHover={{ scale: 1.1, rotate: 5 }}
+                      className="inline-flex w-20 h-20 rounded-full bg-gradient-to-br from-qratex-magenta to-qratex-cyan items-center justify-center mb-6 relative shadow-lg shadow-qratex-magenta/40"
+                    >
+                      <span className="text-3xl font-bold text-white">3</span>
+                      <div className="absolute -top-2 -right-2">
+                        <Brain className="w-8 h-8 text-white" />
+                      </div>
+                    </motion.div>
+                  <h3 className="text-2xl font-bold bg-gradient-to-r from-qratex-magenta to-qratex-cyan text-transparent bg-clip-text mb-3">
                     AI İle Analiz Et
                   </h3>
-                  <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
+                  <p className="text-gray-700 dark:text-white/85 leading-relaxed font-medium">
                     Geri bildirimleri AI ile otomatik analiz edin. Anında içgörü elde edin, aksiyonlar alın.
                   </p>
                 </CardBody>
@@ -1176,13 +1158,13 @@ function LandingPage() {
           >
             <Button
               size="lg"
-              className="bg-gradient-to-r from-purple-500 to-pink-500 text-white font-semibold px-12 py-6 text-lg"
-              onClick={() => navigate('/dealer/register')}
+              className="bg-qratex-gradient text-white font-semibold px-12 py-6 text-lg shadow-lg shadow-qratex-purple/40 hover:shadow-qratex-magenta/50"
+              onPress={() => navigate('/dealer/register')}
               endContent={<ArrowRight className="w-5 h-5" />}
             >
               Hemen Başla - Ücretsiz
             </Button>
-            <p className="text-sm text-gray-500 dark:text-gray-400 mt-4">
+            <p className="text-sm text-gray-600 dark:text-white/70 mt-4 font-medium">
               14 gün ücretsiz deneme • Kredi kartı gerektirmez
             </p>
           </motion.div>
@@ -1198,10 +1180,10 @@ function LandingPage() {
             transition={{ duration: 0.8 }}
             className="text-center mb-16"
           >
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold bg-gradient-to-r from-qratex-cyan via-qratex-purple to-qratex-magenta text-transparent bg-clip-text mb-4">
               Müşterilerimiz Ne Diyor?
             </h2>
-            <p className="text-base sm:text-lg md:text-xl text-gray-600 dark:text-gray-300">
+            <p className="text-base sm:text-lg md:text-xl text-gray-700 dark:text-white/90 font-medium">
               Binlerce işletme Qratex ile müşteri deneyimini geliştiriyor.
             </p>
           </motion.div>
@@ -1217,7 +1199,7 @@ function LandingPage() {
                 <Card className="glass backdrop-blur-xl border-white/20 shadow-lg hover:shadow-xl transition-all duration-300">
                   <CardBody className="p-6">
                     <div className="flex items-center mb-4">
-                      <div className="w-12 h-12 rounded-full bg-gradient-to-br from-purple-400 to-pink-400 flex items-center justify-center text-2xl mr-3">
+                      <div className="w-12 h-12 rounded-full bg-qratex-gradient flex items-center justify-center text-2xl mr-3 shadow-lg shadow-qratex-purple/30">
                         {testimonial.avatar}
                       </div>
                       <div className="flex-1">
@@ -1227,7 +1209,7 @@ function LandingPage() {
                         <p className="text-sm text-gray-600 dark:text-gray-400">
                           {testimonial.role}
                         </p>
-                        <p className="text-xs text-purple-600 dark:text-purple-400 font-medium">
+                        <p className="text-xs text-qratex-purple dark:text-qratex-cyan font-medium">
                           {testimonial.company}
                         </p>
                       </div>
@@ -1252,7 +1234,7 @@ function LandingPage() {
 
       {/* Pricing Section - Removed for dealer view */}
       {/* Integration Partners Section */}
-      <section className="relative z-10 px-4 sm:px-6 py-12 sm:py-16 md:py-20 bg-gradient-to-br from-blue-50 to-cyan-50 dark:from-blue-900/10 dark:to-cyan-900/10">
+      <section className="relative z-10 px-4 sm:px-6 py-12 sm:py-16 md:py-20 bg-gradient-to-br from-qratex-cyan/5 to-qratex-purple/5 dark:from-qratex-dark/50 dark:to-qratex-surface/50">
         <div className="max-w-7xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -1279,18 +1261,18 @@ function LandingPage() {
 
           <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6">
             {[
-              { name: 'Slack', icon: '💬', color: 'from-purple-500 to-pink-500' },
+              { name: 'Slack', icon: '💬', color: 'from-qratex-purple to-qratex-magenta' },
               { name: 'WhatsApp', icon: '📱', color: 'from-green-500 to-emerald-500' },
-              { name: 'Telegram', icon: '✈️', color: 'from-blue-500 to-cyan-500' },
+              { name: 'Telegram', icon: '✈️', color: 'from-qratex-cyan to-qratex-purple' },
               { name: 'Discord', icon: '🎮', color: 'from-indigo-500 to-purple-500' },
               { name: 'Email', icon: '📧', color: 'from-red-500 to-orange-500' },
-              { name: 'SMS', icon: '💬', color: 'from-blue-500 to-blue-600' },
+              { name: 'SMS', icon: '💬', color: 'from-qratex-cyan to-qratex-cyan/80' },
               { name: 'Zapier', icon: '⚡', color: 'from-orange-500 to-red-500' },
-              { name: 'Webhook', icon: '🔗', color: 'from-gray-500 to-gray-600' },
-              { name: 'API', icon: '🔌', color: 'from-purple-500 to-blue-500' },
+              { name: 'Webhook', icon: '🔗', color: 'from-qratex-magenta to-qratex-purple' },
+              { name: 'API', icon: '🔌', color: 'from-qratex-purple to-qratex-cyan' },
               { name: 'Excel', icon: '📊', color: 'from-green-500 to-teal-500' },
               { name: 'Google', icon: '🔍', color: 'from-red-500 to-yellow-500' },
-              { name: 'Microsoft', icon: '🪟', color: 'from-blue-500 to-blue-600' }
+              { name: 'Microsoft', icon: '🪟', color: 'from-qratex-cyan to-qratex-cyan/80' }
             ].map((integration, index) => (
               <motion.div
                 key={integration.name}
@@ -1323,7 +1305,7 @@ function LandingPage() {
             <Button
               size="lg"
               variant="bordered"
-              className="border-2 border-purple-500 text-purple-600 hover:bg-purple-50 dark:hover:bg-purple-900/20"
+              className="border-2 border-qratex-purple text-qratex-purple dark:text-qratex-cyan hover:bg-qratex-purple/10 dark:hover:bg-qratex-cyan/10"
             >
               Tüm Entegrasyonları Gör
             </Button>
@@ -1332,7 +1314,7 @@ function LandingPage() {
       </section>
 
       {/* Client Logos Section */}
-      <section className="relative z-10 px-4 sm:px-6 py-12 bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm border-y border-gray-200 dark:border-gray-800">
+      <section className="relative z-10 px-4 sm:px-6 py-12 bg-gradient-to-r from-white/80 via-qratex-purple/5 to-white/80 dark:from-qratex-dark/80 dark:via-qratex-surface/50 dark:to-qratex-dark/80 backdrop-blur-sm border-y border-qratex-purple/20 dark:border-qratex-cyan/20">
         <div className="max-w-7xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -1340,7 +1322,7 @@ function LandingPage() {
             viewport={{ once: true }}
             className="text-center mb-8"
           >
-            <p className="text-sm font-semibold text-gray-600 dark:text-gray-400 uppercase tracking-wider mb-4">
+            <p className="text-sm font-semibold bg-gradient-to-r from-qratex-cyan via-qratex-purple to-qratex-magenta text-transparent bg-clip-text uppercase tracking-wider mb-4">
               Güvenilir Markalar QRATEX Kullanıyor
             </p>
           </motion.div>
@@ -1357,7 +1339,7 @@ function LandingPage() {
                 className="flex-shrink-0 flex flex-col items-center justify-center space-y-2 opacity-60 hover:opacity-100 transition-opacity"
               >
                 <span className="text-4xl">{logo.icon}</span>
-                <span className="text-xs font-semibold text-gray-600 dark:text-gray-400 text-center">
+                <span className="text-xs font-semibold text-qratex-purple dark:text-qratex-cyan text-center">
                   {logo.name}
                 </span>
               </motion.div>
@@ -1367,7 +1349,7 @@ function LandingPage() {
       </section>
 
       {/* FAQ Section */}
-      <section className="relative z-10 px-4 sm:px-6 py-12 sm:py-16 md:py-20 bg-gradient-to-br from-white to-gray-50 dark:from-gray-900 dark:to-gray-800">
+      <section className="relative z-10 px-4 sm:px-6 py-12 sm:py-16 md:py-20 bg-gradient-to-br from-white via-qratex-cyan/5 to-qratex-purple/5 dark:from-qratex-dark dark:via-qratex-surface/30 dark:to-qratex-dark">
         <div className="max-w-4xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -1379,15 +1361,14 @@ function LandingPage() {
             <Chip 
               startContent={<MessageSquare className="w-4 h-4" />}
               variant="flat" 
-              color="secondary"
-              className="mb-4"
+              className="mb-4 bg-gradient-to-r from-qratex-purple/20 to-qratex-magenta/20 border border-qratex-purple/30 text-qratex-purple dark:text-qratex-cyan"
             >
               Sık Sorulan Sorular
             </Chip>
-            <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white mb-4">
+            <h2 className="text-3xl sm:text-4xl font-bold bg-gradient-to-r from-qratex-cyan via-qratex-purple to-qratex-magenta text-transparent bg-clip-text mb-4">
               Merak Ettikleriniz
             </h2>
-            <p className="text-lg text-gray-600 dark:text-gray-300">
+            <p className="text-lg text-gray-700 dark:text-white/90">
               QRATEX hakkında en çok sorulan soruların cevapları
             </p>
           </motion.div>
@@ -1415,7 +1396,7 @@ function LandingPage() {
                         animate={{ rotate: openFAQ === index ? 180 : 0 }}
                         transition={{ duration: 0.3 }}
                       >
-                        <ChevronDown className="w-5 h-5 text-purple-600 flex-shrink-0" />
+                        <ChevronDown className="w-5 h-5 text-qratex-purple dark:text-qratex-cyan flex-shrink-0" />
                       </motion.div>
                     </div>
                     
@@ -1442,7 +1423,7 @@ function LandingPage() {
       </section>
 
       {/* Newsletter Section */}
-      <section className="relative z-10 px-4 sm:px-6 py-12 sm:py-16 md:py-20 bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-800 dark:to-gray-900">
+      <section className="relative z-10 px-4 sm:px-6 py-12 sm:py-16 md:py-20 bg-gradient-to-br from-qratex-purple/10 via-qratex-magenta/5 to-qratex-cyan/10 dark:from-qratex-surface/50 dark:via-qratex-dark dark:to-qratex-surface/50">
         <div className="max-w-4xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -1458,14 +1439,14 @@ function LandingPage() {
                     whileInView={{ scale: 1 }}
                     viewport={{ once: true }}
                     transition={{ type: "spring", duration: 0.6 }}
-                    className="inline-flex p-4 rounded-full bg-gradient-to-br from-purple-500 to-pink-500 mb-4"
+                    className="inline-flex p-4 rounded-full bg-qratex-gradient mb-4 shadow-lg shadow-qratex-purple/40"
                   >
                     <Mail className="w-8 h-8 text-white" />
                   </motion.div>
-                  <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mb-3">
+                  <h2 className="text-2xl sm:text-3xl font-bold bg-gradient-to-r from-qratex-cyan via-qratex-purple to-qratex-magenta text-transparent bg-clip-text mb-3">
                     Haberdar Olun! 📬
                   </h2>
-                  <p className="text-gray-600 dark:text-gray-300">
+                  <p className="text-gray-700 dark:text-white/90 font-medium">
                     Yeni özellikler, ipuçları ve özel tekliflerden haberdar olun.
                     Ayda sadece 1-2 email, spam yok!
                   </p>
@@ -1481,14 +1462,14 @@ function LandingPage() {
                       size="lg"
                       classNames={{
                         input: "text-base",
-                        inputWrapper: "border-2 border-purple-200 dark:border-purple-800 hover:border-purple-400 dark:hover:border-purple-600"
+                        inputWrapper: "border-2 border-qratex-purple/40 dark:border-qratex-cyan/40 hover:border-qratex-purple/60 dark:hover:border-qratex-cyan/60 focus-within:border-qratex-magenta"
                       }}
                       startContent={<Mail className="w-5 h-5 text-gray-400" />}
                     />
                     <Button
                       size="lg"
-                      className="bg-gradient-to-r from-purple-500 to-pink-500 text-white font-semibold px-8 sm:w-auto w-full"
-                      onClick={handleSubscribe}
+                      className="bg-qratex-gradient text-white font-semibold px-8 sm:w-auto w-full shadow-lg shadow-qratex-purple/30"
+                      onPress={handleSubscribe}
                       endContent={<Send className="w-5 h-5" />}
                     >
                       Abone Ol
@@ -1508,16 +1489,16 @@ function LandingPage() {
                     >
                       <Check className="w-8 h-8 text-white" />
                     </motion.div>
-                    <p className="text-lg font-semibold text-gray-900 dark:text-white">
+                    <p className="text-lg font-semibold bg-gradient-to-r from-qratex-cyan to-qratex-magenta text-transparent bg-clip-text">
                       Teşekkürler! Abone oldunuz. 🎉
                     </p>
-                    <p className="text-sm text-gray-600 dark:text-gray-400">
+                    <p className="text-sm text-gray-700 dark:text-white/80">
                       Email adresinizi kontrol edin.
                     </p>
                   </motion.div>
                 )}
 
-                <p className="text-xs text-center text-gray-500 dark:text-gray-400 mt-4">
+                <p className="text-xs text-center text-gray-600 dark:text-white/70 mt-4">
                   Email adresinizi kimseyle paylaşmıyoruz. İstediğiniz zaman abonelikten çıkabilirsiniz.
                 </p>
               </CardBody>
@@ -1527,7 +1508,7 @@ function LandingPage() {
       </section>
 
       {/* Footer */}
-      <footer className="relative z-10 bg-gradient-to-br from-gray-100 via-purple-100/20 to-gray-100 dark:from-gray-900 dark:via-purple-900/20 dark:to-gray-900 text-gray-900 dark:text-white py-12 sm:py-16">
+      <footer className="relative z-10 bg-gradient-to-br from-white via-qratex-cyan/10 to-qratex-purple/10 dark:from-qratex-dark dark:via-qratex-surface/30 dark:to-qratex-dark text-gray-900 dark:text-white py-12 sm:py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-8 md:gap-12 mb-12">
             <div className="md:col-span-2">
@@ -1542,28 +1523,28 @@ function LandingPage() {
                 <motion.a 
                   whileHover={{ scale: 1.1, y: -2 }}
                   href="#" 
-                  className="w-10 h-10 rounded-full bg-gray-200 dark:bg-white/10 flex items-center justify-center hover:bg-purple-500 transition-colors"
+                  className="w-10 h-10 rounded-full bg-gray-200 dark:bg-white/10 flex items-center justify-center hover:bg-qratex-gradient transition-all shadow-md hover:shadow-qratex-purple/50"
                 >
                   <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
                 </motion.a>
                 <motion.a 
                   whileHover={{ scale: 1.1, y: -2 }}
                   href="#" 
-                  className="w-10 h-10 rounded-full bg-gray-200 dark:bg-white/10 flex items-center justify-center hover:bg-purple-500 transition-colors"
+                  className="w-10 h-10 rounded-full bg-gray-200 dark:bg-white/10 flex items-center justify-center hover:bg-qratex-gradient transition-all shadow-md hover:shadow-qratex-purple/50"
                 >
                   <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/></svg>
                 </motion.a>
                 <motion.a 
                   whileHover={{ scale: 1.1, y: -2 }}
                   href="#" 
-                  className="w-10 h-10 rounded-full bg-gray-200 dark:bg-white/10 flex items-center justify-center hover:bg-purple-500 transition-colors"
+                  className="w-10 h-10 rounded-full bg-gray-200 dark:bg-white/10 flex items-center justify-center hover:bg-qratex-gradient transition-all shadow-md hover:shadow-qratex-purple/50"
                 >
                   <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
                 </motion.a>
                 <motion.a 
                   whileHover={{ scale: 1.1, y: -2 }}
                   href="#" 
-                  className="w-10 h-10 rounded-full bg-gray-200 dark:bg-white/10 flex items-center justify-center hover:bg-purple-500 transition-colors"
+                  className="w-10 h-10 rounded-full bg-gray-200 dark:bg-white/10 flex items-center justify-center hover:bg-qratex-gradient transition-all shadow-md hover:shadow-qratex-purple/50"
                 >
                   <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
                 </motion.a>
@@ -1572,7 +1553,7 @@ function LandingPage() {
                   href="https://www.instagram.com/qratex" 
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-10 h-10 rounded-full bg-gray-200 dark:bg-white/10 flex items-center justify-center hover:bg-purple-500 transition-colors"
+                  className="w-10 h-10 rounded-full bg-gray-200 dark:bg-white/10 flex items-center justify-center hover:bg-qratex-gradient transition-all shadow-md hover:shadow-qratex-purple/50"
                 >
                   <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
                 </motion.a>
@@ -1581,7 +1562,7 @@ function LandingPage() {
                   href="https://www.tiktok.com/@qratex" 
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-10 h-10 rounded-full bg-gray-200 dark:bg-white/10 flex items-center justify-center hover:bg-purple-500 transition-colors"
+                  className="w-10 h-10 rounded-full bg-gray-200 dark:bg-white/10 flex items-center justify-center hover:bg-qratex-gradient transition-all shadow-md hover:shadow-qratex-purple/50"
                 >
                   <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
                 </motion.a>
@@ -1591,19 +1572,19 @@ function LandingPage() {
             <div>
               <h4 className="font-bold mb-4 text-lg">Ürün</h4>
               <ul className="space-y-3 text-sm text-gray-600 dark:text-gray-400">
-                <li><a href="#" className="hover:text-purple-600 dark:hover:text-purple-400 transition-colors flex items-center group">
+                <li><a href="#" className="hover:text-qratex-purple dark:hover:text-qratex-cyan transition-colors flex items-center group">
                   <ChevronDown className="w-3 h-3 mr-2 -rotate-90 group-hover:translate-x-1 transition-transform" />
                   Feedback Collection
                 </a></li>
-                <li><a href="#" className="hover:text-purple-600 dark:hover:text-purple-400 transition-colors flex items-center group">
+                <li><a href="#" className="hover:text-qratex-purple dark:hover:text-qratex-cyan transition-colors flex items-center group">
                   <ChevronDown className="w-3 h-3 mr-2 -rotate-90 group-hover:translate-x-1 transition-transform" />
                   AI Analytics
                 </a></li>
-                <li><a href="#" className="hover:text-purple-600 dark:hover:text-purple-400 transition-colors flex items-center group">
+                <li><a href="#" className="hover:text-qratex-purple dark:hover:text-qratex-cyan transition-colors flex items-center group">
                   <ChevronDown className="w-3 h-3 mr-2 -rotate-90 group-hover:translate-x-1 transition-transform" />
                   QR Generator
                 </a></li>
-                <li><a href="#" className="hover:text-purple-600 dark:hover:text-purple-400 transition-colors flex items-center group">
+                <li><a href="#" className="hover:text-qratex-purple dark:hover:text-qratex-cyan transition-colors flex items-center group">
                   <ChevronDown className="w-3 h-3 mr-2 -rotate-90 group-hover:translate-x-1 transition-transform" />
                   API & Integrations
                 </a></li>
@@ -1613,19 +1594,19 @@ function LandingPage() {
             <div>
               <h4 className="font-bold mb-4 text-lg">Şirket</h4>
               <ul className="space-y-3 text-sm text-gray-600 dark:text-gray-400">
-                <li><a href="#" className="hover:text-purple-600 dark:hover:text-purple-400 transition-colors flex items-center group">
+                <li><a href="#" className="hover:text-qratex-purple dark:hover:text-qratex-cyan transition-colors flex items-center group">
                   <ChevronDown className="w-3 h-3 mr-2 -rotate-90 group-hover:translate-x-1 transition-transform" />
                   Hakkımızda
                 </a></li>
-                <li><a href="#" className="hover:text-purple-600 dark:hover:text-purple-400 transition-colors flex items-center group">
+                <li><a href="#" className="hover:text-qratex-purple dark:hover:text-qratex-cyan transition-colors flex items-center group">
                   <ChevronDown className="w-3 h-3 mr-2 -rotate-90 group-hover:translate-x-1 transition-transform" />
                   Blog
                 </a></li>
-                <li><a href="#" className="hover:text-purple-600 dark:hover:text-purple-400 transition-colors flex items-center group">
+                <li><a href="#" className="hover:text-qratex-purple dark:hover:text-qratex-cyan transition-colors flex items-center group">
                   <ChevronDown className="w-3 h-3 mr-2 -rotate-90 group-hover:translate-x-1 transition-transform" />
                   Kariyer
                 </a></li>
-                <li><a href="#" className="hover:text-purple-600 dark:hover:text-purple-400 transition-colors flex items-center group">
+                <li><a href="#" className="hover:text-qratex-purple dark:hover:text-qratex-cyan transition-colors flex items-center group">
                   <ChevronDown className="w-3 h-3 mr-2 -rotate-90 group-hover:translate-x-1 transition-transform" />
                   İletişim
                 </a></li>
@@ -1635,19 +1616,19 @@ function LandingPage() {
             <div>
               <h4 className="font-bold mb-4 text-lg">Destek</h4>
               <ul className="space-y-3 text-sm text-gray-600 dark:text-gray-400">
-                <li><a href="#" className="hover:text-purple-600 dark:hover:text-purple-400 transition-colors flex items-center group">
+                <li><a href="#" className="hover:text-qratex-purple dark:hover:text-qratex-cyan transition-colors flex items-center group">
                   <ChevronDown className="w-3 h-3 mr-2 -rotate-90 group-hover:translate-x-1 transition-transform" />
                   Yardım Merkezi
                 </a></li>
-                <li><a href="#" className="hover:text-purple-600 dark:hover:text-purple-400 transition-colors flex items-center group">
+                <li><a href="#" className="hover:text-qratex-purple dark:hover:text-qratex-cyan transition-colors flex items-center group">
                   <ChevronDown className="w-3 h-3 mr-2 -rotate-90 group-hover:translate-x-1 transition-transform" />
                   Dokümantasyon
                 </a></li>
-                <li><a href="#" className="hover:text-purple-600 dark:hover:text-purple-400 transition-colors flex items-center group">
+                <li><a href="#" className="hover:text-qratex-purple dark:hover:text-qratex-cyan transition-colors flex items-center group">
                   <ChevronDown className="w-3 h-3 mr-2 -rotate-90 group-hover:translate-x-1 transition-transform" />
                   API Docs
                 </a></li>
-                <li><a href="#" className="hover:text-purple-600 dark:hover:text-purple-400 transition-colors flex items-center group">
+                <li><a href="#" className="hover:text-qratex-purple dark:hover:text-qratex-cyan transition-colors flex items-center group">
                   <ChevronDown className="w-3 h-3 mr-2 -rotate-90 group-hover:translate-x-1 transition-transform" />
                   Status Page
                 </a></li>
@@ -1658,13 +1639,13 @@ function LandingPage() {
           <div className="border-t border-gray-300 dark:border-gray-800 pt-8">
             <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
               <div className="flex flex-wrap justify-center md:justify-start gap-6 text-sm text-gray-600 dark:text-gray-400">
-                <a href="#" className="hover:text-purple-600 dark:hover:text-purple-400 transition-colors">Gizlilik Politikası</a>
-                <a href="#" className="hover:text-purple-600 dark:hover:text-purple-400 transition-colors">Kullanım Koşulları</a>
-                <a href="#" className="hover:text-purple-600 dark:hover:text-purple-400 transition-colors">Çerez Politikası</a>
-                <a href="#" className="hover:text-purple-600 dark:hover:text-purple-400 transition-colors">KVKK</a>
+                <a href="#" className="hover:text-qratex-purple dark:hover:text-qratex-cyan transition-colors">Gizlilik Politikası</a>
+                <a href="#" className="hover:text-qratex-purple dark:hover:text-qratex-cyan transition-colors">Kullanım Koşulları</a>
+                <a href="#" className="hover:text-qratex-purple dark:hover:text-qratex-cyan transition-colors">Çerez Politikası</a>
+                <a href="#" className="hover:text-qratex-purple dark:hover:text-qratex-cyan transition-colors">KVKK</a>
               </div>
               <div className="text-sm text-gray-600 dark:text-gray-400">
-                © 2024 <span className="text-purple-600 dark:text-purple-400 font-semibold">QRATEX</span>. Tüm hakları saklıdır.
+                © 2024 <span className="text-qratex-purple dark:text-qratex-cyan font-semibold">QRATEX</span>. Tüm hakları saklıdır.
               </div>
             </div>
           </div>
@@ -1679,13 +1660,13 @@ function LandingPage() {
           animate={{ opacity: 1, scale: 1 }}
           whileHover={{ scale: 1.1 }}
           whileTap={{ scale: 0.9 }}
-          className="w-14 h-14 rounded-full bg-gradient-to-r from-blue-500 to-cyan-500 text-white shadow-2xl shadow-blue-500/50 flex items-center justify-center hover:shadow-blue-500/70 transition-all group relative"
+          className="w-14 h-14 rounded-full bg-gradient-to-r from-qratex-cyan to-qratex-purple text-white shadow-2xl shadow-qratex-cyan/50 flex items-center justify-center hover:shadow-qratex-cyan/70 transition-all group relative"
         >
           <MessageCircle className="w-6 h-6" />
-          <span className="absolute right-full mr-3 bg-gray-900 text-white text-xs px-3 py-2 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
+          <span className="absolute right-full mr-3 bg-gradient-to-r from-qratex-purple to-qratex-magenta text-white text-xs px-3 py-2 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap shadow-lg">
             Canlı Destek
           </span>
-          <span className="absolute -top-1 -right-1 w-4 h-4 bg-green-500 rounded-full border-2 border-white animate-pulse" />
+          <span className="absolute -top-1 -right-1 w-4 h-4 bg-qratex-cyan rounded-full border-2 border-white animate-pulse" />
         </motion.button>
 
         {/* Scroll to Top Button */}
@@ -1695,10 +1676,10 @@ function LandingPage() {
           whileHover={{ scale: 1.1 }}
           whileTap={{ scale: 0.9 }}
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          className="w-14 h-14 rounded-full bg-gradient-to-r from-purple-500 to-pink-500 text-white shadow-2xl shadow-purple-500/50 flex items-center justify-center hover:shadow-purple-500/70 transition-all group relative"
+          className="w-14 h-14 rounded-full bg-qratex-gradient text-white shadow-2xl shadow-qratex-purple/50 flex items-center justify-center hover:shadow-qratex-magenta/70 transition-all group relative"
         >
           <ChevronDown className="w-6 h-6 rotate-180" />
-          <span className="absolute right-full mr-3 bg-gray-900 text-white text-xs px-3 py-2 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
+          <span className="absolute right-full mr-3 bg-gradient-to-r from-qratex-cyan to-qratex-purple text-white text-xs px-3 py-2 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap shadow-lg">
             Yukarı Çık
           </span>
         </motion.button>
@@ -1713,20 +1694,20 @@ function LandingPage() {
           base: "bg-transparent",
           backdrop: "bg-black/80 backdrop-blur-sm"
         }}
-      >
-        <ModalContent>
-          <ModalHeader className="flex items-center justify-between bg-gradient-to-r from-purple-500 to-pink-500 text-white rounded-t-xl">
-            <div className="flex items-center space-x-3">
-              <Play className="w-6 h-6" />
-              <span className="text-xl font-bold">QRATEX Demo Video</span>
-            </div>
-          </ModalHeader>
+        >
+          <ModalContent>
+            <ModalHeader className="flex items-center justify-between bg-qratex-gradient text-white rounded-t-xl shadow-lg">
+              <div className="flex items-center space-x-3">
+                <Play className="w-6 h-6" />
+                <span className="text-xl font-bold">QRATEX Demo Video</span>
+              </div>
+            </ModalHeader>
           <ModalBody className="p-0">
             <div className="relative w-full" style={{ paddingBottom: '56.25%' }}>
               {/* YouTube/Video Player */}
-              <div className="absolute inset-0 bg-gray-900 flex items-center justify-center rounded-b-xl">
+              <div className="absolute inset-0 bg-gradient-to-br from-qratex-dark via-qratex-surface to-qratex-dark flex items-center justify-center rounded-b-xl border border-qratex-purple/20">
                 <div className="text-center text-white p-8">
-                  <Play className="w-20 h-20 mx-auto mb-4 opacity-50" />
+                  <Play className="w-20 h-20 mx-auto mb-4 opacity-50 text-qratex-cyan" />
                   <p className="text-lg mb-2">Demo Video Yakında!</p>
                   <p className="text-sm opacity-75">
                     QRATEX'in tüm özelliklerini keşfedin
@@ -1760,8 +1741,8 @@ function LandingPage() {
             <CardBody className="p-6">
               <div className="flex flex-col md:flex-row items-center justify-between gap-4">
                 <div className="flex items-start space-x-4">
-                  <div className="p-3 rounded-full bg-purple-500/10">
-                    <Shield className="w-6 h-6 text-purple-600" />
+                  <div className="p-3 rounded-full bg-qratex-purple/10 dark:bg-qratex-cyan/10">
+                    <Shield className="w-6 h-6 text-qratex-purple dark:text-qratex-cyan" />
                   </div>
                   <div className="flex-1">
                     <h4 className="font-semibold text-gray-900 dark:text-white mb-1">
@@ -1770,7 +1751,7 @@ function LandingPage() {
                     <p className="text-sm text-gray-600 dark:text-gray-400">
                       Web sitemizde deneyiminizi iyileştirmek için çerezler kullanıyoruz. 
                       Detaylı bilgi için{' '}
-                      <a href="#" className="text-purple-600 hover:underline">
+                      <a href="#" className="text-qratex-purple dark:text-qratex-cyan hover:underline">
                         çerez politikamıza
                       </a>{' '}
                       göz atabilirsiniz.
@@ -1782,15 +1763,15 @@ function LandingPage() {
                     size="sm"
                     variant="bordered"
                     className="border-gray-300 dark:border-gray-700"
-                    onClick={() => setShowCookieBanner(false)}
+                    onPress={() => setShowCookieBanner(false)}
                   >
                     Reddet
                   </Button>
                   <Button
                     size="sm"
-                    className="bg-gradient-to-r from-purple-500 to-pink-500 text-white"
+                    className="bg-qratex-gradient text-white shadow-lg shadow-qratex-purple/30"
                     startContent={<Check className="w-4 h-4" />}
-                    onClick={() => {
+                    onPress={() => {
                       setShowCookieBanner(false)
                       localStorage.setItem('qratex-cookies-accepted', 'true')
                     }}

@@ -70,9 +70,9 @@ interface CityTrend {
 }
 
 const heroStats = [
-  { label: 'Canlı Trend Hızı', value: '+324%', caption: 'Son 24s momentum', gradient: 'from-emerald-400 via-cyan-400 to-sky-500', icon: Activity },
-  { label: 'Kozmik Bağış Hacmi', value: '2.8M₺', caption: 'Blok zincir doğrulandı', gradient: 'from-amber-300 via-orange-400 to-rose-500', icon: Flame },
-  { label: 'Veri Güven Skoru', value: '99.2', caption: 'SOC2 • L2 ZK Rollup', gradient: 'from-purple-400 via-fuchsia-500 to-pink-500', icon: Shield }
+  { label: 'Canlı Trend Hızı', value: '+324%', caption: 'Son 24s momentum', gradient: 'from-qratex-cyan via-qratex-purple to-qratex-cyan', icon: Activity },
+  { label: 'Kozmik Bağış Hacmi', value: '2.8M₺', caption: 'Blok zincir doğrulandı', gradient: 'from-qratex-purple via-qratex-magenta to-qratex-purple', icon: Flame },
+  { label: 'Veri Güven Skoru', value: '99.2', caption: 'SOC2 • L2 ZK Rollup', gradient: 'from-qratex-magenta via-qratex-cyan to-qratex-purple', icon: Shield }
 ]
 
 const trustBadges = [
@@ -82,10 +82,10 @@ const trustBadges = [
 ]
 
 const signalFilters = [
-  { id: 'all', label: 'Tüm sinyaller', aura: 'from-emerald-400 to-sky-400' },
-  { id: 'coffee', label: 'Kafe Orbit', aura: 'from-orange-400 to-pink-500' },
-  { id: 'restaurant', label: 'Gastro Nebula', aura: 'from-purple-500 to-indigo-500' },
-  { id: 'market', label: 'Perakende Akışı', aura: 'from-cyan-400 to-blue-500' }
+  { id: 'all', label: 'Tüm sinyaller', aura: 'from-qratex-cyan to-qratex-purple' },
+  { id: 'coffee', label: 'Kafe Orbit', aura: 'from-qratex-purple to-qratex-magenta' },
+  { id: 'restaurant', label: 'Gastro Nebula', aura: 'from-qratex-magenta to-qratex-cyan' },
+  { id: 'market', label: 'Perakende Akışı', aura: 'from-qratex-cyan to-qratex-purple' }
 ]
 
 const blockchainBeacons = [
@@ -135,9 +135,9 @@ function NebulaCanvas({ isLight }: { isLight: boolean }) {
     const crystal = new THREE.Mesh(
       new THREE.IcosahedronGeometry(2.2, 2),
       new THREE.MeshStandardMaterial({
-        color: isLight ? 0x38bdf8 : 0x7c3aed,
+        color: isLight ? 0x1FB7FF : 0x7A3BFF,
         wireframe: true,
-        emissive: isLight ? 0x14b8a6 : 0x4338ca,
+        emissive: isLight ? 0x1FB7FF : 0xC840FF,
         emissiveIntensity: 0.6
       })
     )
@@ -146,7 +146,7 @@ function NebulaCanvas({ isLight }: { isLight: boolean }) {
     const ring = new THREE.Mesh(
       new THREE.RingGeometry(2.3, 3.3, 64),
       new THREE.MeshBasicMaterial({
-        color: isLight ? 0x22d3ee : 0xa855f7,
+        color: isLight ? 0x1FB7FF : 0x7A3BFF,
         transparent: true,
         opacity: 0.15,
         side: THREE.DoubleSide
@@ -169,7 +169,7 @@ function NebulaCanvas({ isLight }: { isLight: boolean }) {
     scene.add(stars)
 
     const ambient = new THREE.AmbientLight(0xffffff, isLight ? 0.8 : 0.5)
-    const keyLight = new THREE.PointLight(isLight ? 0x7dd3fc : 0x22d3ee, 1.5, 30)
+    const keyLight = new THREE.PointLight(isLight ? 0x1FB7FF : 0x7A3BFF, 1.5, 30)
     keyLight.position.set(4, 4, 6)
     scene.add(ambient, keyLight)
 
@@ -333,7 +333,7 @@ function TrendsPage() {
   }, [activeFilter, trendingBusinesses])
 
   return (
-    <div className={`neo-theme ${isLightTheme ? 'neo-light' : 'neo-dark'} flex min-h-screen ${isLightTheme ? 'bg-slate-50 text-slate-900' : 'bg-[#03040c] text-white'}`}>
+    <div className={`neo-theme ${isLightTheme ? 'neo-light' : 'neo-dark'} flex min-h-screen ${isLightTheme ? 'bg-white text-slate-900' : 'bg-qratex-dark text-white'}`}>
       <Sidebar userType="customer" />
       <div className="flex-1 flex flex-col overflow-hidden">
         <Header
@@ -343,13 +343,13 @@ function TrendsPage() {
         />
 
         <main className="relative flex-1 overflow-y-auto">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(56,189,248,0.12),transparent_60%)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(31,183,255,0.12),transparent_60%)]" />
           <NebulaCanvas isLight={isLightTheme} />
           <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div>
                 <p className="text-sm uppercase tracking-[0.4em] text-white/60">NeoCharity Engine</p>
-                <h1 className="text-4xl md:text-5xl font-black bg-gradient-to-r from-amber-200 via-white to-emerald-200 text-transparent bg-clip-text drop-shadow-[0_15px_35px_rgba(250,204,21,0.25)]">
+                <h1 className="text-4xl md:text-5xl font-black bg-gradient-to-r from-qratex-cyan via-white to-qratex-magenta text-transparent bg-clip-text drop-shadow-[0_15px_35px_rgba(31,183,255,0.25)]">
                   Galaktik Trend Radar
                 </h1>
               </div>
@@ -362,14 +362,14 @@ function TrendsPage() {
                 >
                   {isLightTheme ? 'Aydınlık Rejim' : 'Karanlık Kozmos'}
                 </Button>
-                <Button className="bg-gradient-to-r from-yellow-400 via-orange-400 to-pink-500 text-black font-semibold shadow-[0_15px_60px_rgba(251,191,36,0.35)]">
+                <Button className="bg-gradient-to-r from-qratex-cyan via-qratex-purple to-qratex-magenta text-white font-semibold shadow-[0_15px_60px_rgba(122,59,255,0.35)]">
                   NeoTrend raporunu indir
                 </Button>
               </div>
             </div>
 
-            <section className="relative overflow-hidden rounded-[36px] border border-white/10 bg-gradient-to-br from-slate-900/70 via-slate-950/70 to-indigo-950/60 shadow-[0_35px_120px_rgba(2,6,23,0.65)]">
-              <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(248,250,252,0.08),transparent_60%)] pointer-events-none" />
+            <section className="relative overflow-hidden rounded-[36px] border border-white/10 bg-gradient-to-br from-qratex-surface/70 via-qratex-dark/70 to-qratex-purple/20 shadow-[0_35px_120px_rgba(122,59,255,0.35)]">
+              <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(31,183,255,0.08),transparent_60%)] pointer-events-none" />
               <div className="relative z-10 grid gap-10 lg:grid-cols-[1.2fr_0.8fr] p-8 md:p-12">
                 <div className="space-y-6">
                   <p className="text-lg text-white/70 max-w-2xl">

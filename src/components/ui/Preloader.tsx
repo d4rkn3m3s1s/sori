@@ -129,112 +129,12 @@ function Preloader({
   const reqIdRef = useRef<number>()
   const rendererRef = useRef<THREE.WebGLRenderer>()
   const materialRef = useRef<THREE.ShaderMaterial>()
+  const geometryRef = useRef<THREE.PlaneGeometry>()
   const textRef = useRef<HTMLDivElement>(null)
   const barRef = useRef<HTMLDivElement>(null)
   const overlayRef = useRef<HTMLDivElement>(null)
 
-  useEffect(() => {
-    if (!isLoading || !containerRef.current) return
-
-    // --- THREE.JS SETUP ---
-    const width = window.innerWidth
-    const height = window.innerHeight
-    
-    const scene = new THREE.Scene()
-    const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1)
-    
-    const renderer = new THREE.WebGLRenderer({ 
-      alpha: true, 
-      antialias: false, // False for sharper pixel look
-      powerPreference: "high-performance"
-    })
-    renderer.setSize(width, height)
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
-    containerRef.current.appendChild(renderer.domElement)
-    rendererRef.current = renderer
-
-    const material = new THREE.ShaderMaterial({
-      uniforms: {
-        time: { value: 0 },
-        resolution: { value: new THREE.Vector2(width, height) },
-        progress: { value: 0 }
-      },
-      vertexShader,
-      fragmentShader
-    })
-    materialRef.current = material
-
-    const geometry = new THREE.PlaneGeometry(2, 2)
-    const mesh = new THREE.Mesh(geometry, material)
-    scene.add(mesh)
-
-    // --- ANIMATION LOOP ---
-    const startTime = performance.now()
-    
-    const animate = (time: number) => {
-      const elapsed = time - startTime
-      const rawProgress = Math.min(elapsed / duration, 1)
-      
-      // Easing for progress
-      const easedProgress = 1 - Math.pow(1 - rawProgress, 3) // Cubic out
-      
-      // Update Refs
-      progressRef.current = easedProgress
-      setProgress(Math.round(easedProgress * 100))
-
-      // Update Shader Uniforms
-      material.uniforms.time.value = time * 0.001
-      material.uniforms.progress.value = easedProgress
-      
-      renderer.render(scene, camera)
-
-      if (rawProgress < 1) {
-        reqIdRef.current = requestAnimationFrame(animate)
-      } else {
-        // Animation Complete
-        handleCompletion()
-      }
-    }
-
-    reqIdRef.current = requestAnimationFrame(animate)
-
-    // --- GSAP ANIMATIONS ---
-    const tl = gsap.timeline()
-
-    // Initial reveal
-    if (textRef.current && barRef.current) {
-      tl.fromTo(textRef.current, 
-        { opacity: 0, y: 20, filter: 'blur(10px)' },
-        { opacity: 1, y: 0, filter: 'blur(0px)', duration: 1, ease: "power3.out" }
-      )
-      .fromTo(barRef.current,
-        { scaleX: 0 },
-        { scaleX: 1, duration: duration / 1000, ease: "circ.out" },
-        "<"
-      )
-    }
-
-    // --- CLEANUP & RESIZE ---
-    const handleResize = () => {
-      const w = window.innerWidth
-      const h = window.innerHeight
-      renderer.setSize(w, h)
-      material.uniforms.resolution.value.set(w, h)
-    }
-    window.addEventListener('resize', handleResize)
-
-    return () => {
-      window.removeEventListener('resize', handleResize)
-      if (reqIdRef.current) cancelAnimationFrame(reqIdRef.current)
-      renderer.dispose()
-      material.dispose()
-      geometry.dispose()
-      if (containerRef.current && renderer.domElement) {
-        containerRef.current.removeChild(renderer.domElement)
-      }
-    }
-  }, [isLoading, duration])
-
+  // Define handleCompletion BEFORE useEffect to avoid hoisting issues
   const handleCompletion = () => {
     // Exit Animation sequence
     const tl = gsap.timeline({
@@ -260,6 +160,153 @@ function Preloader({
       })
     }
   }
+
+  useEffect(() => {
+        if (!isLoading || !containerRef.current) return
+    
+        // --- THREE.JS SETUP ---
+        const width = window.innerWidth
+        const height = window.innerHeight
+        
+        const scene = new THREE.Scene()
+        const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1)
+        
+        try {
+          const renderer = new THREE.WebGLRenderer({ 
+            alpha: true, 
+            antialias: false, 
+            powerPreference: "high-performance"
+          })
+          renderer.setSize(width, height)
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
+          containerRef.current.appendChild(renderer.domElement)
+          rendererRef.current = renderer
+    
+          const material = new THREE.ShaderMaterial({
+            uniforms: {
+              time: { value: 0 },
+              resolution: { value: new THREE.Vector2(width, height) },
+              progress: { value: 0 }
+            },
+            vertexShader,
+            fragmentShader
+          })
+          materialRef.current = material
+    
+          const geometry = new THREE.PlaneGeometry(2, 2)
+          geometryRef.current = geometry // Assign to ref
+          const mesh = new THREE.Mesh(geometry, material)
+          scene.add(mesh)
+      
+      // --- ANIMATION LOOP ---
+      const startTime = performance.now()
+      
+      const animate = (time: number) => {
+        if (!rendererRef.current || !materialRef.current) return
+
+        const elapsed = time - startTime
+        const rawProgress = Math.min(elapsed / duration, 1)
+        
+        // Easing for progress
+        const easedProgress = 1 - Math.pow(1 - rawProgress, 3) // Cubic out
+        
+        // Update Refs
+        progressRef.current = easedProgress
+        setProgress(Math.round(easedProgress * 100))
+
+        // Update Shader Uniforms
+        materialRef.current.uniforms.time.value = (time - startTime) * 0.001
+        materialRef.current.uniforms.progress.value = easedProgress
+        
+        rendererRef.current.render(scene, camera)
+
+        if (rawProgress < 1) {
+          reqIdRef.current = requestAnimationFrame(animate)
+        } else {
+          // Animation Complete
+          handleCompletion()
+        }
+      }
+
+      reqIdRef.current = requestAnimationFrame(animate)
+    } catch (error) {
+      console.warn('[Preloader] WebGL error, using fallback')
+      // Fallback: manually finish loading if WebGL fails
+      const fallbackInterval = setInterval(() => {
+        setProgress(prev => {
+          if (prev >= 100) {
+            clearInterval(fallbackInterval)
+            handleCompletion()
+            return 100
+          }
+          return prev + 2
+        })
+      }, duration / 50)
+      
+      return () => clearInterval(fallbackInterval)
+    }
+
+    // --- GSAP ANIMATIONS ---
+    const tl = gsap.timeline()
+
+    // Initial reveal
+    if (textRef.current && barRef.current) {
+      tl.fromTo(textRef.current, 
+        { opacity: 0, y: 20, filter: 'blur(10px)' },
+        { opacity: 1, y: 0, filter: 'blur(0px)', duration: 1, ease: "power3.out" }
+      )
+      .fromTo(barRef.current,
+        { scaleX: 0 },
+        { scaleX: 1, duration: duration / 1000, ease: "circ.out" },
+        "<"
+      )
+    }
+
+      // --- CLEANUP & RESIZE ---
+      const handleResize = () => {
+        if (!rendererRef.current || !materialRef.current) return
+        const w = window.innerWidth
+        const h = window.innerHeight
+        rendererRef.current.setSize(w, h)
+        materialRef.current.uniforms.resolution.value.set(w, h)
+      }
+      window.addEventListener('resize', handleResize)
+  
+      return () => {
+        window.removeEventListener('resize', handleResize)
+        if (reqIdRef.current) cancelAnimationFrame(reqIdRef.current)
+        
+        // Proper cleanup order to avoid memory leaks
+        if (geometryRef.current) {
+          geometryRef.current.dispose()
+          geometryRef.current = undefined
+        }
+        
+        if (materialRef.current) {
+          materialRef.current.dispose()
+          materialRef.current = undefined
+        }
+        
+        if (rendererRef.current) {
+          try {
+            // Force context loss to free GPU resources
+            const gl = rendererRef.current.getContext()
+            const loseContext = gl?.getExtension('WEBGL_lose_context')
+            if (loseContext) loseContext.loseContext()
+            
+            rendererRef.current.dispose()
+            rendererRef.current.forceContextLoss()
+            
+            if (containerRef.current && rendererRef.current.domElement?.parentNode === containerRef.current) {
+              containerRef.current.removeChild(rendererRef.current.domElement)
+            }
+          } catch (e) {
+            // Silent cleanup failure
+          }
+        rendererRef.current = undefined
+      }
+    }
+  }, [isLoading, duration, onComplete])
 
   if (!isLoading) return null
 

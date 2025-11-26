@@ -9,12 +9,22 @@ export default {
   ],
   theme: {
     extend: {
+      colors: {
+        'qratex': {
+          'cyan': '#1FB7FF',
+          'purple': '#7A3BFF',
+          'magenta': '#C840FF',
+          'dark': '#0A0A0F',
+          'surface': '#1A1A24',
+        }
+      },
       backgroundImage: {
         'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
         'gradient-conic': 'conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))',
-        'qratex-gradient': 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
-        'qratex-gradient-2': 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)',
-        'qratex-gradient-3': 'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)',
+        'qratex-gradient': 'linear-gradient(135deg, #1FB7FF 0%, #7A3BFF 50%, #C840FF 100%)',
+        'qratex-gradient-2': 'linear-gradient(135deg, #C840FF 0%, #7A3BFF 50%, #1FB7FF 100%)',
+        'qratex-gradient-3': 'linear-gradient(to right, #1FB7FF 0%, #7A3BFF 50%, #C840FF 100%)',
+        'qratex-radial': 'radial-gradient(circle, #1FB7FF 0%, #7A3BFF 50%, #C840FF 100%)',
       },
       animation: {
         'float': 'float 6s ease-in-out infinite',

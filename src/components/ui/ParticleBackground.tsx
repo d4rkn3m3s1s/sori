@@ -22,9 +22,9 @@ function ParticleBackground() {
                 value_area: 800
               }
             },
-            color: {
-              value: ['#8B5CF6', '#EC4899', '#3B82F6', '#10B981', '#F59E0B']
-            },
+                  color: {
+                    value: ['#1FB7FF', '#7A3BFF', '#C840FF', '#1FB7FF', '#7A3BFF']
+                  },
             shape: {
               type: ['circle', 'edge'],
               stroke: {
@@ -55,8 +55,8 @@ function ParticleBackground() {
             line_linked: {
               enable: true,
               distance: 150,
-              color: '#8B5CF6',
-              opacity: 0.4,
+              color: '#7A3BFF',
+              opacity: 0.3,
               width: 1
             },
             move: {

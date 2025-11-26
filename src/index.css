@@ -21,6 +21,109 @@
   .responsive-heading {
     @apply text-2xl sm:text-3xl md:text-4xl lg:text-5xl;
   }
+
+  /* Theme-aware Card */
+  .theme-card {
+    @apply bg-white dark:bg-qratex-surface border border-gray-200 dark:border-white/10 rounded-xl shadow-lg dark:shadow-qratex-purple/10 transition-all duration-300;
+  }
+
+  .theme-card-hover {
+    @apply bg-white dark:bg-qratex-surface border border-gray-200 dark:border-white/10 rounded-xl shadow-lg dark:shadow-qratex-purple/10 hover:shadow-xl dark:hover:shadow-qratex-purple/20 hover:border-qratex-cyan/30 dark:hover:border-qratex-cyan/30 transition-all duration-300;
+  }
+
+  /* Theme-aware Text */
+  .theme-text {
+    @apply text-gray-900 dark:text-white;
+  }
+
+  .theme-text-secondary {
+    @apply text-gray-600 dark:text-white/70;
+  }
+
+  .theme-text-muted {
+    @apply text-gray-500 dark:text-white/50;
+  }
+
+  /* Theme-aware Background */
+  .theme-bg {
+    @apply bg-white dark:bg-qratex-dark;
+  }
+
+  .theme-bg-surface {
+    @apply bg-gray-50 dark:bg-qratex-surface;
+  }
+
+  .theme-bg-hover {
+    @apply hover:bg-gray-100 dark:hover:bg-white/5;
+  }
+
+  /* Theme-aware Border */
+  .theme-border {
+    @apply border-gray-200 dark:border-white/10;
+  }
+
+  .theme-border-hover {
+    @apply border-gray-200 dark:border-white/10 hover:border-qratex-cyan/30 dark:hover:border-qratex-cyan/30;
+  }
+
+  /* Theme-aware Input */
+  .theme-input {
+    @apply bg-white dark:bg-white/5 border border-gray-200 dark:border-white/10 text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-white/40 focus:border-qratex-cyan dark:focus:border-qratex-purple focus:ring-2 focus:ring-qratex-cyan/20 dark:focus:ring-qratex-purple/20;
+  }
+
+  /* Theme-aware Button */
+  .theme-button-primary {
+    @apply bg-gradient-to-r from-qratex-cyan via-qratex-purple to-qratex-magenta text-white font-semibold shadow-lg shadow-qratex-purple/30 hover:shadow-xl hover:shadow-qratex-cyan/40 transition-all duration-300;
+  }
+
+  .theme-button-secondary {
+    @apply bg-white dark:bg-white/10 text-gray-900 dark:text-white border border-gray-200 dark:border-white/20 hover:bg-gray-50 dark:hover:bg-white/20 transition-all duration-300;
+  }
+
+  /* Responsive Padding */
+  .responsive-padding {
+    @apply p-4 sm:p-6 md:p-8;
+  }
+
+  .responsive-padding-x {
+    @apply px-4 sm:px-6 md:px-8 lg:px-12;
+  }
+
+  .responsive-padding-y {
+    @apply py-4 sm:py-6 md:py-8;
+  }
+
+  /* Responsive Margin */
+  .responsive-margin {
+    @apply m-4 sm:m-6 md:m-8;
+  }
+
+  /* Responsive Gap */
+  .responsive-gap {
+    @apply gap-3 sm:gap-4 md:gap-6 lg:gap-8;
+  }
+
+  /* Mobile-first Flex */
+  .responsive-flex-col {
+    @apply flex flex-col sm:flex-row;
+  }
+
+  .responsive-flex-center {
+    @apply flex flex-col sm:flex-row items-center justify-center gap-4;
+  }
+
+  /* Mobile Hidden / Desktop Hidden */
+  .mobile-only {
+    @apply block sm:hidden;
+  }
+
+  .desktop-only {
+    @apply hidden sm:block;
+  }
+
+  .tablet-up {
+    @apply hidden md:block;
+  }
 }
 
 /* Liquid Glass Utility Classes */
@@ -63,9 +166,26 @@
   line-height: 1.5;
   font-weight: 400;
 
+  /* Modern Color Palette */
+  --color-primary-cyan: #1FB7FF;
+  --color-primary-purple: #7A3BFF;
+  --color-primary-magenta: #C840FF;
+  
+  /* Light theme */
+  --color-bg-light: #FFFFFF;
+  --color-surface-light: #F8F9FA;
+  --color-text-light: #1A1A1A;
+  --color-text-secondary-light: #6B7280;
+  
+  /* Dark theme */
+  --color-bg-dark: #0A0A0F;
+  --color-surface-dark: #1A1A24;
+  --color-text-dark: #FFFFFF;
+  --color-text-secondary-dark: #9CA3AF;
+
   color-scheme: light dark;
   color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
+  background-color: #0A0A0F;
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -91,33 +211,37 @@ body {
 
 /* Custom scrollbar */
 ::-webkit-scrollbar {
-  width: 6px;
+  width: 8px;
 }
 
 ::-webkit-scrollbar-track {
   background: #f1f1f1;
 }
 
+.dark ::-webkit-scrollbar-track {
+  background: #1A1A24;
+}
+
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #1FB7FF 0%, #7A3BFF 50%, #C840FF 100%);
   border-radius: 10px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+  background: linear-gradient(135deg, #C840FF 0%, #7A3BFF 50%, #1FB7FF 100%);
 }
 
 /* Glassmorphism effect */
 .glass {
   background: rgba(255, 255, 255, 0.1);
   backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(31, 183, 255, 0.2);
 }
 
 .glass-dark {
-  background: rgba(0, 0, 0, 0.1);
+  background: rgba(10, 10, 15, 0.8);
   backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(122, 59, 255, 0.2);
 }
 
 /* Particle container */
@@ -177,10 +301,10 @@ body {
 /* Pulse glow effect */
 @keyframes pulse-glow {
   0%, 100% {
-    box-shadow: 0 0 5px rgba(139, 92, 246, 0.3);
+    box-shadow: 0 0 5px rgba(31, 183, 255, 0.3);
   }
   50% {
-    box-shadow: 0 0 20px rgba(139, 92, 246, 0.6), 0 0 30px rgba(139, 92, 246, 0.4);
+    box-shadow: 0 0 20px rgba(122, 59, 255, 0.6), 0 0 30px rgba(200, 64, 255, 0.4);
   }
 }
 
@@ -213,7 +337,7 @@ body {
 }
 
 .animate-shimmer {
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  background: linear-gradient(90deg, transparent, rgba(31, 183, 255, 0.4), rgba(122, 59, 255, 0.4), rgba(200, 64, 255, 0.4), transparent);
   background-size: 200px 100%;
   animation: shimmer 2s infinite;
 }

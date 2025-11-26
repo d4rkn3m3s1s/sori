@@ -95,57 +95,59 @@ function ProfileCustomizationPage() {
     'ORANGE.svg','PİZZ.svg','STRAWBERRY.svg','WATERMELON.svg'
   ].map(file => imageAvatar(file, file.replace('.svg','')))
 
-  const emojiFaces = ['😀', '😁', '😎', '🤓', '🥳', '😇', '🤠', '🥸', '😈', '👻', '💀', '🤡', '👹', '👺', '🤖', '👽'].map(emoji => ({ type: 'emoji', value: emoji }))
-  const persons3D = ['👦', '👧', '🧑', '👨', '👩', '🧒', '👴', '👵', '🧑‍🎓', '👨‍🎓', '👩‍🎓', '🧑‍💼', '👨‍💼', '👩‍💼', '🧑‍🎨', '👨‍🎨'].map(emoji => ({ type: 'emoji', value: emoji }))
+  // Emoji avatarlar kaldırıldı - sadece vektör avatarlar kullanılıyor
 
   const avatarCategories = {
     women: { name: '👩 Kadın Avatarlar', icon: '👩', items: femaleAvatars },
     men: { name: '👨 Erkek Avatarlar', icon: '👨', items: maleAvatars },
-    stickers: { name: 'Sticker Paketleri', icon: '🎟️', items: stickerAvatars },
-    animals: { name: 'Hayvanlar 🐾', icon: '🐾', items: [...animalAvatars, ...['🐱','🐶','🐭','🐹','🐰','🦊','🐻','🐼','🐨'].map(value => ({ type: 'emoji', value }))] },
-    food: { name: 'Yiyecek & Meyveler 🍓', icon: '🍓', items: foodAvatars },
-    emojis: { name: 'Emoji Yüzleri', icon: '😊', items: emojiFaces },
-    persons: { name: '3D Emojiler', icon: '👤', items: persons3D }
+    stickers: { name: '🎟️ Sticker Paketleri', icon: '🎟️', items: stickerAvatars },
+    animals: { name: '🐾 Hayvanlar', icon: '🐾', items: animalAvatars },
+    food: { name: '🍓 Yiyecek & Meyveler', icon: '🍓', items: foodAvatars }
   }
 
-  // Avatar arkaplan renkleri - Daha zengin ve çeşitli
+  // Avatar arkaplan renkleri - Temiz ve modern
   const avatarBackgrounds = [
     // Saf Renkler
-    { name: 'Beyaz ⚪', gradient: 'bg-white', border: 'border-gray-200', emoji: '⚪' },
-    { name: 'Siyah ⚫', gradient: 'bg-gradient-to-br from-gray-800 to-gray-900', border: 'border-gray-900', emoji: '⚫' },
+    { name: 'Beyaz', gradient: 'bg-white', border: 'border-gray-200' },
+    { name: 'Siyah', gradient: 'bg-gradient-to-br from-gray-800 to-gray-900', border: 'border-gray-900' },
+    
+    // Ana Renk Paleti
+    { name: 'Cyan', gradient: 'bg-gradient-to-br from-qratex-cyan to-cyan-400', border: 'border-qratex-cyan' },
+    { name: 'Purple', gradient: 'bg-gradient-to-br from-qratex-purple to-purple-400', border: 'border-qratex-purple' },
+    { name: 'Magenta', gradient: 'bg-gradient-to-br from-qratex-magenta to-pink-400', border: 'border-qratex-magenta' },
     
     // Mavi Tonları
-    { name: 'Gökyüzü Mavi 🌤️', gradient: 'bg-gradient-to-br from-sky-300 via-sky-400 to-blue-500', border: 'border-sky-400', emoji: '🌤️' },
-    { name: 'Okyanus Mavisi 🌊', gradient: 'bg-gradient-to-br from-blue-400 via-cyan-400 to-teal-500', border: 'border-cyan-400', emoji: '🌊' },
-    { name: 'Gece Mavisi 🌙', gradient: 'bg-gradient-to-br from-indigo-600 via-blue-700 to-purple-800', border: 'border-indigo-600', emoji: '🌙' },
+    { name: 'Gökyüzü Mavisi', gradient: 'bg-gradient-to-br from-sky-300 via-sky-400 to-blue-500', border: 'border-sky-400' },
+    { name: 'Okyanus', gradient: 'bg-gradient-to-br from-blue-400 via-cyan-400 to-teal-500', border: 'border-cyan-400' },
+    { name: 'Gece Mavisi', gradient: 'bg-gradient-to-br from-indigo-600 via-blue-700 to-purple-800', border: 'border-indigo-600' },
     
     // Pembe & Mor Tonları
-    { name: 'Pembe Bulut ☁️', gradient: 'bg-gradient-to-br from-pink-200 via-pink-300 to-purple-300', border: 'border-pink-300', emoji: '☁️' },
-    { name: 'Mor Rüya 💜', gradient: 'bg-gradient-to-br from-purple-400 via-violet-400 to-pink-400', border: 'border-purple-400', emoji: '💜' },
-    { name: 'Fuşya Parıltı 💗', gradient: 'bg-gradient-to-br from-fuchsia-400 via-pink-400 to-rose-500', border: 'border-fuchsia-400', emoji: '💗' },
+    { name: 'Pembe', gradient: 'bg-gradient-to-br from-pink-200 via-pink-300 to-purple-300', border: 'border-pink-300' },
+    { name: 'Mor Rüya', gradient: 'bg-gradient-to-br from-purple-400 via-violet-400 to-pink-400', border: 'border-purple-400' },
+    { name: 'Fuşya', gradient: 'bg-gradient-to-br from-fuchsia-400 via-pink-400 to-rose-500', border: 'border-fuchsia-400' },
     
     // Yeşil Tonları
-    { name: 'Neon Yeşil 💚', gradient: 'bg-gradient-to-br from-green-300 via-emerald-400 to-teal-500', border: 'border-green-400', emoji: '💚' },
-    { name: 'Orman Yeşili 🌲', gradient: 'bg-gradient-to-br from-green-600 via-emerald-600 to-teal-700', border: 'border-green-600', emoji: '🌲' },
-    { name: 'Mint Yeşili 🍃', gradient: 'bg-gradient-to-br from-teal-200 via-green-300 to-emerald-400', border: 'border-teal-300', emoji: '🍃' },
+    { name: 'Neon Yeşil', gradient: 'bg-gradient-to-br from-green-300 via-emerald-400 to-teal-500', border: 'border-green-400' },
+    { name: 'Orman Yeşili', gradient: 'bg-gradient-to-br from-green-600 via-emerald-600 to-teal-700', border: 'border-green-600' },
+    { name: 'Mint', gradient: 'bg-gradient-to-br from-teal-200 via-green-300 to-emerald-400', border: 'border-teal-300' },
     
     // Turuncu & Kırmızı Tonları
-    { name: 'Gün Batımı 🌅', gradient: 'bg-gradient-to-br from-orange-300 via-orange-400 to-red-500', border: 'border-orange-400', emoji: '🌅' },
-    { name: 'Ateş 🔥', gradient: 'bg-gradient-to-br from-red-500 via-orange-500 to-yellow-400', border: 'border-red-500', emoji: '🔥' },
-    { name: 'Mercan 🪸', gradient: 'bg-gradient-to-br from-rose-400 via-coral-400 to-orange-500', border: 'border-rose-400', emoji: '🪸' },
+    { name: 'Gün Batımı', gradient: 'bg-gradient-to-br from-orange-300 via-orange-400 to-red-500', border: 'border-orange-400' },
+    { name: 'Ateş', gradient: 'bg-gradient-to-br from-red-500 via-orange-500 to-yellow-400', border: 'border-red-500' },
+    { name: 'Mercan', gradient: 'bg-gradient-to-br from-rose-400 via-coral-400 to-orange-500', border: 'border-rose-400' },
     
     // Sarı & Altın Tonları
-    { name: 'Altın Işık ✨', gradient: 'bg-gradient-to-br from-yellow-200 via-yellow-300 to-orange-400', border: 'border-yellow-400', emoji: '✨' },
-    { name: 'Güneş ☀️', gradient: 'bg-gradient-to-br from-yellow-300 via-amber-400 to-orange-500', border: 'border-yellow-400', emoji: '☀️' },
+    { name: 'Altın', gradient: 'bg-gradient-to-br from-yellow-200 via-yellow-300 to-orange-400', border: 'border-yellow-400' },
+    { name: 'Güneş', gradient: 'bg-gradient-to-br from-yellow-300 via-amber-400 to-orange-500', border: 'border-yellow-400' },
     
     // Gri & Metalik Tonlar
-    { name: 'Gümüş Glow 🪙', gradient: 'bg-gradient-to-br from-gray-200 via-gray-300 to-slate-400', border: 'border-gray-400', emoji: '🪙' },
-    { name: 'Platin 💎', gradient: 'bg-gradient-to-br from-slate-300 via-gray-400 to-zinc-500', border: 'border-slate-400', emoji: '💎' },
+    { name: 'Gümüş', gradient: 'bg-gradient-to-br from-gray-200 via-gray-300 to-slate-400', border: 'border-gray-400' },
+    { name: 'Platin', gradient: 'bg-gradient-to-br from-slate-300 via-gray-400 to-zinc-500', border: 'border-slate-400' },
     
     // Özel & Gökkuşağı
-    { name: 'Gökkuşağı 🌈', gradient: 'bg-gradient-to-r from-red-400 via-yellow-400 via-green-400 via-blue-400 to-purple-400', border: 'border-pink-400', emoji: '🌈' },
-    { name: 'Galaksi 🌌', gradient: 'bg-gradient-to-br from-purple-900 via-violet-800 to-indigo-900', border: 'border-purple-900', emoji: '🌌' },
-    { name: 'Aurora 🌠', gradient: 'bg-gradient-to-br from-teal-400 via-purple-500 to-pink-500', border: 'border-teal-400', emoji: '🌠' },
+    { name: 'Gökkuşağı', gradient: 'bg-gradient-to-r from-red-400 via-yellow-400 via-green-400 via-blue-400 to-purple-400', border: 'border-pink-400' },
+    { name: 'Galaksi', gradient: 'bg-gradient-to-br from-purple-900 via-violet-800 to-indigo-900', border: 'border-purple-900' },
+    { name: 'Aurora', gradient: 'bg-gradient-to-br from-teal-400 via-purple-500 to-pink-500', border: 'border-teal-400' },
   ]
 
   // Avatar çerçeveleri (lig seviyesine göre)
@@ -656,19 +658,11 @@ function ProfileCustomizationPage() {
                           ))}
                         </div>
 
-                        {/* Emoji & Image Grid */}
+                        {/* Avatar Image Grid */}
                         <div className="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 gap-2">
                           {avatarCategories[selectedAvatarCategory as keyof typeof avatarCategories].items.map((item, index) => {
-                            const isImage = typeof item === 'object' && 'type' in item && item.type === 'image'
-                            const isEmoji = typeof item === 'object' && 'type' in item && item.type === 'emoji'
-                            const avatarValue = isImage ? item.src : (isEmoji ? item.value : item)
-                            const displayValue = isImage ? (
-                              <img 
-                                src={item.src} 
-                                alt={item.alt} 
-                                className="w-full h-full object-cover rounded-lg"
-                              />
-                            ) : (isEmoji ? item.value : item)
+                            // All items are now image objects
+                            const avatarValue = item.src
                             
                             return (
                               <motion.button
@@ -676,13 +670,17 @@ function ProfileCustomizationPage() {
                                 whileHover={{ scale: 1.15 }}
                                 whileTap={{ scale: 0.9 }}
                                 onClick={() => setProfile({ ...profile, avatar: avatarValue })}
-                                className={`w-12 h-12 rounded-xl flex items-center justify-center ${isImage ? 'p-1 overflow-hidden' : 'text-2xl'} transition-all ${
+                                className={`w-12 h-12 rounded-xl flex items-center justify-center p-1 overflow-hidden transition-all ${
                                   localProfile.avatar === avatarValue
                                     ? 'bg-gradient-to-br from-purple-500 to-pink-500 shadow-lg ring-4 ring-purple-300 dark:ring-purple-700'
                                     : 'bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700'
                                 }`}
                               >
-                                {displayValue}
+                                <img 
+                                  src={item.src} 
+                                  alt={item.alt} 
+                                  className="w-full h-full object-cover rounded-lg"
+                                />
                               </motion.button>
                             )
                           })}
