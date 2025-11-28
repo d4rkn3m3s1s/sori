@@ -7,11 +7,14 @@ import {
   Zap, Star, TrendingUp, Award, CheckCircle2, 
   Rocket, Gift, Crown
 } from 'lucide-react'
-import HALO from 'vanta/dist/vanta.halo.min'
 import * as THREE from 'three'
 import Logo from '../../components/ui/Logo'
 
-// Vanta.js HALO Background Component
+// Vanta.js HALO - dynamic import to avoid build issues
+// @ts-ignore
+let HALO: any = null
+
+// Optimized Vanta.js HALO Background Component with Performance Enhancements
 function VantaHaloBackground() {
   const vantaRef = useRef<HTMLDivElement>(null)
   const vantaEffect = useRef<any>(null)
@@ -19,30 +22,90 @@ function VantaHaloBackground() {
   useEffect(() => {
     if (!vantaRef.current || vantaEffect.current) return
 
-    try {
-      vantaEffect.current = HALO({
-        el: vantaRef.current,
-        THREE: THREE,
-        mouseControls: true,
-        touchControls: true,
-        gyroControls: false,
-        minHeight: 200.00,
-        minWidth: 200.00,
-        baseColor: 0x1a1a2e,         // Soft dark blue-purple base
-        backgroundColor: 0x0a0a0f,    // qratex-dark
-        amplitudeFactor: 2.0,         // Daha balanced halo efekti
-        xOffset: 0.00,                // Tam merkez X
-        yOffset: 0.00,                // Tam merkez Y
-        size: 1.5,                    // Optimize edilmiş boyut
-        // Smooth ve merkezi konumlandırma
-      })
-    } catch (error) {
-      console.warn('[VantaHalo] Error initializing:', error)
+    // WebGL support check
+    const hasWebGLSupport = () => {
+      try {
+        const canvas = document.createElement('canvas')
+        const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl')
+        return !!gl
+      } catch (e) {
+        return false
+      }
     }
+
+    // Performance check - skip on low-end devices
+    const isLowEndDevice = () => {
+      const memory = (performance as any).memory
+      if (memory && memory.jsHeapSizeLimit < 1000000000) return true // < 1GB heap
+      return window.navigator.hardwareConcurrency && window.navigator.hardwareConcurrency < 4
+    }
+
+    // Use fallback if WebGL not supported or low-end device
+    if (!hasWebGLSupport() || isLowEndDevice()) {
+      if (process.env.NODE_ENV === 'development') {
+        console.info('[VantaHalo] Using CSS fallback')
+      }
+      vantaRef.current.style.background = 'radial-gradient(ellipse at center, rgba(26,26,46,0.3) 0%, rgba(10,10,15,0.8) 100%)'
+      return
+    }
+
+    // Dynamic import of Vanta HALO
+    const loadVanta = async () => {
+      try {
+        if (!HALO) {
+          // @ts-ignore - Vanta adds itself to window object
+          await import('vanta/dist/vanta.halo.min.js')
+          // @ts-ignore
+          HALO = (window as any).VANTA?.HALO || null
+        }
+
+        if (!HALO) {
+          console.warn('[VantaHalo] Failed to load HALO module')
+          return
+        }
+
+        // Delay initialization to prevent blocking main thread
+        setTimeout(() => {
+          if (!vantaRef.current || vantaEffect.current) return
+          
+          try {
+            vantaEffect.current = HALO({
+              el: vantaRef.current,
+              THREE: THREE,
+              mouseControls: true,
+              touchControls: false,        // Disable for better performance
+              gyroControls: false,
+              minHeight: 200.00,
+              minWidth: 200.00,
+              baseColor: 0x1a1a2e,
+              backgroundColor: 0x0a0a0f,
+              amplitudeFactor: 1.5,        // Reduced for better performance
+              xOffset: 0.00,
+              yOffset: 0.00,
+              size: 1.3,                   // Slightly reduced
+            })
+          } catch (error) {
+            console.warn('[VantaHalo] Error initializing, using CSS fallback:', error)
+            // Fallback to gradient if initialization fails
+            if (vantaRef.current) {
+              vantaRef.current.style.background = 'radial-gradient(ellipse at center, rgba(26,26,46,0.3) 0%, rgba(10,10,15,0.8) 100%)'
+            }
+          }
+        }, 100)
+      } catch (error) {
+        console.warn('[VantaHalo] Error loading module:', error)
+      }
+    }
+
+    loadVanta()
 
     return () => {
       if (vantaEffect.current) {
-        vantaEffect.current.destroy()
+        try {
+          vantaEffect.current.destroy()
+        } catch (e) {
+          console.warn('[VantaHalo] Error destroying effect:', e)
+        }
         vantaEffect.current = null
       }
     }
@@ -58,7 +121,8 @@ function VantaHaloBackground() {
         left: 0,
         right: 0,
         bottom: 0,
-        zIndex: 0
+        zIndex: 0,
+        background: 'radial-gradient(ellipse at center, rgba(26,26,46,0.3) 0%, rgba(10,10,15,0.8) 100%)'
       }}
     />
   )
@@ -102,13 +166,11 @@ function CustomerLogin() {
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_rgba(122,59,255,0.08),transparent_60%)]" />
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_transparent_20%,rgba(5,5,8,0.4)_100%)]" />
       
-      {/* Soft Floating Orbs */}
+      {/* Optimized Floating Orbs - Reduced count and using CSS animations */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         {[
-          { size: 400, color: 'bg-qratex-cyan/10', x: '10%', y: '20%', duration: 25 },
-          { size: 500, color: 'bg-qratex-purple/8', x: '80%', y: '70%', duration: 30 },
-          { size: 350, color: 'bg-qratex-magenta/10', x: '70%', y: '10%', duration: 28 },
-          { size: 450, color: 'bg-qratex-cyan/6', x: '20%', y: '80%', duration: 32 },
+          { size: 400, color: 'bg-qratex-cyan/8', x: '10%', y: '20%', duration: 25 },
+          { size: 500, color: 'bg-qratex-purple/6', x: '80%', y: '70%', duration: 30 },
         ].map((orb, i) => (
           <motion.div
             key={`orb-${i}`}
@@ -118,17 +180,18 @@ function CustomerLogin() {
               height: orb.size,
               left: orb.x,
               top: orb.y,
+              willChange: 'transform',
             }}
             animate={{
-              x: [0, 60, 0],
-              y: [0, -40, 0],
-              scale: [1, 1.1, 1],
-              opacity: [0.4, 0.7, 0.4],
+              x: [0, 40, 0],
+              y: [0, -30, 0],
+              scale: [1, 1.05, 1],
+              opacity: [0.3, 0.5, 0.3],
             }}
             transition={{
               duration: orb.duration,
               repeat: Infinity,
-              ease: "easeInOut",
+              ease: "linear",
               delay: i * 2
             }}
           />
@@ -166,9 +229,9 @@ function CustomerLogin() {
         <div className="grid lg:grid-cols-2 gap-8 items-center">
           {/* Left Side - Branding & Features */}
           <motion.div
-            initial={{ opacity: 0, x: -50 }}
+            initial={{ opacity: 0, x: -30 }}
             animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8 }}
+            transition={{ duration: 0.5, ease: "easeOut" }}
             className="hidden lg:block space-y-8"
           >
             {/* Logo & Title */}
@@ -260,9 +323,9 @@ function CustomerLogin() {
 
           {/* Right Side - Login Form */}
           <motion.div
-            initial={{ opacity: 0, x: 50 }}
+            initial={{ opacity: 0, x: 30 }}
             animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8 }}
+            transition={{ duration: 0.5, ease: "easeOut" }}
             className="flex flex-col items-center"
           >
             {/* Back Button - Mobile */}

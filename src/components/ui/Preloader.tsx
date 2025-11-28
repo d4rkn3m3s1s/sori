@@ -164,6 +164,36 @@ function Preloader({
   useEffect(() => {
         if (!isLoading || !containerRef.current) return
     
+        // --- WebGL Support Check ---
+        const hasWebGLSupport = () => {
+          try {
+            const canvas = document.createElement('canvas')
+            const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl')
+            return !!gl
+          } catch (e) {
+            return false
+          }
+        }
+
+        if (!hasWebGLSupport()) {
+          if (process.env.NODE_ENV === 'development') {
+            console.info('[Preloader] WebGL not supported, using CSS fallback')
+          }
+          // Simple CSS-based progress
+          const fallbackInterval = setInterval(() => {
+            setProgress(prev => {
+              if (prev >= 100) {
+                clearInterval(fallbackInterval)
+                handleCompletion()
+                return 100
+              }
+              return prev + 2
+            })
+          }, duration / 50)
+          
+          return () => clearInterval(fallbackInterval)
+        }
+
         // --- THREE.JS SETUP ---
         const width = window.innerWidth
         const height = window.innerHeight
@@ -289,19 +319,34 @@ function Preloader({
         
         if (rendererRef.current) {
           try {
-            // Force context loss to free GPU resources
+            // Try to force context loss to free GPU resources (optional extension)
+            try {
             const gl = rendererRef.current.getContext()
             const loseContext = gl?.getExtension('WEBGL_lose_context')
-            if (loseContext) loseContext.loseContext()
+              if (loseContext) {
+                loseContext.loseContext()
+              }
+            } catch (contextError) {
+              // WEBGL_lose_context extension not supported, skip it
+            }
             
+            // Standard cleanup
             rendererRef.current.dispose()
-            rendererRef.current.forceContextLoss()
             
+            // Try forceContextLoss if available
+            try {
+            rendererRef.current.forceContextLoss()
+            } catch (e) {
+              // Method not available, skip
+            }
+            
+            // Remove DOM element
             if (containerRef.current && rendererRef.current.domElement?.parentNode === containerRef.current) {
               containerRef.current.removeChild(rendererRef.current.domElement)
             }
           } catch (e) {
             // Silent cleanup failure
+            console.warn('[Preloader] Cleanup warning:', e)
           }
         rendererRef.current = undefined
       }

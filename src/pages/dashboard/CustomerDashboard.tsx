@@ -14,6 +14,9 @@ import BadgeUnlockAnimation from '../../components/badges/BadgeUnlockAnimation'
 import { ExportButton } from '../../components/ui/ExportButton'
 import { exportDashboardData } from '../../utils/exportUtils'
 import { PWAInstallButton } from '../../components/ui/PWAInstallButton'
+import { TypingText } from '../../components/ui/TypingText'
+import { ShinyText } from '../../components/ui/shiny-text'
+import { GradientButton } from '../../components/lightswind/gradient-button'
 import { 
   MessageSquare, 
   Star, 
@@ -67,6 +70,7 @@ import DailyQuestsWidget from '../../components/dashboard/DailyQuestsWidget'
 import WeeklyStatsWidget from '../../components/dashboard/WeeklyStatsWidget'
 import AIRecommendationsWidget from '../../components/dashboard/AIRecommendationsWidget'
 import WidgetCustomization from '../../components/dashboard/WidgetCustomization'
+import SurpriseBoxNotification from '../../components/dashboard/SurpriseBoxNotification'
 
 function AuroraScene() {
   const mountRef = useRef<HTMLDivElement>(null)
@@ -123,7 +127,7 @@ function AuroraScene() {
         color: 0x7A3BFF,
         wireframe: true,
         emissive: 0xC840FF,
-        emissiveIntensity: 0.6
+        emissiveIntensity: 0.3
       })
       const crystal = new THREE.Mesh(geometry, material)
       scene.add(crystal)
@@ -135,7 +139,7 @@ function AuroraScene() {
         positions[i] = (Math.random() - 0.5) * 20
       }
       starGeometry.setAttribute('position', new THREE.BufferAttribute(positions, 3))
-      const starMaterial = new THREE.PointsMaterial({ color: 0xffffff, size: 0.03 })
+      const starMaterial = new THREE.PointsMaterial({ color: 0xffffff, size: 0.03, opacity: 0.6, transparent: true })
       const stars = new THREE.Points(starGeometry, starMaterial)
       scene.add(stars)
 
@@ -143,7 +147,7 @@ function AuroraScene() {
       const auroraMaterial = new THREE.MeshBasicMaterial({
         color: 0x1FB7FF,
         transparent: true,
-        opacity: 0.12,
+        opacity: 0.06,
         side: THREE.DoubleSide
       })
       const aurora = new THREE.Mesh(auroraGeometry, auroraMaterial)
@@ -151,8 +155,8 @@ function AuroraScene() {
       aurora.position.y = -2
       scene.add(aurora)
 
-      const ambient = new THREE.AmbientLight(0xffffff, 1.3)
-      const point = new THREE.PointLight(0x7A3BFF, 2, 50)
+      const ambient = new THREE.AmbientLight(0xffffff, 0.8)
+      const point = new THREE.PointLight(0x7A3BFF, 1.2, 50)
       point.position.set(2, 4, 4)
       scene.add(ambient, point)
 
@@ -228,10 +232,10 @@ function AuroraScene() {
       data-webgl="pending"
       aria-hidden="true"
     >
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(31,183,255,0.15),_transparent_60%)] pointer-events-none" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(31,183,255,0.15),rgba(122,59,255,0.1)_40%,transparent_70%)] pointer-events-none" />
       <style>{`
         [data-webgl="fallback"] {
-          background: radial-gradient(circle at top, rgba(31,183,255,0.15), transparent 60%);
+          background: radial-gradient(circle at top, rgba(31,183,255,0.2), rgba(122,59,255,0.12) 40%, transparent 70%);
         }
       `}</style>
     </div>
@@ -254,6 +258,23 @@ function CustomerDashboard() {
   // 🎁 Hediye Kutusu State
   const [showGiftBox, setShowGiftBox] = useState(false)
   const [giftOpened, setGiftOpened] = useState(false)
+  
+  // 🎁 Sürpriz Kutu Bildirimi State
+  const [showSurpriseBox, setShowSurpriseBox] = useState(false)
+  const [hasSurpriseBox, setHasSurpriseBox] = useState(false)
+  
+  // Sürpriz Kutu Verisi
+  const surpriseBoxData = useMemo(() => ({
+    id: 'welcome-box-first-login',
+    name: 'HOŞGELDIN HEDİYESİ',
+    icon: '🎁',
+    rarity: 'legendary' as const,
+    reward: 'Özel Hoşgeldin Rozeti',
+    points: 250,
+    message: 'Platformumuza hoş geldin! Bu özel hediye senin için hazırlandı.',
+    color: '#9333EA',
+    gradient: 'from-purple-400 via-pink-500 to-purple-600'
+  }), [])
   
   // 🔔 Canlı Bildirim Ticker State
   const [tickerIndex, setTickerIndex] = useState(0)
@@ -292,6 +313,29 @@ function CustomerDashboard() {
     return () => clearInterval(timer)
   }, [])
   
+  // 🎁 Sürpriz Kutu Otomatik Gösterim - Sayfa yüklendiğinde
+  useEffect(() => {
+    // LocalStorage'da kutu açıldı mı kontrol et
+    const boxOpened = localStorage.getItem('surprise-box-opened-' + surpriseBoxData.id)
+    
+    // Test için: Her zaman göster (production'da bu if'i geri ekle)
+    // if (!boxOpened) {
+      // 2 saniye bekledikten sonra bildirimi göster
+      const timeout = setTimeout(() => {
+        setHasSurpriseBox(true)
+        setShowSurpriseBox(true)
+      }, 2000)
+      
+      return () => clearTimeout(timeout)
+    // }
+  }, [surpriseBoxData.id])
+  
+  // Kutu kapandığında localStorage'a kaydet
+  const handleSurpriseBoxClose = () => {
+    setShowSurpriseBox(false)
+    localStorage.setItem('surprise-box-opened-' + surpriseBoxData.id, 'true')
+  }
+  
   // Ticker animasyonu - Optimize edilmiş (daha uzun interval)
   useEffect(() => {
     const ticker = setInterval(() => {
@@ -316,7 +360,22 @@ function CustomerDashboard() {
     "Sen harikasın! Devam et! 🚀",
     "Başarı, küçük adımların toplamıdır. 🏆"
   ]
-  const randomQuote = motivationalQuotes[Math.floor(Math.random() * motivationalQuotes.length)]
+  
+  // Sırayla değişen mesaj state'i
+  const [currentQuoteIndex, setCurrentQuoteIndex] = useState(0)
+  const [quoteKey, setQuoteKey] = useState(0)
+  
+  // Mesajlar sırayla değişsin
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentQuoteIndex((prev) => (prev + 1) % motivationalQuotes.length)
+      setQuoteKey(prev => prev + 1) // TypingText'i reset et
+    }, 8000) // Her 8 saniyede bir değişsin
+    
+    return () => clearInterval(interval)
+  }, [motivationalQuotes.length])
+  
+  const currentQuote = motivationalQuotes[currentQuoteIndex]
 
   const greeting = getGreeting()
   
@@ -929,12 +988,16 @@ function CustomerDashboard() {
                       
                       <div className="text-white">
                         <motion.h2 
-                          className="text-2xl md:text-3xl font-bold mb-1 drop-shadow-md text-white"
+                          className="text-2xl md:text-3xl font-bold mb-1 drop-shadow-md text-white flex items-baseline flex-wrap"
                           initial={{ opacity: 0, x: -20 }}
                           animate={{ opacity: 1, x: 0 }}
                           transition={{ delay: 0.5, duration: 1.5 }}
                         >
-                          {greeting.text}, {profile.displayName}! {greeting.emoji}
+                          <span>{greeting.text},&nbsp;</span>
+                          <ShinyText className="inline-block">
+                            {profile.displayName}
+                          </ShinyText>
+                          <span>!&nbsp;{greeting.emoji}</span>
                         </motion.h2>
                         <motion.p 
                           className="text-sm md:text-base text-white/90 font-medium mb-2"
@@ -942,7 +1005,14 @@ function CustomerDashboard() {
                           animate={{ opacity: 1, x: 0 }}
                           transition={{ delay: 1.2, duration: 2.0 }}
                         >
-                          {randomQuote}
+                          <TypingText 
+                            key={quoteKey}
+                            text={currentQuote}
+                            speed={60}
+                            showCursor={true}
+                            cursorClassName="text-qratex-cyan"
+                            loop={false}
+                          />
                         </motion.p>
                         <div className="flex flex-wrap items-center gap-3 mt-2">
                           <div className="flex items-center space-x-2 bg-white/20 backdrop-blur-sm rounded-full px-3 py-1">
@@ -972,14 +1042,14 @@ function CustomerDashboard() {
                         {animatedPoints.toLocaleString()}
                       </motion.p>
                       <div className="flex gap-2 justify-end">
-                        <Button
+                        <GradientButton
+                          variant="primary"
                           size="md"
-                          className="bg-gradient-to-r from-qratex-cyan via-qratex-purple to-qratex-magenta text-white font-semibold hover:scale-105 transition-transform shadow-[0_4px_20px_rgba(122,59,255,0.4)] hover:shadow-[0_6px_30px_rgba(122,59,255,0.6)]"
-                          endContent={<Plus className="w-4 h-4" />}
                           onClick={() => handleQuickAction('New Feedback')}
                         >
-                          Yeni Yorum
-                        </Button>
+                          <span>Yeni Yorum</span>
+                          <Plus className="w-4 h-4" />
+                        </GradientButton>
                         <Button
                           size="md"
                           variant="bordered"
@@ -1369,19 +1439,19 @@ function CustomerDashboard() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 1.0 }}
               >
-                <Card className="relative overflow-hidden h-full min-h-[300px] bg-black/40 border border-white/10 backdrop-blur-2xl shadow-[0_8px_32px_rgba(139,92,246,0.2)] hover:shadow-[0_12px_48px_rgba(139,92,246,0.3)]">
+                <Card className="relative overflow-hidden h-full min-h-[500px] bg-black/40 border border-white/10 backdrop-blur-2xl shadow-[0_8px_32px_rgba(139,92,246,0.2)] hover:shadow-[0_12px_48px_rgba(139,92,246,0.3)]">
                   <div className="absolute inset-0 bg-gradient-to-br from-purple-500/10 to-pink-500/10" />
                   <CardBody className="p-4 relative z-10">
-                    <div className="flex items-center justify-between mb-3">
+                    <div className="flex items-center justify-between mb-4">
                       <div className="flex items-center gap-2">
-                        <TrendingUpIcon className="w-4 h-4 text-purple-400" />
-                        <h3 className="text-sm font-bold text-white">📊 Kategori Analizi</h3>
+                        <TrendingUpIcon className="w-5 h-5 text-purple-400" />
+                        <h3 className="text-base font-bold text-white">📊 Kategori Analizi</h3>
                       </div>
                     </div>
 
-                    {/* Radar Chart SVG - Küçültülmüş */}
-                    <div className="relative w-full h-48 flex items-center justify-center mb-4">
-                      <svg width="200" height="200" viewBox="0 0 280 280" className="overflow-visible">
+                    {/* Radar Chart SVG */}
+                    <div className="relative w-full h-80 flex items-center justify-center mb-4">
+                      <svg width="100%" height="100%" viewBox="0 0 280 280" className="overflow-visible max-w-md mx-auto">
                         {/* Grid circles */}
                         {[1, 0.75, 0.5, 0.25].map((scale, i) => (
                           <circle
@@ -1468,7 +1538,7 @@ function CustomerDashboard() {
                               y={y}
                               textAnchor="middle"
                               dominantBaseline="middle"
-                              className="text-[10px] font-semibold fill-current"
+                              className="text-sm font-semibold fill-current"
                               style={{ fill: cat.color }}
                             >
                               {cat.category}
@@ -1486,15 +1556,15 @@ function CustomerDashboard() {
                       </svg>
                     </div>
 
-                    {/* Legend - Küçültülmüş */}
-                    <div className="grid grid-cols-2 gap-1">
+                    {/* Legend */}
+                    <div className="grid grid-cols-2 gap-2">
                       {categoryStats.map((cat) => (
-                        <div key={cat.category} className="flex items-center gap-1">
+                        <div key={cat.category} className="flex items-center gap-2">
                           <div 
-                            className="w-2 h-2 rounded-full" 
+                            className="w-3 h-3 rounded-full" 
                             style={{ backgroundColor: cat.color }}
                           />
-                          <span className="text-[10px] text-white/70">
+                          <span className="text-xs font-medium text-white/80">
                             {cat.category}: {cat.score}%
                           </span>
                         </div>
@@ -1526,6 +1596,15 @@ function CustomerDashboard() {
         widgets={widgets}
         onToggleWidget={handleToggleWidget}
       />
+
+      {/* 🎁 Sürpriz Kutu Bildirimi */}
+      {hasSurpriseBox && (
+        <SurpriseBoxNotification
+          isOpen={showSurpriseBox}
+          onClose={handleSurpriseBoxClose}
+          box={surpriseBoxData}
+        />
+      )}
 
       {/* Floating Widget Customization Button */}
       <motion.div

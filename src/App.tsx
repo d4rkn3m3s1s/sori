@@ -73,6 +73,8 @@ const SubscriptionPage = lazy(() => import('./pages/dealer/SubscriptionPage'))
 const TestDashboard = lazy(() => import('./pages/dashboard/TestDashboard'))
 const TestLandingPage = lazy(() => import('./pages/TestLandingPage'))
 const TestSurpriseBox = lazy(() => import('./pages/TestSurpriseBox'))
+const SurpriseBoxTestPage = lazy(() => import('./pages/dealer/SurpriseBoxTestPage'))
+const TestGiftBoxAnimation = lazy(() => import('./pages/TestGiftBoxAnimation'))
 
 function AppInner() {
   const [isLoading, setIsLoading] = useState(true)
@@ -94,10 +96,10 @@ function AppInner() {
   const shouldShowAIAssistant = !isLoading && !hideAIAssistantPaths.includes(location.pathname)
 
   useEffect(() => {
-    // Simulate app loading
+    // Optimized app loading - reduced delay
     const timer = setTimeout(() => {
       setIsLoading(false)
-    }, 2000)
+    }, 1000) // Reduced from 2000ms to 1000ms
 
     return () => clearTimeout(timer)
   }, [])
@@ -111,7 +113,7 @@ function AppInner() {
       <Preloader 
         isLoading={isLoading} 
         onComplete={handlePreloaderComplete}
-        duration={2000}
+        duration={1000}
       />
       
       {!isLoading && (
@@ -193,6 +195,8 @@ function AppInner() {
               <Route path="/test" element={<TestDashboard />} />
               <Route path="/test-landing" element={<TestLandingPage />} />
               <Route path="/test-surprise-box" element={<TestSurpriseBox />} />
+              <Route path="/test-gift-animation" element={<TestGiftBoxAnimation />} />
+              <Route path="/dealer/surprise-box-test" element={<SurpriseBoxTestPage />} />
               </Routes>
             </Suspense>
             

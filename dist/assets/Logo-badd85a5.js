@@ -1,6 +1,0 @@
-import{j as e}from"./vendor-react-41328cf8.js";import{e as s}from"./vendor-framer-d415edb1.js";function m({size:i="md",animated:t=!0,showText:a=!0,className:o=""}){const l={sm:"w-8 h-8",md:"w-12 h-12",lg:"w-16 h-16",xl:"w-20 h-20"},n={sm:"h-4",md:"h-5",lg:"h-6",xl:"h-8"};return e.jsxs(s.div,{className:`flex items-center space-x-1 ${o}`,initial:t?{opacity:0,scale:.8}:{},animate:t?{opacity:1,scale:1}:{},transition:{duration:.6,ease:"easeOut"},children:[e.jsx(s.div,{className:`
-          relative overflow-visible
-          bg-transparent
-          ${l[i]}
-          flex items-center justify-center
-        `,whileHover:t?{scale:1.1,rotate:5}:{},transition:{duration:.3},children:e.jsx(s.img,{src:"/logo/logo.png",alt:"QRATEX Logo",className:"w-full h-full object-contain",initial:t?{scale:0,opacity:0}:{},animate:t?{scale:1,opacity:1}:{},transition:{delay:.2,duration:.8,ease:"easeOut"}})}),a&&e.jsx(s.div,{className:"flex items-center",initial:t?{opacity:0,x:-20}:{},animate:t?{opacity:1,x:0}:{},transition:{delay:.4,duration:.6},children:e.jsx(s.img,{src:"/logo/font.png",alt:"QRATEX",className:`${n[i]} object-contain`,style:{height:"auto",maxWidth:"120px"},whileHover:t?{scale:1.05}:{},transition:{duration:.2}})})]})}export{m as L};

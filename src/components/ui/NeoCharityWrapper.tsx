@@ -13,14 +13,36 @@ export function AuroraScene() {
     const mount = mountRef.current
     if (!mount) return
 
+    // WebGL Support Check
+    const hasWebGLSupport = () => {
+      try {
+        const canvas = document.createElement('canvas')
+        const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl')
+        return !!gl
+      } catch (e) {
+        return false
+      }
+    }
+
+    if (!hasWebGLSupport()) {
+      console.warn('[NeoCharityWrapper] WebGL not supported, skipping 3D scene')
+      return
+    }
+
     const scene = new THREE.Scene()
     const camera = new THREE.PerspectiveCamera(60, mount.clientWidth / mount.clientHeight, 0.1, 1000)
     camera.position.z = 6
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true })
-    renderer.setSize(mount.clientWidth, mount.clientHeight)
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
-    mount.appendChild(renderer.domElement)
+    let renderer: THREE.WebGLRenderer
+    try {
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true })
+      renderer.setSize(mount.clientWidth, mount.clientHeight)
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
+      mount.appendChild(renderer.domElement)
+    } catch (error) {
+      console.warn('[NeoCharityWrapper] WebGL context creation failed:', error)
+      return
+    }
 
     const geometry = new THREE.IcosahedronGeometry(2.5, 3)
     const material = new THREE.MeshStandardMaterial({

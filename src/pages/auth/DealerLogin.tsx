@@ -7,11 +7,14 @@ import {
   Zap, Star, TrendingUp, Award, CheckCircle2, 
   Rocket, Gift, QrCode, BarChart3
 } from 'lucide-react'
-import WAVES from 'vanta/dist/vanta.waves.min'
 import * as THREE from 'three'
 import Logo from '../../components/ui/Logo'
 
-// Vanta.js WAVES Background Component
+// Vanta.js WAVES - dynamic import to avoid build issues
+// @ts-ignore
+let WAVES: any = null
+
+// Optimized Vanta.js WAVES Background Component with Performance Enhancements
 function VantaWavesBackground() {
   const vantaRef = useRef<HTMLDivElement>(null)
   const vantaEffect = useRef<any>(null)
@@ -19,30 +22,89 @@ function VantaWavesBackground() {
   useEffect(() => {
     if (!vantaRef.current || vantaEffect.current) return
 
+    // WebGL support check
+    const hasWebGLSupport = () => {
+      try {
+        const canvas = document.createElement('canvas')
+        const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl')
+        return !!gl
+      } catch (e) {
+        return false
+      }
+    }
+
+    // Performance check - skip on low-end devices
+    const isLowEndDevice = () => {
+      const memory = (performance as any).memory
+      if (memory && memory.jsHeapSizeLimit < 1000000000) return true // < 1GB heap
+      return window.navigator.hardwareConcurrency && window.navigator.hardwareConcurrency < 4
+    }
+
+    // Use fallback if WebGL not supported or low-end device
+    if (!hasWebGLSupport() || isLowEndDevice()) {
+      console.info('[VantaWaves] Using CSS fallback (WebGL not available or low-end device)')
+      vantaRef.current.style.background = 'radial-gradient(ellipse at center, rgba(10,10,20,0.3) 0%, rgba(10,10,15,0.8) 100%)'
+      return
+    }
+
+    // Dynamic import of Vanta WAVES
+    const loadVanta = async () => {
+      try {
+        if (!WAVES) {
+          // @ts-ignore - Vanta adds itself to window object
+          await import('vanta/dist/vanta.waves.min.js')
+          // @ts-ignore
+          WAVES = (window as any).VANTA?.WAVES || null
+        }
+
+        if (!WAVES) {
+          console.warn('[VantaWaves] Failed to load WAVES module')
+          return
+        }
+
+        // Delay initialization to prevent blocking main thread
+        setTimeout(() => {
+    if (!vantaRef.current || vantaEffect.current) return
+
     try {
       vantaEffect.current = WAVES({
         el: vantaRef.current,
         THREE: THREE,
         mouseControls: true,
-        touchControls: true,
+              touchControls: false,        // Disable for better performance
         gyroControls: false,
         minHeight: 200.00,
         minWidth: 200.00,
         scale: 1.00,
         scaleMobile: 1.00,
-        color: 0x0a0a14,           // Dark base
-        shininess: 40.00,
-        waveHeight: 15.00,
-        waveSpeed: 0.75,
-        zoom: 0.85
+              color: 0x0a0a14,
+              shininess: 30.00,            // Reduced for performance
+              waveHeight: 12.00,           // Reduced for performance
+              waveSpeed: 0.60,             // Slower for better performance
+              zoom: 0.85,
       })
     } catch (error) {
-      console.warn('[VantaWaves] Error initializing:', error)
+            console.warn('[VantaWaves] Error initializing, using CSS fallback:', error)
+            // Fallback to gradient if initialization fails
+            if (vantaRef.current) {
+              vantaRef.current.style.background = 'radial-gradient(ellipse at center, rgba(10,10,20,0.3) 0%, rgba(10,10,15,0.8) 100%)'
+            }
+          }
+        }, 100)
+      } catch (error) {
+        console.warn('[VantaWaves] Error loading module:', error)
     }
+    }
+
+    loadVanta()
 
     return () => {
       if (vantaEffect.current) {
+        try {
         vantaEffect.current.destroy()
+        } catch (e) {
+          console.warn('[VantaWaves] Error destroying effect:', e)
+        }
         vantaEffect.current = null
       }
     }
@@ -58,7 +120,8 @@ function VantaWavesBackground() {
         left: 0,
         right: 0,
         bottom: 0,
-        zIndex: 0
+        zIndex: 0,
+        background: 'radial-gradient(ellipse at center, rgba(10,10,20,0.3) 0%, rgba(10,10,15,0.8) 100%)'
       }}
     />
   )
@@ -102,13 +165,11 @@ function DealerLogin() {
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_rgba(200,64,255,0.08),transparent_60%)]" />
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_transparent_20%,rgba(5,5,8,0.4)_100%)]" />
       
-      {/* Soft Floating Orbs */}
+      {/* Optimized Floating Orbs - Reduced count and using CSS animations */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         {[
-          { size: 400, color: 'bg-qratex-purple/10', x: '15%', y: '25%', duration: 28 },
-          { size: 500, color: 'bg-qratex-cyan/8', x: '75%', y: '65%', duration: 32 },
-          { size: 350, color: 'bg-qratex-magenta/10', x: '65%', y: '15%', duration: 30 },
-          { size: 450, color: 'bg-qratex-purple/6', x: '25%', y: '75%', duration: 35 },
+          { size: 400, color: 'bg-qratex-purple/8', x: '15%', y: '25%', duration: 28 },
+          { size: 500, color: 'bg-qratex-cyan/6', x: '75%', y: '65%', duration: 32 },
         ].map((orb, i) => (
           <motion.div
             key={`orb-${i}`}
@@ -118,17 +179,18 @@ function DealerLogin() {
               height: orb.size,
               left: orb.x,
               top: orb.y,
+              willChange: 'transform',
             }}
             animate={{
-              x: [0, 60, 0],
-              y: [0, -40, 0],
-              scale: [1, 1.1, 1],
-              opacity: [0.4, 0.7, 0.4],
+              x: [0, 40, 0],
+              y: [0, -30, 0],
+              scale: [1, 1.05, 1],
+              opacity: [0.3, 0.5, 0.3],
             }}
             transition={{
               duration: orb.duration,
               repeat: Infinity,
-              ease: "easeInOut",
+              ease: "linear",
               delay: i * 2
             }}
           />
@@ -166,9 +228,9 @@ function DealerLogin() {
         <div className="grid lg:grid-cols-2 gap-8 items-center">
           {/* Left Side - Branding & Features */}
           <motion.div
-            initial={{ opacity: 0, x: -50 }}
+            initial={{ opacity: 0, x: -30 }}
             animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8 }}
+            transition={{ duration: 0.5, ease: "easeOut" }}
             className="hidden lg:block space-y-8"
           >
             {/* Logo & Title */}
@@ -260,9 +322,9 @@ function DealerLogin() {
 
           {/* Right Side - Login Form */}
           <motion.div
-            initial={{ opacity: 0, x: 50 }}
+            initial={{ opacity: 0, x: 30 }}
             animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8 }}
+            transition={{ duration: 0.5, ease: "easeOut" }}
             className="flex flex-col items-center"
           >
             {/* Back Button - Mobile */}

@@ -41,6 +41,7 @@ import {
 import ParticleBackground from '../components/ui/ParticleBackground'
 import GradientCard from '../components/ui/GradientCard'
 import Logo from '../components/ui/Logo'
+import { AuroraTextEffect } from '../components/lightswind/aurora-text-effect'
 
 // Dither Shader WebGL Scene Component
 function DitherShaderScene() {
@@ -636,9 +637,13 @@ function LandingPage() {
             >
               <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
                 <span className="text-gray-900 dark:text-white">Transform Feedback Into </span>
-                <span className="bg-gradient-to-r from-qratex-cyan via-qratex-purple to-qratex-magenta bg-clip-text text-transparent">
+                <AuroraTextEffect 
+                  colors={['#1FB7FF', '#7A3BFF', '#C840FF', '#1FB7FF']}
+                  duration={4}
+                  className="inline"
+                >
                   Actionable Intelligence
-                </span>
+                </AuroraTextEffect>
               </h1>
               
               <p className="text-base sm:text-lg md:text-xl text-gray-600 dark:text-gray-300 mb-8 leading-relaxed">
